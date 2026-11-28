@@ -1,0 +1,427 @@
+{
+ "name": "flows: get v1/v2, deploy types, revisions and errors, persisted files",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "disabled": false,
+   "info": "",
+   "env": []
+  },
+  {
+   "id": "i1",
+   "type": "inject",
+   "z": "t1",
+   "name": "",
+   "props": [
+    {
+     "p": "payload"
+    }
+   ],
+   "repeat": "",
+   "crontab": "",
+   "once": false,
+   "onceDelay": 0.1,
+   "topic": "",
+   "payload": "hi",
+   "payloadType": "str",
+   "x": 100,
+   "y": 80,
+   "wires": [
+    [
+     "c1"
+    ]
+   ]
+  },
+  {
+   "id": "c1",
+   "type": "change",
+   "z": "t1",
+   "name": "",
+   "rules": [
+    {
+     "t": "set",
+     "p": "topic",
+     "pt": "msg",
+     "to": "a",
+     "tot": "str"
+    }
+   ],
+   "x": 300,
+   "y": 80,
+   "wires": [
+    [
+     "d1"
+    ]
+   ]
+  },
+  {
+   "id": "d1",
+   "type": "debug",
+   "z": "t1",
+   "name": "",
+   "active": true,
+   "tosidebar": true,
+   "console": false,
+   "tostatus": false,
+   "complete": "payload",
+   "targetType": "msg",
+   "x": 500,
+   "y": 80,
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "request": "GET /flows",
+   "headers": {
+    "Node-RED-API-Version": "v2"
+   }
+  },
+  {
+   "request": "GET /flows",
+   "headers": {
+    "Node-RED-API-Version": "v1"
+   }
+  },
+  {
+   "request": "GET /flows"
+  },
+  {
+   "request": "GET /flows",
+   "headers": {
+    "Node-RED-API-Version": "v3"
+   }
+  },
+  {
+   "subscribe": [
+    "notification/#",
+    "status/#"
+   ]
+  },
+  {
+   "request": "POST /flows",
+   "headers": {
+    "Node-RED-API-Version": "v2",
+    "Node-RED-Deployment-Type": "nodes"
+   },
+   "body": {
+    "rev": "{{rev}}",
+    "flows": [
+     {
+      "id": "t1",
+      "type": "tab",
+      "label": "Flow 1",
+      "disabled": false,
+      "info": "",
+      "env": []
+     },
+     {
+      "id": "i1",
+      "type": "inject",
+      "z": "t1",
+      "name": "",
+      "props": [
+       {
+        "p": "payload"
+       }
+      ],
+      "repeat": "",
+      "crontab": "",
+      "once": false,
+      "onceDelay": 0.1,
+      "topic": "",
+      "payload": "changed",
+      "payloadType": "str",
+      "x": 100,
+      "y": 80,
+      "wires": [
+       [
+        "c1"
+       ]
+      ]
+     },
+     {
+      "id": "c1",
+      "type": "change",
+      "z": "t1",
+      "name": "",
+      "rules": [
+       {
+        "t": "set",
+        "p": "topic",
+        "pt": "msg",
+        "to": "a",
+        "tot": "str"
+       }
+      ],
+      "x": 300,
+      "y": 80,
+      "wires": [
+       [
+        "d1"
+       ]
+      ]
+     },
+     {
+      "id": "d1",
+      "type": "debug",
+      "z": "t1",
+      "name": "",
+      "active": true,
+      "tosidebar": true,
+      "console": false,
+      "tostatus": false,
+      "complete": "payload",
+      "targetType": "msg",
+      "x": 500,
+      "y": 80,
+      "wires": []
+     }
+    ]
+   }
+  },
+  {
+   "request": "GET /flows",
+   "headers": {
+    "Node-RED-API-Version": "v2"
+   }
+  },
+  {
+   "file": "flows.json"
+  },
+  {
+   "request": "POST /flows",
+   "headers": {
+    "Node-RED-API-Version": "v2",
+    "Node-RED-Deployment-Type": "full"
+   },
+   "body": {
+    "rev": "stale",
+    "flows": []
+   }
+  },
+  {
+   "request": "POST /flows",
+   "headers": {
+    "Node-RED-API-Version": "v2",
+    "Node-RED-Deployment-Type": "flows"
+   },
+   "body": {
+    "rev": "{{rev}}",
+    "flows": [
+     {
+      "id": "t1",
+      "type": "tab",
+      "label": "Flow 1",
+      "disabled": false,
+      "info": "",
+      "env": []
+     },
+     {
+      "id": "t2",
+      "type": "tab",
+      "label": "Flow 2",
+      "disabled": true,
+      "info": "",
+      "env": []
+     },
+     {
+      "id": "i1",
+      "type": "inject",
+      "z": "t1",
+      "name": "",
+      "props": [
+       {
+        "p": "payload"
+       }
+      ],
+      "repeat": "",
+      "crontab": "",
+      "once": false,
+      "onceDelay": 0.1,
+      "topic": "",
+      "payload": "changed",
+      "payloadType": "str",
+      "x": 100,
+      "y": 80,
+      "wires": [
+       [
+        "d1"
+       ]
+      ]
+     },
+     {
+      "id": "d1",
+      "type": "debug",
+      "z": "t1",
+      "name": "",
+      "active": true,
+      "tosidebar": true,
+      "console": false,
+      "tostatus": true,
+      "complete": "payload",
+      "targetType": "msg",
+      "statusVal": "payload",
+      "statusType": "auto",
+      "x": 500,
+      "y": 80,
+      "wires": []
+     },
+     {
+      "id": "m1",
+      "type": "comment",
+      "z": "t2",
+      "name": "off",
+      "info": "",
+      "x": 100,
+      "y": 40,
+      "wires": []
+     }
+    ]
+   }
+  },
+  {
+   "request": "POST /flows",
+   "headers": {
+    "Node-RED-Deployment-Type": "full"
+   },
+   "body": [
+    {
+     "id": "t1",
+     "type": "tab",
+     "label": "Flow 1 (v1)",
+     "disabled": false,
+     "info": "",
+     "env": []
+    },
+    {
+     "id": "d1",
+     "type": "debug",
+     "z": "t1",
+     "name": "",
+     "active": true,
+     "tosidebar": true,
+     "console": false,
+     "tostatus": false,
+     "complete": "payload",
+     "targetType": "msg",
+     "x": 500,
+     "y": 80,
+     "wires": []
+    }
+   ]
+  },
+  {
+   "request": "GET /flows",
+   "headers": {
+    "Node-RED-API-Version": "v1"
+   }
+  },
+  {
+   "request": "POST /flows",
+   "headers": {
+    "Node-RED-API-Version": "v2",
+    "Node-RED-Deployment-Type": "reload"
+   }
+  },
+  {
+   "request": "POST /flows",
+   "headers": {
+    "Node-RED-API-Version": "v2"
+   },
+   "body": {
+    "rev": "{{rev}}"
+   }
+  },
+  {
+   "request": "POST /flows",
+   "headers": {
+    "Node-RED-API-Version": "v2"
+   },
+   "body": {
+    "flows": null
+   }
+  },
+  {
+   "request": "POST /flows",
+   "headers": {
+    "Node-RED-Deployment-Type": "full"
+   },
+   "body": {}
+  },
+  {
+   "request": "POST /flows",
+   "headers": {
+    "Node-RED-API-Version": "v2"
+   },
+   "rawBody": "{\"flows\": [",
+   "contentType": "application/json",
+   "divergence": {
+    "reason": "COMPATIBILITY \u00a72 Admin API: malformed JSON request body \u2014 Node-RED answers 400 with Express' HTML error page (stack trace), Knotengruen 400 with JSON {code: unexpected_error, message}",
+    "compare": [
+     "status"
+    ]
+   }
+  },
+  {
+   "request": "POST /flows",
+   "headers": {
+    "Node-RED-API-Version": "v3"
+   },
+   "body": {
+    "flows": []
+   }
+  },
+  {
+   "request": "POST /flows",
+   "headers": {
+    "Node-RED-API-Version": "v2",
+    "Node-RED-Deployment-Type": "full"
+   },
+   "body": {
+    "flows": [
+     {
+      "id": "t1",
+      "type": "tab",
+      "label": "Flow 1",
+      "disabled": false,
+      "info": "",
+      "env": []
+     },
+     {
+      "id": "u1",
+      "type": "no-such-type",
+      "z": "t1",
+      "x": 100,
+      "y": 80,
+      "wires": []
+     }
+    ]
+   }
+  },
+  {
+   "request": "GET /flows",
+   "headers": {
+    "Node-RED-API-Version": "v2"
+   }
+  },
+  {
+   "request": "POST /flows",
+   "headers": {
+    "Node-RED-API-Version": "v2",
+    "Node-RED-Deployment-Type": "full"
+   },
+   "body": {
+    "flows": []
+   }
+  },
+  {
+   "file": "flows.json"
+  },
+  {
+   "file": "flows_cred.json"
+  }
+ ]
+}

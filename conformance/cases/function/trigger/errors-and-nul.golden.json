@@ -1,0 +1,42 @@
+{
+  "messages": [
+    {
+      "node": "caught",
+      "msg": {
+        "payload": 1,
+        "error": {
+          "message": "SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+          "source": {
+            "id": "bad",
+            "type": "trigger",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "caught",
+      "msg": {
+        "payload": 2,
+        "error": {
+          "message": "SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+          "source": {
+            "id": "bad",
+            "type": "trigger",
+            "count": 1
+          }
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "bad",
+      "error": "SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    },
+    {
+      "node": "bad",
+      "error": "SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    }
+  ]
+}

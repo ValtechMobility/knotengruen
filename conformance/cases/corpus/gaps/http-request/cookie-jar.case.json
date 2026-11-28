@@ -1,0 +1,51 @@
+{
+ "name": "gap: http-request: cookies set on a redirect are sent on: expired, Max-Age=0 and past RFC 850 dates are dropped",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "cj",
+   "type": "http request",
+   "method": "GET",
+   "ret": "obj",
+   "paytoqs": "ignore",
+   "url": "http://127.0.0.1:18321/cookies",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "cj",
+   "msg": {}
+  }
+ ],
+ "expectCount": 1,
+ "timeoutMs": 3000,
+ "requires": "http-test-server"
+}

@@ -1,0 +1,30 @@
+# Generic deny patterns of the public readiness check (tools/public-release/check.sh).
+# Only generic shapes live here; names (clients, internal projects, hosts, people) go into the private deny list outside
+# the repository (see tools/public-release/README.md), so this file cannot leak them.
+#
+#   rule <id> <perl regex>        the rest of the line is the regex; every match in a tracked text file or path is a finding
+#   allow <id> <git path glob>    rule <id> does not apply to these paths (* = within a directory, ** = any depth)
+# Several rules may share an id. Matching is case-sensitive unless the regex says (?i).
+
+# Personal home directories (Linux incl. /var/home and /root, macOS, Windows incl. WSL /mnt/c/Users). /home/nodered is the Node-RED example flows' sample value.
+rule home-path (?<![\w.~-])(?:(?:/var)?/home/(?!nodered(?![\w.-]))[a-z_][\w.-]*|(?:/mnt/[a-z])?/Users/[A-Za-z][\w.-]*|/root/(?=[\w.])|\b[A-Za-z]:[\\/]{1,2}Users[\\/]{1,2}[A-Za-z][\w.-]*)
+
+# E-mail addresses. Allowed: Kotlin labels (this@, return@ ...), GitHub's SSH user, reserved example/test domains
+# (RFC 2606/6761). Contacts are @@<NAME>@@ placeholders until they are filled in.
+rule email (?<![\w.%+-])(?!github-security@valtech-mobility\.com(?![\w.-]))(?!(?:this|super|return|break|continue)@)(?!git@github\.com:)[A-Za-z0-9._%+-]+@(?!(?i:[\w-]+\.)*(?i:example\.(?:com|org|net)|[\w-]+\.(?:invalid|example|test|localhost))(?![\w-]|\.[\w-]))[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}(?![\w-])
+# Upstream licence texts keep their authors' addresses verbatim.
+allow email THIRD-PARTY-LICENSES
+allow email **/third-party/**
+
+# Internal-looking hosts: internal top-level names in URLs or after '@', and URLs of self-hosted build/repository/issue
+# tools (public forges excepted).
+rule internal-host (?i:(?:[a-z][a-z0-9+.-]*://(?:[\w.%-]*@)?|(?<=@))(?:[\w-]+\.)+(?:internal|intranet|intra|corp|lan|private|localdomain|home\.arpa)(?![\w-]))
+rule internal-host (?i:[a-z][a-z0-9+.-]*://(?:[\w.%-]*@)?(?!(?:www\.)?(?:bitbucket\.org|gitlab\.com|github\.com)(?![\w.-]))(?:[\w-]+\.)*(?:bitbucket|nexus|artifactory|jira|confluence|jenkins|gitlab|sonar|sonarqube|teamcity)[\w-]*\.[\w-]+)
+
+# Private IPv4 addresses (10.0.2.2 is the Android emulator's alias for the host machine).
+rule private-ip (?<![\w.])(?!10\.0\.2\.2(?![\w.]))(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}(?![\w.])
+
+# Android virtual device names other than the project AVD knotengruen-aaos-33.
+rule avd-name (?:(?<![\w-])-avd\s+|\bemulator\s+@|\bavdmanager\b[^\n]*?\s-n\s+|\bANDROID_AVD(?:_NAME)?=)(?!knotengruen-aaos-33(?![\w.-]))[\w.-]+
+rule avd-name (?<![\w.-])(?!knotengruen-aaos-33(?![\w.-]))[\w.-]+-aaos-\d+(?![\w.-])
+rule avd-name (?<![\w.-])[A-Za-z][A-Za-z0-9_]*_API_\d{2}(?![\w.-])

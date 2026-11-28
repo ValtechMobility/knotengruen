@@ -1,0 +1,17 @@
+{
+  "corpus/gaps/http-request/get-body": {
+    "reason": "GET/HEAD with a body (paytoqs: body) is unsupported on every platform: OkHttp (JVM/Android) and the Node.js client cannot send it (D27); the node reports 'unsupported: request body with GET (paytoqs: body)'",
+    "followUp": "none (documented in docs/reference/compatibility.md)"
+  },
+  "corpus/gaps/http-request/insecure-parser": {
+    "reason": "insecureHTTPParser is unsupported on Node.js (the node reports 'unsupported: insecureHTTPParser'); Android/JVM accept it (OkHttp always parses leniently)",
+    "followUp": "none (documented in docs/reference/compatibility.md)",
+    "targets": [
+      "node"
+    ]
+  },
+  "corpus/gaps/template/formats": {
+    "reason": "output order depends on JS microtask scheduling (mustache output is sent from a Promise continuation); the runtime has no microtask queue (D8)",
+    "followUp": "PROGRESS follow-up 'Ordering: Node-RED defers some sends to a Promise microtask'"
+  }
+}

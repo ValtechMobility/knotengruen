@@ -1,0 +1,71 @@
+{
+ "name": "gap: join: custom join with useparts honours msg.parts from split",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "sp",
+   "type": "split",
+   "splt": "\\n",
+   "spltType": "str",
+   "arraySplt": 1,
+   "arraySpltType": "len",
+   "stream": false,
+   "addname": "",
+   "property": "payload",
+   "wires": [
+    [
+     "jp"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "jp",
+   "type": "join",
+   "mode": "custom",
+   "build": "array",
+   "property": "payload",
+   "propertyType": "msg",
+   "key": "topic",
+   "joiner": "\\n",
+   "joinerType": "str",
+   "useparts": true,
+   "accumulate": false,
+   "timeout": "",
+   "count": "",
+   "reduceRight": false,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "sp",
+   "msg": {
+    "payload": "x\ny\nz"
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

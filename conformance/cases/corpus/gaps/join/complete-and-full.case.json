@@ -1,0 +1,139 @@
+{
+ "name": "gap: join: msg.complete ends a group; whole-message join; accumulate object",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "jf",
+   "type": "join",
+   "mode": "custom",
+   "build": "array",
+   "property": "",
+   "propertyType": "full",
+   "key": "topic",
+   "joiner": "\\n",
+   "joinerType": "str",
+   "useparts": false,
+   "accumulate": false,
+   "timeout": "",
+   "count": "",
+   "reduceRight": false,
+   "wires": [
+    [
+     "strip"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "strip",
+   "type": "change",
+   "rules": [
+    {
+     "t": "delete",
+     "p": "payload[0]._msgid",
+     "pt": "msg"
+    },
+    {
+     "t": "delete",
+     "p": "payload[1]._msgid",
+     "pt": "msg"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "jacc",
+   "type": "join",
+   "mode": "custom",
+   "build": "object",
+   "property": "payload",
+   "propertyType": "msg",
+   "key": "topic",
+   "joiner": "\\n",
+   "joinerType": "str",
+   "useparts": false,
+   "accumulate": true,
+   "timeout": "",
+   "count": "",
+   "reduceRight": false,
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "jf",
+   "msg": {
+    "payload": 1,
+    "topic": "t"
+   }
+  },
+  {
+   "receive": "jf",
+   "msg": {
+    "payload": 2,
+    "complete": true
+   }
+  },
+  {
+   "receive": "jacc",
+   "msg": {
+    "topic": "a",
+    "payload": 1
+   }
+  },
+  {
+   "receive": "jacc",
+   "msg": {
+    "topic": "b",
+    "payload": 2,
+    "complete": true
+   }
+  },
+  {
+   "receive": "jacc",
+   "msg": {
+    "topic": "c",
+    "payload": 3,
+    "complete": true
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

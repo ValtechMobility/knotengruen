@@ -1,0 +1,149 @@
+{
+ "name": "gap: debug: debug sidebar messages for strings, numbers, booleans, null, objects, arrays, buffers and missing properties",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "d1",
+   "type": "debug",
+   "name": "",
+   "active": true,
+   "tosidebar": true,
+   "console": false,
+   "tostatus": false,
+   "complete": "payload",
+   "targetType": "msg",
+   "statusVal": "",
+   "statusType": "auto",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "mkbuf",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "[1,2,255]",
+     "tot": "bin"
+    }
+   ],
+   "wires": [
+    [
+     "d1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "done",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "end",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "d1",
+   "msg": {
+    "payload": "text"
+   }
+  },
+  {
+   "receive": "d1",
+   "msg": {
+    "payload": 1.5
+   }
+  },
+  {
+   "receive": "d1",
+   "msg": {
+    "payload": true
+   }
+  },
+  {
+   "receive": "d1",
+   "msg": {
+    "payload": null
+   }
+  },
+  {
+   "receive": "d1",
+   "msg": {
+    "payload": {
+     "a": {
+      "b": [
+       1,
+       "x"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "receive": "d1",
+   "msg": {
+    "payload": [
+     1,
+     "two",
+     {
+      "three": 3
+     }
+    ]
+   }
+  },
+  {
+   "receive": "d1",
+   "msg": {
+    "topic": "no payload"
+   }
+  },
+  {
+   "receive": "mkbuf",
+   "msg": {}
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "done",
+   "msg": {}
+  }
+ ],
+ "expectCount": 1,
+ "captureDebug": true,
+ "timeoutMs": 500
+}

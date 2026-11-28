@@ -1,0 +1,243 @@
+{
+  "messages": [
+    {
+      "node": "out",
+      "msg": {
+        "payload": 1
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": 1,
+        "complete": {
+          "source": {
+            "id": "d1",
+            "type": "delay"
+          }
+        }
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 2,
+        "flush": true
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": 2,
+        "flush": true,
+        "complete": {
+          "source": {
+            "id": "d1",
+            "type": "delay"
+          }
+        }
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": 2,
+        "flush": true,
+        "complete": {
+          "source": {
+            "id": "d1",
+            "type": "delay"
+          }
+        }
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": 3,
+        "complete": {
+          "source": {
+            "id": "d1",
+            "type": "delay"
+          }
+        }
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": 4,
+        "reset": true,
+        "complete": {
+          "source": {
+            "id": "d1",
+            "type": "delay"
+          }
+        }
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 5
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": 5,
+        "complete": {
+          "source": {
+            "id": "d2",
+            "type": "delay"
+          }
+        }
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 6
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": 6,
+        "complete": {
+          "source": {
+            "id": "d2",
+            "type": "delay"
+          }
+        }
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 7
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": 7,
+        "flush": true,
+        "complete": {
+          "source": {
+            "id": "d2",
+            "type": "delay"
+          }
+        }
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": 7,
+        "flush": true,
+        "complete": {
+          "source": {
+            "id": "d2",
+            "type": "delay"
+          }
+        }
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 8,
+        "topic": "a"
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": 8,
+        "topic": "a",
+        "complete": {
+          "source": {
+            "id": "d3",
+            "type": "delay"
+          }
+        }
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 9,
+        "topic": "_none_"
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": 9,
+        "topic": "_none_",
+        "complete": {
+          "source": {
+            "id": "d3",
+            "type": "delay"
+          }
+        }
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": 9,
+        "topic": "_none_",
+        "complete": {
+          "source": {
+            "id": "d3",
+            "type": "delay"
+          }
+        }
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": 10,
+        "topic": "a",
+        "complete": {
+          "source": {
+            "id": "d3",
+            "type": "delay"
+          }
+        }
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": 11,
+        "reset": true,
+        "topic": "_none_",
+        "complete": {
+          "source": {
+            "id": "d3",
+            "type": "delay"
+          }
+        }
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": 11,
+        "reset": true,
+        "topic": "_none_",
+        "complete": {
+          "source": {
+            "id": "d3",
+            "type": "delay"
+          }
+        }
+      }
+    }
+  ],
+  "errors": []
+}

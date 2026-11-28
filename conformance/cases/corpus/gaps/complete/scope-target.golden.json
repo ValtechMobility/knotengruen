@@ -1,0 +1,29 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "g",
+        "complete": {
+          "source": {
+            "id": "chg",
+            "type": "change"
+          }
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "x",
+        "complete": {
+          "source": {
+            "id": "ch2",
+            "type": "change"
+          }
+        }
+      }
+    }
+  ],
+  "errors": []
+}

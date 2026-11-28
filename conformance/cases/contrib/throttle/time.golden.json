@@ -1,0 +1,40 @@
+{
+  "messages": [
+    {
+      "node": "out",
+      "msg": {
+        "payload": 1,
+        "n": "tms"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 1,
+        "n": "tmin"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 1,
+        "n": "tdef"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 4,
+        "n": "tms"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 2,
+        "n": "tlck"
+      }
+    }
+  ],
+  "errors": []
+}

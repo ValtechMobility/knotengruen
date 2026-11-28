@@ -1,0 +1,4 @@
+# @acceptance scenarios of docs/superpowers/specs/*.md without a Cucumber feature scenario yet.
+# One line per scenario:  <spec area> | <scenario title, verbatim> | <reason>
+# `./gradlew :acceptance-tests:acceptanceCoverageCheck` (part of check) fails on scenarios that are neither implemented
+# nor listed here, and on entries that are implemented already or no longer in the spec.

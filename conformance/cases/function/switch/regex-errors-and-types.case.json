@@ -1,0 +1,17 @@
+{
+  "name": "switch: invalid regex reports a SyntaxError, Annex B regex forms, unknown rule type, hask on strings/arrays",
+  "flow": [
+    {"id":"s1","type":"switch","property":"payload","rules":[{"t":"regex","v":"a{","vt":"str"},{"t":"regex","v":"[^]x\\d","vt":"str","case":true},{"t":"hask","v":"length","vt":"str"},{"t":"hask","v":"1","vt":"str"}],"checkall":"true","outputs":4,"wires":[["h1"],["h2"],["h3"],["h4"]]},
+    {"id":"s2","type":"switch","property":"payload","rules":[{"t":"regex","v":"(","vt":"str"}],"checkall":"true","outputs":1,"wires":[["h1"]]},
+    {"id":"s3","type":"switch","property":"payload","rules":[{"t":"bogus","v":"1"}],"checkall":"true","outputs":1,"wires":[["h1"]]},
+    {"id":"h1","type":"helper"},{"id":"h2","type":"helper"},{"id":"h3","type":"helper"},{"id":"h4","type":"helper"}
+  ],
+  "steps": [
+    {"receive":"s1","msg":{"payload":"xa{"}},
+    {"receive":"s1","msg":{"payload":"\nX1"}},
+    {"receive":"s1","msg":{"payload":[1,2]}},
+    {"receive":"s2","msg":{"payload":"x"}},
+    {"receive":"s3","msg":{"payload":"x"}}
+  ],
+  "timeoutMs": 300
+}

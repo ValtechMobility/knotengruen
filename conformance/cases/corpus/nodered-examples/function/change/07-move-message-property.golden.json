@@ -1,0 +1,11 @@
+{
+  "messages": [
+    {
+      "node": "7865b104.64061",
+      "msg": {
+        "payload": "Hello"
+      }
+    }
+  ],
+  "errors": []
+}

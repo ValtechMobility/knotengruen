@@ -1,0 +1,538 @@
+{
+ "name": "template: parsed JSON output (V8 JSON.parse results and error messages)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": [
+    {
+     "name": "TPL_ENV",
+     "value": "envValue",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "id": "j0",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 80,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "plain",
+   "template": "{not json",
+   "output": "json",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "j1",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 120,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "plain",
+   "template": "{\"a\":1,}",
+   "output": "json",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "j2",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 160,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "plain",
+   "template": "[1,2",
+   "output": "json",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "j3",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 200,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "plain",
+   "template": "[1,2,]",
+   "output": "json",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "j4",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 240,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "plain",
+   "template": "{\"a\" 1}",
+   "output": "json",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "j5",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 280,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "plain",
+   "template": "\"abc",
+   "output": "json",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "j6",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 320,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "plain",
+   "template": "-",
+   "output": "json",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "j7",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 360,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "plain",
+   "template": "1.",
+   "output": "json",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "j8",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 400,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "plain",
+   "template": "01",
+   "output": "json",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "j9",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 440,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "plain",
+   "template": "tru",
+   "output": "json",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "j10",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 480,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "plain",
+   "template": "x",
+   "output": "json",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "j11",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 520,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "plain",
+   "template": "abcdefghijklmnopqrstuvwxyz",
+   "output": "json",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "j12",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 560,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "plain",
+   "template": "{\"a\":1} x",
+   "output": "json",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "j13",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 600,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "plain",
+   "template": "undefined",
+   "output": "json",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "j14",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 640,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "plain",
+   "template": "",
+   "output": "json",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "j15",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 680,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "mustache",
+   "template": "{\"v\":\"{{payload}}\",\"n\":{{num}},\"o\":{{{obj}}}}",
+   "output": "json",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "j16",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 720,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "mustache",
+   "template": " [1, 2.5e3, true, null, \"\\u00e9\"] ",
+   "output": "json",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "h1",
+   "type": "helper",
+   "z": "t1",
+   "x": 600,
+   "y": 40,
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "j0",
+   "msg": {
+    "payload": "a\"b\\c\nd",
+    "num": 0,
+    "obj": "[1,{\"x\":2}]"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "j1",
+   "msg": {
+    "payload": "a\"b\\c\nd",
+    "num": 1,
+    "obj": "[1,{\"x\":2}]"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "j2",
+   "msg": {
+    "payload": "a\"b\\c\nd",
+    "num": 2,
+    "obj": "[1,{\"x\":2}]"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "j3",
+   "msg": {
+    "payload": "a\"b\\c\nd",
+    "num": 3,
+    "obj": "[1,{\"x\":2}]"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "j4",
+   "msg": {
+    "payload": "a\"b\\c\nd",
+    "num": 4,
+    "obj": "[1,{\"x\":2}]"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "j5",
+   "msg": {
+    "payload": "a\"b\\c\nd",
+    "num": 5,
+    "obj": "[1,{\"x\":2}]"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "j6",
+   "msg": {
+    "payload": "a\"b\\c\nd",
+    "num": 6,
+    "obj": "[1,{\"x\":2}]"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "j7",
+   "msg": {
+    "payload": "a\"b\\c\nd",
+    "num": 7,
+    "obj": "[1,{\"x\":2}]"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "j8",
+   "msg": {
+    "payload": "a\"b\\c\nd",
+    "num": 8,
+    "obj": "[1,{\"x\":2}]"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "j9",
+   "msg": {
+    "payload": "a\"b\\c\nd",
+    "num": 9,
+    "obj": "[1,{\"x\":2}]"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "j10",
+   "msg": {
+    "payload": "a\"b\\c\nd",
+    "num": 10,
+    "obj": "[1,{\"x\":2}]"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "j11",
+   "msg": {
+    "payload": "a\"b\\c\nd",
+    "num": 11,
+    "obj": "[1,{\"x\":2}]"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "j12",
+   "msg": {
+    "payload": "a\"b\\c\nd",
+    "num": 12,
+    "obj": "[1,{\"x\":2}]"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "j13",
+   "msg": {
+    "payload": "a\"b\\c\nd",
+    "num": 13,
+    "obj": "[1,{\"x\":2}]"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "j14",
+   "msg": {
+    "payload": "a\"b\\c\nd",
+    "num": 14,
+    "obj": "[1,{\"x\":2}]"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "j15",
+   "msg": {
+    "payload": "a\"b\\c\nd",
+    "num": 15,
+    "obj": "[1,{\"x\":2}]"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "j16",
+   "msg": {
+    "payload": "a\"b\\c\nd",
+    "num": 16,
+    "obj": "[1,{\"x\":2}]"
+   }
+  },
+  {
+   "waitMs": 10
+  }
+ ],
+ "timeoutMs": 1000
+}

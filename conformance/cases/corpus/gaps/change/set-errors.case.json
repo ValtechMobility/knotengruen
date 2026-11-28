@@ -1,0 +1,71 @@
+{
+ "name": "gap: change: invalid json set value raises an error (caught)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "ch",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "{bad json",
+     "tot": "json"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "c1",
+   "type": "catch",
+   "scope": null,
+   "uncaught": false,
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "ch",
+   "msg": {
+    "payload": 1
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

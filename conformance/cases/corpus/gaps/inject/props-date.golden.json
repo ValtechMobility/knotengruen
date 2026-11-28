@@ -1,0 +1,26 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "number",
+        "topic": "timestamp"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "iso-string",
+        "topic": "iso"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "object",
+        "topic": "object"
+      }
+    }
+  ],
+  "errors": []
+}

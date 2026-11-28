@@ -1,0 +1,135 @@
+{
+ "name": "gap: debug: debug status: counter, msg property, status object and error message",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "dc",
+   "type": "debug",
+   "name": "count",
+   "active": true,
+   "tosidebar": false,
+   "console": false,
+   "tostatus": true,
+   "complete": "payload",
+   "targetType": "msg",
+   "statusVal": "",
+   "statusType": "counter",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "dm",
+   "type": "debug",
+   "name": "topic",
+   "active": true,
+   "tosidebar": false,
+   "console": false,
+   "tostatus": true,
+   "complete": "payload",
+   "targetType": "msg",
+   "statusVal": "topic",
+   "statusType": "msg",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "do",
+   "type": "debug",
+   "name": "auto",
+   "active": true,
+   "tosidebar": false,
+   "console": false,
+   "tostatus": true,
+   "complete": "payload",
+   "targetType": "msg",
+   "statusVal": "",
+   "statusType": "auto",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "st",
+   "type": "status",
+   "scope": null,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "dc",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "receive": "dc",
+   "msg": {
+    "payload": 2
+   }
+  },
+  {
+   "receive": "dm",
+   "msg": {
+    "topic": "a topic that is longer than thirty-two characters"
+   }
+  },
+  {
+   "receive": "do",
+   "msg": {
+    "payload": {
+     "fill": "green",
+     "shape": "dot",
+     "text": "from object"
+    }
+   }
+  },
+  {
+   "receive": "do",
+   "msg": {
+    "payload": "x",
+    "error": {
+     "message": "boom"
+    }
+   }
+  },
+  {
+   "receive": "do",
+   "msg": {
+    "payload": "x",
+    "status": {
+     "fill": "yellow",
+     "text": "from msg.status"
+    }
+   }
+  }
+ ],
+ "expectCount": 5,
+ "note": "the counter status shows the last count only",
+ "timeoutMs": 500
+}

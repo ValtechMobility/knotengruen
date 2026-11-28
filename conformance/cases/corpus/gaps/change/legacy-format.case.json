@@ -1,0 +1,45 @@
+{
+ "name": "gap: change: pre-0.14 change node without rules (action/property/from/to)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "ch",
+   "type": "change",
+   "action": "replace",
+   "property": "payload",
+   "from": "",
+   "to": "legacy",
+   "reg": false,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "ch",
+   "msg": {
+    "payload": "x"
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

@@ -1,0 +1,96 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "a",
+        "parts": {
+          "id": "480806e4888dc17f",
+          "type": "array",
+          "count": 5,
+          "len": 1,
+          "index": 0
+        }
+      }
+    },
+    {
+      "node": "h4",
+      "msg": {
+        "payload": "a",
+        "parts": {
+          "id": "480806e4888dc17f",
+          "type": "array",
+          "count": 5,
+          "len": 1,
+          "index": 0
+        }
+      }
+    },
+    {
+      "node": "h5",
+      "msg": {
+        "payload": "a",
+        "parts": {
+          "id": "480806e4888dc17f",
+          "type": "array",
+          "count": 5,
+          "len": 1,
+          "index": 0
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "b",
+        "parts": {
+          "id": "480806e4888dc17f",
+          "type": "array",
+          "count": 5,
+          "len": 1,
+          "index": 1
+        }
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": "c",
+        "parts": {
+          "id": "480806e4888dc17f",
+          "type": "array",
+          "count": 5,
+          "len": 1,
+          "index": 2
+        }
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": "d",
+        "parts": {
+          "id": "480806e4888dc17f",
+          "type": "array",
+          "count": 5,
+          "len": 1,
+          "index": 3
+        }
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "payload": "e",
+        "parts": {
+          "id": "480806e4888dc17f",
+          "type": "array",
+          "count": 5,
+          "len": 1,
+          "index": 4
+        }
+      }
+    }
+  ],
+  "errors": []
+}

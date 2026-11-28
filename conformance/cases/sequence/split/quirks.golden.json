@@ -1,0 +1,171 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "x",
+        "parts": {
+          "parts": {
+            "id": "outer",
+            "index": 3,
+            "count": 9
+          },
+          "id": "65500a5766a2fc0c",
+          "type": "string",
+          "ch": "\n",
+          "index": 0,
+          "count": 2
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "y",
+        "parts": {
+          "parts": {
+            "id": "outer",
+            "index": 3,
+            "count": 9
+          },
+          "id": "65500a5766a2fc0c",
+          "type": "string",
+          "ch": "\n",
+          "index": 1,
+          "count": 2
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "",
+        "parts": {
+          "id": "b2f3d6f11bb8acfa",
+          "type": "string",
+          "ch": "\n",
+          "index": 0,
+          "count": 1
+        }
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": "123",
+        "parts": {
+          "id": "833480c48bf3c35f",
+          "type": "string",
+          "ch": [
+            52
+          ],
+          "index": 0,
+          "count": 2
+        }
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": "123",
+        "parts": {
+          "id": "833480c48bf3c35f",
+          "type": "string",
+          "ch": [
+            52
+          ],
+          "index": 1,
+          "count": 2
+        }
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "a": {
+          "b": "p"
+        },
+        "parts": {
+          "id": "4cf4c3a74fe45712",
+          "property": "a.b",
+          "type": "string",
+          "ch": "\t",
+          "index": 0,
+          "count": 2
+        }
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "a": {
+          "b": "q"
+        },
+        "parts": {
+          "id": "4cf4c3a74fe45712",
+          "property": "a.b",
+          "type": "string",
+          "ch": "\t",
+          "index": 1,
+          "count": 2
+        }
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "a": {
+          "b": "two"
+        },
+        "parts": {
+          "id": "ef79485a59dbedee",
+          "property": "a.b",
+          "type": "object",
+          "key": "2",
+          "index": 0,
+          "count": 2
+        },
+        "k": "2"
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "a": {
+          "b": 1
+        },
+        "parts": {
+          "id": "ef79485a59dbedee",
+          "property": "a.b",
+          "type": "object",
+          "key": "x",
+          "index": 1,
+          "count": 2
+        },
+        "k": "x"
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "bad1",
+      "error": "Invalid split property: Error: not an array"
+    },
+    {
+      "node": "bad2",
+      "error": "Invalid split property: Error: invalid split length: 0"
+    },
+    {
+      "node": "bad3",
+      "error": "Invalid split property: Error: invalid array split length: x"
+    },
+    {
+      "node": "bad4",
+      "error": "Invalid split property: TypeError: (n.splt || \"\\n\").replace is not a function"
+    },
+    {
+      "node": "s1",
+      "error": "TypeError: Cannot convert undefined or null to object"
+    }
+  ]
+}

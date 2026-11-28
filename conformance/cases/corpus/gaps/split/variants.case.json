@@ -1,0 +1,189 @@
+{
+ "name": "gap: split: split buffer by delimiter, arrays in chunks, objects with addname, custom property",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "sb",
+   "type": "split",
+   "splt": "[0]",
+   "spltType": "bin",
+   "arraySplt": 1,
+   "arraySpltType": "len",
+   "stream": false,
+   "addname": "",
+   "property": "payload",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "sa",
+   "type": "split",
+   "splt": "\\n",
+   "spltType": "str",
+   "arraySplt": 2,
+   "arraySpltType": "len",
+   "stream": false,
+   "addname": "",
+   "property": "payload",
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "so",
+   "type": "split",
+   "splt": "\\n",
+   "spltType": "str",
+   "arraySplt": 1,
+   "arraySpltType": "len",
+   "stream": false,
+   "addname": "key",
+   "property": "payload",
+   "wires": [
+    [
+     "h3"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "sp",
+   "type": "split",
+   "splt": "\\n",
+   "spltType": "str",
+   "arraySplt": 1,
+   "arraySpltType": "len",
+   "stream": false,
+   "addname": "",
+   "property": "data",
+   "wires": [
+    [
+     "h4"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "sl",
+   "type": "split",
+   "splt": "3",
+   "spltType": "len",
+   "arraySplt": 1,
+   "arraySpltType": "len",
+   "stream": false,
+   "addname": "",
+   "property": "payload",
+   "wires": [
+    [
+     "h5"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 270,
+   "y": 320,
+   "id": "h3",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 280,
+   "y": 360,
+   "id": "h4",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 290,
+   "y": 400,
+   "id": "h5",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "sb",
+   "msg": {
+    "payload": "a\u0000bc\u0000"
+   }
+  },
+  {
+   "receive": "sa",
+   "msg": {
+    "payload": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "receive": "so",
+   "msg": {
+    "payload": {
+     "x": 1,
+     "y": "two"
+    }
+   }
+  },
+  {
+   "receive": "sp",
+   "msg": {
+    "data": "l1\nl2"
+   }
+  },
+  {
+   "receive": "sl",
+   "msg": {
+    "payload": "abcdefgh"
+   }
+  }
+ ],
+ "note": "parts.id values are random; compare them up to consistent renaming",
+ "timeoutMs": 500
+}

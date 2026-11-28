@@ -1,0 +1,34 @@
+{
+  "name": "msg.status/error/complete.source.name: debug, delay and template keep an empty or non-string name (they assign this.name = n.name), other nodes only a truthy one",
+  "flow": [
+    {"id": "t1", "type": "tab", "label": "Flow 1", "env": []},
+    {"id": "de", "z": "t1", "type": "debug", "name": "", "active": true, "tosidebar": false, "console": false, "tostatus": true, "complete": "payload", "targetType": "msg", "statusVal": "", "statusType": "counter", "wires": []},
+    {"id": "dm", "z": "t1", "type": "debug", "active": true, "tosidebar": false, "console": false, "tostatus": true, "complete": "payload", "targetType": "msg", "statusVal": "", "statusType": "counter", "wires": []},
+    {"id": "dn", "z": "t1", "type": "debug", "name": 0, "active": true, "tosidebar": false, "console": false, "tostatus": true, "complete": "payload", "targetType": "msg", "statusVal": "", "statusType": "counter", "wires": []},
+    {"id": "te", "z": "t1", "type": "template", "name": "", "field": "payload", "fieldType": "msg", "format": "handlebars", "syntax": "plain", "template": "{bad", "output": "json", "wires": [[]]},
+    {"id": "tn", "z": "t1", "type": "template", "name": "T", "field": "payload", "fieldType": "msg", "format": "handlebars", "syntax": "plain", "template": "{bad", "output": "json", "wires": [[]]},
+    {"id": "ye", "z": "t1", "type": "delay", "name": "", "pauseType": "delay", "timeout": "0", "timeoutUnits": "seconds", "rate": "1", "nbRateUnits": "1", "rateUnits": "second", "randomFirst": "1", "randomLast": "5", "randomUnits": "seconds", "drop": false, "allowrate": false, "outputs": 1, "wires": [[]]},
+    {"id": "ce", "z": "t1", "type": "change", "name": "", "rules": [{"t": "set", "p": "x", "pt": "msg", "to": "1", "tot": "num"}], "wires": [[]]},
+    {"id": "cn", "z": "t1", "type": "change", "name": 7, "rules": [{"t": "set", "p": "x", "pt": "msg", "to": "1", "tot": "num"}], "wires": [[]]},
+    {"id": "cz", "z": "t1", "type": "change", "name": 0, "rules": [{"t": "set", "p": "x", "pt": "msg", "to": "1", "tot": "num"}], "wires": [[]]},
+    {"id": "st", "z": "t1", "type": "status", "scope": null, "wires": [["hs"]]},
+    {"id": "ca", "z": "t1", "type": "catch", "scope": null, "uncaught": false, "wires": [["hc"]]},
+    {"id": "co", "z": "t1", "type": "complete", "scope": ["de", "ye", "ce", "cn", "cz"], "uncaught": false, "wires": [["ho"]]},
+    {"id": "hs", "z": "t1", "type": "helper", "wires": []},
+    {"id": "hc", "z": "t1", "type": "helper", "wires": []},
+    {"id": "ho", "z": "t1", "type": "helper", "wires": []}
+  ],
+  "steps": [
+    {"receive": "de", "msg": {"payload": 1}}, {"awaitCount": 2},
+    {"receive": "dm", "msg": {"payload": 2}}, {"awaitCount": 3},
+    {"receive": "dn", "msg": {"payload": 3}}, {"awaitCount": 4},
+    {"receive": "te", "msg": {"payload": 4}}, {"awaitCount": 5},
+    {"receive": "tn", "msg": {"payload": 5}}, {"awaitCount": 6},
+    {"receive": "ye", "msg": {"payload": 6}}, {"awaitCount": 7},
+    {"receive": "ce", "msg": {"payload": 7}}, {"awaitCount": 8},
+    {"receive": "cn", "msg": {"payload": 8}}, {"awaitCount": 9},
+    {"receive": "cz", "msg": {"payload": 9}}
+  ],
+  "expectCount": 10,
+  "timeoutMs": 3000
+}

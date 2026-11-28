@@ -1,0 +1,146 @@
+{
+ "name": "gap: context: subflow nodes reach the parent flow context with $parent",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "w",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "k",
+     "pt": "flow",
+     "to": "payload",
+     "tot": "msg"
+    }
+   ],
+   "wires": [
+    [
+     "i1"
+    ]
+   ]
+  },
+  {
+   "id": "sf",
+   "type": "subflow",
+   "name": "SF",
+   "info": "",
+   "in": [
+    {
+     "x": 50,
+     "y": 30,
+     "wires": [
+      {
+       "id": "sf-n"
+      }
+     ]
+    }
+   ],
+   "out": [
+    {
+     "x": 300,
+     "y": 30,
+     "wires": [
+      {
+       "id": "sf-n",
+       "port": 0
+      }
+     ]
+    }
+   ],
+   "env": []
+  },
+  {
+   "z": "sf",
+   "x": 220,
+   "y": 120,
+   "id": "sf-n",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "$parent.k",
+     "tot": "flow"
+    },
+    {
+     "t": "set",
+     "p": "own",
+     "pt": "msg",
+     "to": "k",
+     "tot": "flow"
+    },
+    {
+     "t": "set",
+     "p": "$parent.fromsf",
+     "pt": "flow",
+     "to": "yes",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "i1",
+   "type": "subflow:sf",
+   "wires": [
+    [
+     "r"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "r",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "back",
+     "pt": "msg",
+     "to": "fromsf",
+     "tot": "flow"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "w",
+   "msg": {
+    "payload": "tab value"
+   }
+  }
+ ],
+ "expectCount": 1,
+ "timeoutMs": 500
+}

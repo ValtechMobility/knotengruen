@@ -1,0 +1,50 @@
+{
+  "messages": [
+    {
+      "node": "out",
+      "msg": {
+        "payload": "a",
+        "n": "def",
+        "count": 1
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": "b",
+        "n": "def",
+        "count": 2
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "none",
+        "count": 1
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "dec",
+        "count": 7.5
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "dec",
+        "count": 5
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "ovr",
+        "count": 2,
+        "payload": 1
+      }
+    }
+  ],
+  "errors": []
+}

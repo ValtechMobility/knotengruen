@@ -1,0 +1,194 @@
+{
+ "description": "Admin API conformance: the only differences between the reference Node-RED 5.0.8 and Knotengruen that the comparison ignores. Every rule says why; rules are applied in order to the reference (tools/reference/admin-golden.js) and to Knotengruen (AdminConformanceTest); a rule that changes nothing in any case fails the test (stale). match = regex on \"METHOD /path\" as written in the case (\"FILE <name>\" for file steps, \"SUBSCRIBE\" for subscribe steps); target = body | contentType | comms; cases (optional) = regex on the case path below conformance/admin without .case.json. A rule with \"optional\": true is exempt from the stale check (timing-dependent).",
+ "lists": {
+  "unportedNodeSets": [
+   "node-red/function",
+   "node-red/exec",
+   "node-red/mqtt",
+   "node-red/httpin",
+   "node-red/websocket",
+   "node-red/tcpin",
+   "node-red/udp",
+   "node-red/CSV",
+   "node-red/HTML",
+   "node-red/JSON",
+   "node-red/XML",
+   "node-red/YAML",
+   "node-red/file",
+   "node-red/watch"
+  ]
+ },
+ "rules": [
+  {
+   "id": "unported-node-sets-list",
+   "reason": "Node sets that are not ported (D6, D49: function, exec, mqtt, http in, websocket, tcp, udp, parsers, file) are not in Knotengruen's palette (COMPATIBILITY: Palette); they are dropped from the reference's answer, so a set only Knotengruen lists still shows as a difference.",
+   "target": "body",
+   "match": "^GET /nodes$",
+   "action": "filterArray",
+   "key": "id",
+   "drop": "$unportedNodeSets"
+  },
+  {
+   "id": "unported-node-sets-html",
+   "reason": "Same as unported-node-sets-list for the node definitions (HTML) of the palette.",
+   "target": "body",
+   "match": "^GET /nodes$",
+   "action": "filterHtmlModules",
+   "drop": "$unportedNodeSets"
+  },
+  {
+   "id": "unported-node-sets-module",
+   "reason": "Same as unported-node-sets-list for the node sets of the node-red module.",
+   "target": "body",
+   "match": "^GET /nodes/node-red$",
+   "action": "filterArray",
+   "path": "nodes",
+   "key": "id",
+   "drop": "$unportedNodeSets"
+  },
+  {
+   "id": "module-install-path",
+   "reason": "Module info carries the module's local install path (path of node_modules on the recording machine); Knotengruen modules are not installed from npm.",
+   "target": "body",
+   "match": "^GET /nodes/[^/]+$",
+   "action": "removeKeys",
+   "paths": [
+    "path"
+   ]
+  },
+  {
+   "id": "settings-of-unported-nodes",
+   "reason": "Settings that only the function and tls nodes export (D49: not ported) are absent (COMPATIBILITY: /settings).",
+   "target": "body",
+   "match": "^GET /settings$",
+   "action": "removeKeys",
+   "paths": [
+    "functionExternalModules",
+    "functionTimeout",
+    "tlsConfigDisableLocalFiles"
+   ]
+  },
+  {
+   "id": "settings-examples-library",
+   "reason": "No examples library (COMPATIBILITY: /settings: examples library off): the libraries entry \"examples\" is not compared.",
+   "target": "body",
+   "match": "^GET /settings$",
+   "action": "filterArray",
+   "path": "libraries",
+   "key": "id",
+   "drop": [
+    "examples"
+   ]
+  },
+  {
+   "id": "runtime-instance-id",
+   "reason": "Node-RED generates a random instanceId and keeps it in .config.runtime.json; Knotengruen takes it from KnotengruenAdminConfig.instanceId and does not persist it.",
+   "target": "body",
+   "match": "^FILE \\.config\\.runtime\\.json$",
+   "action": "removeKeys",
+   "paths": [
+    "instanceId"
+   ]
+  },
+  {
+   "id": "editor-cache-buster",
+   "reason": "The editor's cache buster ?v=<hash> derives from the random instanceId and Node-RED hashes with sha1, Knotengruen with FNV (COMPATIBILITY: Editor cache buster).",
+   "target": "body",
+   "match": "^GET /$",
+   "action": "replaceText",
+   "pattern": "\\?v=[0-9a-f]+",
+   "replacement": "?v=<cacheBuster>"
+  },
+  {
+   "id": "content-type-charset-case",
+   "reason": "Express writes charset=utf-8, Ktor charset=UTF-8; charset names are case-insensitive (RFC 9110 8.3.2).",
+   "target": "contentType",
+   "match": ".",
+   "action": "lowerCase"
+  },
+  {
+   "id": "generated-flow-id",
+   "reason": "POST /flow answers a random id (RED.util.generateId); it becomes <generated:n> everywhere afterwards.",
+   "target": "body",
+   "match": "^POST /flow$",
+   "action": "generatedId",
+   "path": "id"
+  },
+  {
+   "id": "debug-msgid",
+   "reason": "_msgid of debug sidebar messages is random (as in the message conformance cases, golden.js stripDebug).",
+   "target": "comms",
+   "match": ".",
+   "action": "stripDebugMsgid"
+  },
+  {
+   "id": "comms-topic-order",
+   "reason": "/comms messages of different topics are compared grouped by topic (order within a topic kept): their interleaving depends on scheduling (node status vs. debug vs. notifications of independent nodes).",
+   "target": "comms",
+   "match": ".",
+   "action": "sortByTopic"
+  },
+  {
+   "id": "log-record-timestamp",
+   "reason": "Runtime log records forwarded to the debug sidebar carry the wall-clock time of logging.",
+   "target": "comms",
+   "match": ".",
+   "action": "removeKeys",
+   "paths": [
+    "timestamp"
+   ]
+  },
+  {
+   "id": "unencrypted-credentials-warning",
+   "reason": "Node-RED logs the WARN 'Using unencrypted credentials' (forwarded to the sidebar) with credentialSecret false; Knotengruen never encrypts and does not warn (COMPATIBILITY: \"Using unencrypted credentials\", D19).",
+   "target": "comms",
+   "match": "^POST /flows$",
+   "action": "dropLogRecords",
+   "drop": [
+    "^Using unencrypted credentials$"
+   ]
+  },
+  {
+   "id": "failed-deploy-log",
+   "reason": "Node-RED logs a failed deploy (the parseConfig TypeError with its stack) and forwards it to the sidebar; Knotengruen answers the request with the error but logs nothing (COMPATIBILITY: Failed deploy / reload, ADMIN-2).",
+   "target": "comms",
+   "match": "^POST /flows$",
+   "action": "dropLogRecords",
+   "drop": [
+    "\\(reading 'forEach'\\)$",
+    "^config\\.forEach is not a function$"
+   ]
+  },
+  {
+   "id": "revision-of-generated-flow",
+   "reason": "Revisions hash the flows (sha256 of JSON.stringify, equal on both sides); after POST /flow the flows contain the random generated tab id, so the revision differs per run.",
+   "target": "body",
+   "cases": "^flows/flow-api$",
+   "match": "^GET /flows$",
+   "action": "removeKeys",
+   "paths": [
+    "rev"
+   ]
+  },
+  {
+   "id": "express-error-stack",
+   "reason": "Express' HTML error pages (development mode) contain the stack trace with the recording machine's install paths; the frames are cut (the page itself is a documented divergence, see the cases' divergence entries).",
+   "target": "body",
+   "match": "^POST ",
+   "action": "replaceText",
+   "pattern": "(<br> &nbsp; &nbsp;at [^<]*)+",
+   "replacement": "<br> &nbsp; &nbsp;at <stack>"
+  },
+  {
+   "id": "comms-heartbeat",
+   "reason": "/comms heartbeats (topic hb, a timestamp every 15 s) depend on when the connection opened; both sides send them. Optional: whether a heartbeat falls into a case depends on its duration, so the stale check skips this rule.",
+   "target": "comms",
+   "match": ".",
+   "action": "dropTopics",
+   "drop": [
+    "^hb$"
+   ],
+   "optional": true
+  }
+ ]
+}

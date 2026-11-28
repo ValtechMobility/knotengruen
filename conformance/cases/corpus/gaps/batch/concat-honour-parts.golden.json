@@ -1,0 +1,61 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 1,
+        "parts": {
+          "id": "d826ef4155cffa8c",
+          "type": "array",
+          "count": 4,
+          "len": 1,
+          "index": 0
+        },
+        "topic": "A"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 2,
+        "parts": {
+          "id": "d826ef4155cffa8c",
+          "type": "array",
+          "count": 4,
+          "len": 1,
+          "index": 1
+        },
+        "topic": "A"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 3,
+        "parts": {
+          "id": "d826ef4155cffa8c",
+          "type": "array",
+          "count": 4,
+          "len": 1,
+          "index": 2
+        },
+        "topic": "B"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 4,
+        "parts": {
+          "id": "d826ef4155cffa8c",
+          "type": "array",
+          "count": 4,
+          "len": 1,
+          "index": 3
+        },
+        "topic": "B"
+      }
+    }
+  ],
+  "errors": []
+}

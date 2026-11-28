@@ -1,0 +1,23 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "abcdef"
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": "abcdef"
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": "ABCdef"
+      }
+    }
+  ],
+  "errors": []
+}

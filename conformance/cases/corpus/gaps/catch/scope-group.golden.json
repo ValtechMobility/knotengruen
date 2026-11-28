@@ -1,0 +1,28 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "bad-group",
+        "error": {
+          "message": "Unclosed tag at 10",
+          "source": {
+            "id": "rg",
+            "type": "template",
+            "count": 1
+          }
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "rg",
+      "error": "Unclosed tag at 10"
+    },
+    {
+      "node": "r2",
+      "error": "Unclosed tag at 10"
+    }
+  ]
+}

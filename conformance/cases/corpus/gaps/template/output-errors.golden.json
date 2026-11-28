@@ -1,0 +1,42 @@
+{
+  "messages": [
+    {
+      "node": "h2",
+      "msg": {
+        "payload": 1,
+        "error": {
+          "message": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+          "source": {
+            "id": "tj",
+            "type": "template",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": 2,
+        "error": {
+          "message": "missed comma between flow collection entries (2:1)\n\n 1 | a: [1, 2\n 2 | b: 2\n-----^",
+          "source": {
+            "id": "ty",
+            "type": "template",
+            "count": 1
+          }
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "tj",
+      "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    },
+    {
+      "node": "ty",
+      "error": "missed comma between flow collection entries (2:1)\n\n 1 | a: [1, 2\n 2 | b: 2\n-----^"
+    }
+  ]
+}

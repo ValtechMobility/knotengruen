@@ -1,0 +1,57 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "end"
+      }
+    }
+  ],
+  "errors": [],
+  "debug": [
+    {
+      "id": "dm",
+      "z": "t1",
+      "path": "t1",
+      "name": "whole",
+      "topic": "t",
+      "msg": {
+        "payload": 1,
+        "topic": "t"
+      },
+      "format": "Object"
+    },
+    {
+      "id": "dp",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "property": "payload.deep.x",
+      "msg": [
+        1,
+        2
+      ],
+      "format": "array[2]"
+    },
+    {
+      "id": "dt",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "topic": "the topic",
+      "property": "topic",
+      "msg": "the topic",
+      "format": "string[9]"
+    },
+    {
+      "id": "i1-sf-n",
+      "z": "i1",
+      "_alias": "sf-n",
+      "path": "t1/i1",
+      "name": "in subflow",
+      "property": "payload",
+      "msg": "sub",
+      "format": "string[3]"
+    }
+  ]
+}

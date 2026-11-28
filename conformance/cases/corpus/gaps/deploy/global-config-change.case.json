@@ -1,0 +1,167 @@
+{
+ "name": "gap: deploy: changing the global-config env restarts the flows (nodes deploy)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "id": "gc",
+   "type": "global-config",
+   "name": "global-config",
+   "env": [
+    {
+     "name": "GV",
+     "value": "a",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "dl",
+   "type": "delay",
+   "pauseType": "delay",
+   "timeout": "300",
+   "timeoutUnits": "milliseconds",
+   "drop": false,
+   "outputs": 1,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "c",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "GV",
+     "tot": "env"
+    }
+   ],
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "dl",
+   "msg": {
+    "payload": "pending"
+   }
+  },
+  {
+   "deploy": [
+    {
+     "id": "t1",
+     "type": "tab",
+     "label": "Flow 1",
+     "env": []
+    },
+    {
+     "id": "gc",
+     "type": "global-config",
+     "name": "global-config",
+     "env": [
+      {
+       "name": "GV",
+       "value": "b",
+       "type": "str"
+      }
+     ]
+    },
+    {
+     "z": "t1",
+     "x": 210,
+     "y": 80,
+     "id": "dl",
+     "type": "delay",
+     "pauseType": "delay",
+     "timeout": "300",
+     "timeoutUnits": "milliseconds",
+     "drop": false,
+     "outputs": 1,
+     "wires": [
+      [
+       "h1"
+      ]
+     ]
+    },
+    {
+     "z": "t1",
+     "x": 220,
+     "y": 120,
+     "id": "c",
+     "type": "change",
+     "rules": [
+      {
+       "t": "set",
+       "p": "payload",
+       "pt": "msg",
+       "to": "GV",
+       "tot": "env"
+      }
+     ],
+     "wires": [
+      [
+       "h2"
+      ]
+     ]
+    },
+    {
+     "z": "t1",
+     "x": 230,
+     "y": 160,
+     "id": "h1",
+     "type": "helper",
+     "wires": []
+    },
+    {
+     "z": "t1",
+     "x": 240,
+     "y": 200,
+     "id": "h2",
+     "type": "helper",
+     "wires": []
+    }
+   ],
+   "deployType": "nodes"
+  },
+  {
+   "receive": "c",
+   "msg": {}
+  }
+ ],
+ "timeoutMs": 800
+}

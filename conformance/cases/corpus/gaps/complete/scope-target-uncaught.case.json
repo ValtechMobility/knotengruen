@@ -1,0 +1,105 @@
+{
+ "name": "gap: complete: complete scope target-uncaught",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "g1",
+   "type": "group",
+   "name": "G",
+   "nodes": [
+    "chg",
+    "c1"
+   ],
+   "style": {}
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "chg",
+   "type": "change",
+   "g": "g1",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "g",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "ch2",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "x",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "c1",
+   "type": "complete",
+   "wires": [
+    [
+     "h1"
+    ]
+   ],
+   "scope": [
+    "ch2"
+   ],
+   "uncaught": true
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "chg",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "ch2",
+   "msg": {
+    "payload": 2
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

@@ -1,0 +1,12 @@
+{
+  "messages": [
+    {
+      "node": "153eb0ff.5622df",
+      "msg": {
+        "payload": "# Price List of Fruits\n\n- apple: 100\n- orange: 80\n- banana: 210\n",
+        "topic": "Fruits"
+      }
+    }
+  ],
+  "errors": []
+}

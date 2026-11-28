@@ -1,0 +1,83 @@
+Knotengruen
+Copyright 2026 Valtech Mobility GmbH
+
+This product is a Kotlin Multiplatform reimplementation of the Node-RED runtime and
+contains code and tests ported from, or derived from, the following works:
+
+- Node-RED 5.0.8 (runtime, core nodes, util, tests, en-US message catalogs)
+  Copyright OpenJS Foundation and other contributors, https://openjsf.org/
+  Licensed under the Apache License, Version 2.0
+  https://github.com/node-red/node-red
+
+- node-red-contrib-throttle 0.1.7 and node-red-contrib-counter 0.1.6 (node behaviour ported to
+  nodes-contrib; editor HTML, icons and their LICENSE files included unchanged in nodes-contrib-editor)
+  — Apache License 2.0,
+  Copyright 2016 Daniel 'Eisbehr' Kern, https://github.com/dkern/node-red-throttle,
+  https://github.com/dkern/node-red-counter
+
+- mustache.js 4.2.0 (template engine port) — MIT License,
+  Copyright (c) 2009 Chris Wanstrath (Ruby), Copyright (c) 2010-2014 Jan Lehnardt (JavaScript),
+  Copyright (c) 2010-2015 The mustache.js community
+- cronosjs 1.7.1 (cron expression port) — ISC License, Copyright (c) 2019, James Clarke
+- moment 2.31.0 (date format tokens port) — MIT License, Copyright (c) OpenJS Foundation and other contributors
+- js-yaml 4.3.2 (YAML output subset of the template node) — MIT License, Copyright (C) 2011-2015 by Vitaly Puzrin
+- lodash.clonedeep 4.5.0 (RED.util.cloneMessage behaviour) — MIT License,
+  Copyright jQuery Foundation and other contributors <https://jquery.org/>,
+  based on Underscore.js, copyright Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors
+- cookie 0.7.2 (cookie parse/serialize port, http request) — MIT License,
+  Copyright (c) 2012-2014 Roman Shtylman, Copyright (c) 2015 Douglas Christopher Wilson
+- tough-cookie 5.1.2 (cookie matching rules and date parsing, http request) — BSD-3-Clause License,
+  Copyright (c) 2015, Salesforce.com, Inc.
+- hash-sum 2.0.0 (hash port, http request) — MIT License, Copyright (c) 2014 Nicolas Bevacqua
+- Node.js util.inspect (subset port for debug output) — MIT License,
+  Copyright Node.js contributors. All rights reserved. https://github.com/nodejs/node
+- mustache spec (test data, not shipped) — MIT License, https://github.com/mustache/spec
+
+The full licence texts of the MIT, ISC and BSD works above are in the file THIRD-PARTY-LICENSES, shipped next
+to this NOTICE in every artifact.
+
+The published artifacts use the following libraries (the npm package bundles their Kotlin/JS
+output; the Maven/AAR/klib artifacts declare them as dependencies):
+
+- Kotlin standard library 2.0.21, kotlinx.coroutines 1.7.3, kotlinx.serialization 1.7.3,
+  kotlinx-io 0.3.5, Ktor 2.1.3 (Android/JVM only, dependency of
+  admin-api and admin-embed, not bundled) — Apache License 2.0,
+  Copyright JetBrains s.r.o. and contributors
+- KotlinCrypto hash 0.5.1 — Apache License 2.0, Copyright the KotlinCrypto authors
+- OkHttp 4.x (4.9.3-4.12.x; Android/JVM only, dependency of nodes-network, not bundled) — Apache License 2.0,
+  Copyright Square, Inc.
+- their transitive dependencies (docs/LICENSES.md in the source repository lists them) are under the Apache
+  License 2.0, except SLF4J API (Android/JVM only, dependency of Ktor in the admin modules, not bundled)
+  — MIT License,
+  Copyright (c) 2004-2023 QOS.ch
+
+The location_switch editor (nodes-extra, served to the browser by the admin hosts) bundles,
+unmodified, and contains code derived from:
+
+- Leaflet 1.9.4 — BSD 2-Clause License, Copyright (c) 2010-2023, Volodymyr Agafonkin,
+  Copyright (c) 2010-2011, CloudMade (licence text shipped as resources/knotengruen-extra/leaflet/LICENSE.txt)
+- leaflet-geoman-free 2.20.2 — MIT License, Copyright (c) 2017 Sumit Kumar (licence text shipped as
+  resources/knotengruen-extra/leaflet-geoman/LICENSE.txt); its minified build contains the following libraries,
+  whose licence texts are shipped as resources/knotengruen-extra/leaflet-geoman/THIRD-PARTY-LICENSES.txt:
+  - lodash — MIT License, Copyright OpenJS Foundation and other contributors <https://openjsf.org/>
+  - Turf.js modules 7.4.0 — MIT License, Copyright (c) 2017 TurfJS
+  - polyclip-ts — MIT License, Copyright (c) 2022 Luiz Felipe Machado Barboza
+  - splaytree-ts — BSD 3-Clause License, Copyright (c) 2022, Luiz Felipe Machado Barboza
+  - bignumber.js — MIT License, Copyright (c) Michael Mclaughlin
+  - rbush — MIT License, Copyright (c) 2016 Vladimir Agafonkin
+  - quickselect, tinyqueue — ISC License, Copyright (c) 2018 / 2017, Vladimir Agafonkin
+  - point-in-polygon-hao — MIT License, Copyright (c) 2021 Rowan Winsemius
+  - robust-predicates — Unlicense (public domain)
+  - tslib — 0BSD License, Copyright (c) Microsoft Corporation
+- @mapbox/geojson-rewind 0.5.2 (ring orientation algorithm) — ISC License, Copyright (c) 2020, Mapbox
+
+At runtime the editor is served from the unmodified npm packages @node-red/editor-client and
+@node-red/nodes 5.0.8 (Apache License 2.0), which are not part of this repository or of the
+runtime artifacts.
+
+The source repository (not the published artifacts) contains conformance test flows from the
+Node-RED flow library https://flows.nodered.org (conformance/corpus/flows-library), used under the
+OpenJS Foundation Terms of Use: user submissions in the form of source code are governed by the
+OpenJS Foundation IP Policy (contributions under the project's code licence, for Node-RED the
+Apache License 2.0); any other user content is licensed under Creative Commons Attribution 4.0
+International (CC BY 4.0). The author and URL of each flow are listed in conformance/corpus/SOURCES.md.

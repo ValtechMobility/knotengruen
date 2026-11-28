@@ -1,0 +1,99 @@
+{
+ "name": "gap: catch: catch scope target",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "g1",
+   "type": "group",
+   "name": "G",
+   "nodes": [
+    "rg",
+    "c1"
+   ],
+   "style": {}
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "rg",
+   "type": "template",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "json",
+   "syntax": "mustache",
+   "template": "{{payload}",
+   "output": "json",
+   "wires": [
+    []
+   ],
+   "g": "g1"
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "r2",
+   "type": "template",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "json",
+   "syntax": "mustache",
+   "template": "{{payload}",
+   "output": "json",
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "c1",
+   "type": "catch",
+   "wires": [
+    [
+     "h1"
+    ]
+   ],
+   "scope": [
+    "r2"
+   ],
+   "uncaught": false
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "rg",
+   "msg": {
+    "payload": "bad-group"
+   }
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "r2",
+   "msg": {
+    "payload": "bad-other"
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

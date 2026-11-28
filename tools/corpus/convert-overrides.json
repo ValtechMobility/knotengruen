@@ -1,0 +1,398 @@
+{
+ "flows-library/020546215faf4bb2ca4b1ebcac609154.json": {
+  "note": "subflow definition only; a tab, an instance and two helpers were added",
+  "add": [
+   {
+    "id": "t1",
+    "type": "tab"
+   },
+   {
+    "id": "sfi",
+    "type": "subflow:6d565a3c.17c584",
+    "z": "t1",
+    "wires": [
+     [
+      "h1"
+     ],
+     [
+      "h2"
+     ]
+    ],
+    "x": 900,
+    "y": 80
+   },
+   {
+    "id": "h1",
+    "type": "helper",
+    "z": "t1",
+    "x": 900,
+    "y": 120
+   },
+   {
+    "id": "h2",
+    "type": "helper",
+    "z": "t1",
+    "x": 900,
+    "y": 160
+   }
+  ],
+  "steps": [
+   {
+    "receive": "sfi",
+    "msg": {
+     "payload": "click"
+    }
+   },
+   {
+    "waitMs": 50
+   },
+   {
+    "receive": "sfi",
+    "msg": {
+     "payload": "click"
+    }
+   },
+   {
+    "waitMs": 50
+   },
+   {
+    "receive": "sfi",
+    "msg": {
+     "payload": "click"
+    }
+   }
+  ],
+  "timeoutMs": 500
+ },
+ "flows-library/07f42c03e2b093186c21bf20f5e9a5d3.json": {
+  "note": "link out nodes had no targets; they now link to added link in nodes wired to helpers",
+  "patch": {
+   "dbd89dca.7eb9e": {
+    "links": [
+     "li1"
+    ]
+   },
+   "f3e194ce.857478": {
+    "links": [
+     "li2"
+    ]
+   }
+  },
+  "add": [
+   {
+    "id": "li1",
+    "type": "link in",
+    "z": "a0f3fb3a.bc1338",
+    "links": [
+     "dbd89dca.7eb9e"
+    ],
+    "wires": [
+     [
+      "h1"
+     ]
+    ],
+    "x": 900,
+    "y": 40
+   },
+   {
+    "id": "li2",
+    "type": "link in",
+    "z": "a0f3fb3a.bc1338",
+    "links": [
+     "f3e194ce.857478"
+    ],
+    "wires": [
+     [
+      "h2"
+     ]
+    ],
+    "x": 900,
+    "y": 80
+   },
+   {
+    "id": "h1",
+    "type": "helper",
+    "z": "a0f3fb3a.bc1338",
+    "x": 900,
+    "y": 120
+   },
+   {
+    "id": "h2",
+    "type": "helper",
+    "z": "a0f3fb3a.bc1338",
+    "x": 900,
+    "y": 160
+   }
+  ],
+  "steps": [
+   {
+    "receive": "5a8784e6.22abfc",
+    "msg": {
+     "user_id": "@user1:m.company.co",
+     "payload": "a"
+    }
+   },
+   {
+    "receive": "5a8784e6.22abfc",
+    "msg": {
+     "user_id": "@user2:m.company.co",
+     "payload": "b"
+    }
+   },
+   {
+    "receive": "5a8784e6.22abfc",
+    "msg": {
+     "user_id": "@x:m.tekos.co",
+     "payload": "c"
+    }
+   },
+   {
+    "receive": "5a8784e6.22abfc",
+    "msg": {
+     "user_id": "@mallory:evil.example",
+     "payload": "d"
+    }
+   },
+   {
+    "receive": "5a8784e6.22abfc",
+    "msg": {
+     "payload": "no user"
+    }
+   }
+  ],
+  "timeoutMs": 500
+ },
+ "flows-library/24568df7c3dfd1708f9836073ec0edb4.json": {
+  "note": "subflow instance output wired to an added helper",
+  "patch": {
+   "5bac73c2.4d875c": {
+    "wires": [
+     [
+      "h1"
+     ]
+    ]
+   }
+  },
+  "add": [
+   {
+    "id": "h1",
+    "type": "helper",
+    "z": "269beaba.bcdf66",
+    "x": 900,
+    "y": 40
+   }
+  ],
+  "steps": [
+   {
+    "receive": "5bac73c2.4d875c",
+    "msg": {
+     "payload": false
+    }
+   },
+   {
+    "receive": "5bac73c2.4d875c",
+    "msg": {
+     "payload": true
+    }
+   },
+   {
+    "receive": "5bac73c2.4d875c",
+    "msg": {
+     "payload": true
+    }
+   },
+   {
+    "receive": "5bac73c2.4d875c",
+    "msg": {
+     "payload": false
+    }
+   },
+   {
+    "receive": "5bac73c2.4d875c",
+    "msg": {
+     "payload": true
+    }
+   }
+  ],
+  "timeoutMs": 500
+ },
+ "nodered-examples/function/delay/02 - Delay message by message property.json": {
+  "note": "second inject delays 1500 ms instead of 10 s",
+  "patch": {
+   "6cdf7297.bf5a8c": {
+    "payload": "delay 1.5s",
+    "props": [
+     {
+      "p": "payload"
+     },
+     {
+      "p": "topic",
+      "vt": "str"
+     },
+     {
+      "p": "delay",
+      "v": "1500",
+      "vt": "num"
+     }
+    ]
+   }
+  },
+  "timeoutMs": 2000
+ },
+ "nodered-examples/function/delay/03 - Reset or flush pending message.json": {
+  "allowLongTimers": true,
+  "steps": [
+   {
+    "receive": "d5cd8991.e6d2e8",
+    "msg": {}
+   },
+   {
+    "waitMs": 100
+   },
+   {
+    "receive": "3a7e1bec.8bc3d4",
+    "msg": {}
+   },
+   {
+    "waitMs": 100
+   },
+   {
+    "receive": "d5cd8991.e6d2e8",
+    "msg": {}
+   },
+   {
+    "waitMs": 100
+   },
+   {
+    "receive": "2b8b28c7.4c8978",
+    "msg": {}
+   },
+   {
+    "waitMs": 100
+   }
+  ],
+  "timeoutMs": 600
+ },
+ "nodered-examples/function/delay/04 - Limit message rate.json": {
+  "note": "rate raised from 1 to 10 msg/s",
+  "patch": {
+   "23eacc60.7290a4": {
+    "rate": "10"
+   }
+  },
+  "timeoutMs": 1500
+ },
+ "nodered-examples/function/delay/05 - Limit message rate for each topic.json": {
+  "note": "interval shortened from 2 s to 0.5 s",
+  "patch": {
+   "e0bdfcc1.cdf48": {
+    "nbRateUnits": "0.5"
+   }
+  },
+  "timeoutMs": 1500
+ },
+ "nodered-examples/function/trigger/02 - Trigger a flow if message is not received after defined time.json": {
+  "note": "trigger duration shortened from 5 s to 500 ms",
+  "patch": {
+   "cf16fb34.738f28": {
+    "duration": "500",
+    "units": "ms"
+   }
+  },
+  "steps": [
+   {
+    "receive": "e4820019.7741b",
+    "msg": {}
+   },
+   {
+    "waitMs": 300
+   },
+   {
+    "receive": "e4820019.7741b",
+    "msg": {}
+   },
+   {
+    "waitMs": 50
+   }
+  ],
+  "timeoutMs": 1200
+ },
+ "nodered-examples/function/switch/09 - Route message based on context value.json": {
+  "steps": [
+   {
+    "receive": "22bf9e89.7f55f2",
+    "msg": {}
+   },
+   {
+    "waitMs": 20
+   },
+   {
+    "receive": "fd7378.4448ec88",
+    "msg": {}
+   },
+   {
+    "waitMs": 20
+   },
+   {
+    "receive": "c2e46f80.42ee5",
+    "msg": {}
+   },
+   {
+    "waitMs": 20
+   },
+   {
+    "receive": "fd7378.4448ec88",
+    "msg": {}
+   },
+   {
+    "waitMs": 20
+   },
+   {
+    "receive": "ff766a3e.5c5fe8",
+    "msg": {}
+   },
+   {
+    "waitMs": 20
+   },
+   {
+    "receive": "fd7378.4448ec88",
+    "msg": {}
+   },
+   {
+    "waitMs": 20
+   },
+   {
+    "receive": "20591916.597ac6",
+    "msg": {}
+   },
+   {
+    "waitMs": 20
+   },
+   {
+    "receive": "fd7378.4448ec88",
+    "msg": {}
+   },
+   {
+    "waitMs": 20
+   }
+  ],
+  "timeoutMs": 500
+ },
+ "nodered-examples/function/change/04 - Set value from env var.json": {
+  "note": "tab added with env HOME so the golden does not depend on the machine",
+  "add": [
+   {
+    "id": "a32e6d69.1b13b",
+    "type": "tab",
+    "label": "Flow 1",
+    "env": [
+     {
+      "name": "HOME",
+      "value": "/home/nodered",
+      "type": "str"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "messages": [
+    {
+      "node": "9930fecd.ee0c8",
+      "msg": {
+        "payload": "Hello, World!",
+        "topic": ""
+      }
+    },
+    {
+      "node": "c58a290e.2fa438",
+      "msg": {
+        "payload": "Goodbye, World!",
+        "topic": ""
+      }
+    }
+  ],
+  "errors": []
+}

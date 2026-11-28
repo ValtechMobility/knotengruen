@@ -1,0 +1,20 @@
+{
+  "name": "trigger: invalid json op1 goes to catch via done(err); op1 nul with op2 str and infinite wait",
+  "flow": [
+    {"id": "t1", "type": "tab"},
+    {"id": "bad", "z": "t1", "type": "trigger", "op1": "{not json", "op1type": "json", "op2": "x", "op2type": "str", "duration": "20", "wires": [["o1"]]},
+    {"id": "inf", "z": "t1", "type": "trigger", "op1": "", "op1type": "nul", "op2": "late", "op2type": "str", "duration": "0", "wires": [["o2"]]},
+    {"id": "c1", "z": "t1", "type": "catch", "scope": ["bad"], "uncaught": false, "wires": [["caught"]]},
+    {"id": "o1", "z": "t1", "type": "helper", "wires": []},
+    {"id": "o2", "z": "t1", "type": "helper", "wires": []},
+    {"id": "caught", "z": "t1", "type": "helper", "wires": []}
+  ],
+  "steps": [
+    {"receive": "bad", "msg": {"payload": 1}},
+    {"receive": "inf", "msg": {"payload": 1}},
+    {"receive": "inf", "msg": {"payload": 2}},
+    {"waitMs": 100},
+    {"receive": "bad", "msg": {"payload": 2}}
+  ],
+  "timeoutMs": 300
+}

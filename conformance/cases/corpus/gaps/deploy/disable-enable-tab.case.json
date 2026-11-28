@@ -1,0 +1,284 @@
+{
+ "name": "gap: deploy: disabling a tab stops its nodes; enabling it again starts them",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "id": "t2",
+   "type": "tab",
+   "label": "Flow 2",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "d1",
+   "type": "delay",
+   "pauseType": "delay",
+   "timeout": "300",
+   "timeoutUnits": "milliseconds",
+   "drop": false,
+   "outputs": 1,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t2",
+   "x": 220,
+   "y": 120,
+   "id": "d2",
+   "type": "delay",
+   "pauseType": "delay",
+   "timeout": "300",
+   "timeoutUnits": "milliseconds",
+   "drop": false,
+   "outputs": 1,
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t2",
+   "x": 230,
+   "y": 160,
+   "id": "c2",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "v1",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t2",
+   "x": 240,
+   "y": 200,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "d1",
+   "msg": {
+    "payload": "tab1 kept"
+   }
+  },
+  {
+   "receive": "d2",
+   "msg": {
+    "payload": "tab2 dropped"
+   }
+  },
+  {
+   "deploy": [
+    {
+     "id": "t1",
+     "type": "tab",
+     "label": "Flow 1",
+     "env": []
+    },
+    {
+     "id": "t2",
+     "type": "tab",
+     "label": "Flow 2",
+     "env": [],
+     "disabled": true
+    },
+    {
+     "z": "t1",
+     "x": 200,
+     "y": 40,
+     "id": "d1",
+     "type": "delay",
+     "pauseType": "delay",
+     "timeout": "300",
+     "timeoutUnits": "milliseconds",
+     "drop": false,
+     "outputs": 1,
+     "wires": [
+      [
+       "h1"
+      ]
+     ]
+    },
+    {
+     "z": "t1",
+     "x": 210,
+     "y": 80,
+     "id": "h1",
+     "type": "helper",
+     "wires": []
+    },
+    {
+     "z": "t2",
+     "x": 220,
+     "y": 120,
+     "id": "d2",
+     "type": "delay",
+     "pauseType": "delay",
+     "timeout": "300",
+     "timeoutUnits": "milliseconds",
+     "drop": false,
+     "outputs": 1,
+     "wires": [
+      [
+       "h2"
+      ]
+     ]
+    },
+    {
+     "z": "t2",
+     "x": 230,
+     "y": 160,
+     "id": "c2",
+     "type": "change",
+     "rules": [
+      {
+       "t": "set",
+       "p": "payload",
+       "pt": "msg",
+       "to": "v1",
+       "tot": "str"
+      }
+     ],
+     "wires": [
+      [
+       "h2"
+      ]
+     ]
+    },
+    {
+     "z": "t2",
+     "x": 240,
+     "y": 200,
+     "id": "h2",
+     "type": "helper",
+     "wires": []
+    }
+   ],
+   "deployType": "flows"
+  },
+  {
+   "deploy": [
+    {
+     "id": "t1",
+     "type": "tab",
+     "label": "Flow 1",
+     "env": []
+    },
+    {
+     "id": "t2",
+     "type": "tab",
+     "label": "Flow 2",
+     "env": []
+    },
+    {
+     "z": "t1",
+     "x": 200,
+     "y": 40,
+     "id": "d1",
+     "type": "delay",
+     "pauseType": "delay",
+     "timeout": "300",
+     "timeoutUnits": "milliseconds",
+     "drop": false,
+     "outputs": 1,
+     "wires": [
+      [
+       "h1"
+      ]
+     ]
+    },
+    {
+     "z": "t1",
+     "x": 210,
+     "y": 80,
+     "id": "h1",
+     "type": "helper",
+     "wires": []
+    },
+    {
+     "z": "t2",
+     "x": 220,
+     "y": 120,
+     "id": "d2",
+     "type": "delay",
+     "pauseType": "delay",
+     "timeout": "300",
+     "timeoutUnits": "milliseconds",
+     "drop": false,
+     "outputs": 1,
+     "wires": [
+      [
+       "h2"
+      ]
+     ]
+    },
+    {
+     "z": "t2",
+     "x": 230,
+     "y": 160,
+     "id": "c2",
+     "type": "change",
+     "rules": [
+      {
+       "t": "set",
+       "p": "payload",
+       "pt": "msg",
+       "to": "v1",
+       "tot": "str"
+      }
+     ],
+     "wires": [
+      [
+       "h2"
+      ]
+     ]
+    },
+    {
+     "z": "t2",
+     "x": 240,
+     "y": 200,
+     "id": "h2",
+     "type": "helper",
+     "wires": []
+    }
+   ],
+   "deployType": "flows"
+  },
+  {
+   "receive": "c2",
+   "msg": {}
+  }
+ ],
+ "timeoutMs": 800
+}

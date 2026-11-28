@@ -1,0 +1,92 @@
+{
+ "name": "gap: template: template output into flow and global context",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "tf",
+   "type": "template",
+   "field": "tf",
+   "fieldType": "flow",
+   "format": "handlebars",
+   "syntax": "mustache",
+   "template": "F={{payload}}",
+   "output": "str",
+   "wires": [
+    [
+     "tg"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "tg",
+   "type": "template",
+   "field": "tg",
+   "fieldType": "global",
+   "format": "handlebars",
+   "syntax": "mustache",
+   "template": "{\"g\":{{payload}}}",
+   "output": "json",
+   "wires": [
+    [
+     "rd"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "rd",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "f",
+     "pt": "msg",
+     "to": "tf",
+     "tot": "flow"
+    },
+    {
+     "t": "set",
+     "p": "g",
+     "pt": "msg",
+     "to": "tg",
+     "tot": "global"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "tf",
+   "msg": {
+    "payload": 7
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

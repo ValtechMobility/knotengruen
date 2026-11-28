@@ -1,0 +1,111 @@
+{
+ "name": "gap: delay: reset, flush (with count) and toFront on a rate limited queue",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "d",
+   "type": "delay",
+   "pauseType": "rate",
+   "timeout": "5",
+   "timeoutUnits": "seconds",
+   "rate": "1",
+   "nbRateUnits": "1",
+   "rateUnits": "minute",
+   "drop": false,
+   "allowrate": false,
+   "outputs": 1,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "d",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "receive": "d",
+   "msg": {
+    "payload": 2
+   }
+  },
+  {
+   "receive": "d",
+   "msg": {
+    "payload": 3
+   }
+  },
+  {
+   "receive": "d",
+   "msg": {
+    "payload": 4,
+    "toFront": true
+   }
+  },
+  {
+   "waitMs": 30
+  },
+  {
+   "receive": "d",
+   "msg": {
+    "flush": 2
+   }
+  },
+  {
+   "waitMs": 30
+  },
+  {
+   "receive": "d",
+   "msg": {
+    "reset": true
+   }
+  },
+  {
+   "waitMs": 30
+  },
+  {
+   "receive": "d",
+   "msg": {
+    "payload": 5
+   }
+  },
+  {
+   "receive": "d",
+   "msg": {
+    "payload": 6
+   }
+  },
+  {
+   "waitMs": 30
+  },
+  {
+   "receive": "d",
+   "msg": {
+    "flush": true,
+    "payload": "flushmsg"
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

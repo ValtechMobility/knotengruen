@@ -1,0 +1,90 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "end"
+      }
+    }
+  ],
+  "errors": [],
+  "debug": [
+    {
+      "id": "d1",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "property": "payload",
+      "msg": "NaN",
+      "format": "number"
+    },
+    {
+      "id": "d1",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "property": "payload",
+      "msg": {
+        "nan": {
+          "__enc__": true,
+          "type": "number",
+          "data": "NaN"
+        },
+        "inf": {
+          "__enc__": true,
+          "type": "number",
+          "data": "Infinity"
+        },
+        "ninf": {
+          "__enc__": true,
+          "type": "number",
+          "data": "-Infinity"
+        },
+        "buf": {
+          "type": "Buffer",
+          "data": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "__enc__": true,
+          "length": 12
+        },
+        "small": {
+          "type": "Buffer",
+          "data": [
+            255
+          ],
+          "__enc__": true,
+          "length": 1
+        },
+        "when": "2024-06-15...",
+        "list": {
+          "__enc__": true,
+          "type": "array",
+          "data": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "length": 12
+        }
+      },
+      "format": "Object"
+    }
+  ]
+}

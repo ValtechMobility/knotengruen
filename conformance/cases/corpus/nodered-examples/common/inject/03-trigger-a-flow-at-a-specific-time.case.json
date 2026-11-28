@@ -1,0 +1,50 @@
+{
+ "name": "corpus: nodered-examples/common/inject/03 - Trigger a flow at a specific time",
+ "source": "conformance/corpus/nodered-examples/common/inject/03 - Trigger a flow at a specific time.json",
+ "flow": [
+  {
+   "id": "a4060d5d.a3c92",
+   "type": "comment",
+   "z": "568c3a2a.5efbf4",
+   "name": "Trigger a flow at a specific time",
+   "info": "Inject node can be used to trigger a flow at a specific time. \n\nSee Node-RED cookbook [item](https://cookbook.nodered.org/basic/trigger-at-time).",
+   "x": 190,
+   "y": 60,
+   "wires": []
+  },
+  {
+   "id": "468db06c.bafdd",
+   "type": "inject",
+   "z": "568c3a2a.5efbf4",
+   "name": "",
+   "topic": "",
+   "payload": "It is 4pm on a weekday!",
+   "payloadType": "str",
+   "repeat": "",
+   "crontab": "",
+   "once": false,
+   "x": 250,
+   "y": 120,
+   "wires": [
+    [
+     "1ccc3174.cb926f"
+    ]
+   ]
+  },
+  {
+   "id": "1ccc3174.cb926f",
+   "type": "helper",
+   "z": "568c3a2a.5efbf4",
+   "x": 470,
+   "y": 120,
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "468db06c.bafdd",
+   "msg": {}
+  }
+ ],
+ "timeoutMs": 300
+}

@@ -1,0 +1,26 @@
+{
+  "messages": [
+    {
+      "node": "903f0813.e99318",
+      "msg": {
+        "payload": "negative",
+        "topic": ""
+      }
+    },
+    {
+      "node": "6d4214c1.524a9c",
+      "msg": {
+        "payload": "zero",
+        "topic": ""
+      }
+    },
+    {
+      "node": "efb63613.b0aa08",
+      "msg": {
+        "payload": "positive",
+        "topic": ""
+      }
+    }
+  ],
+  "errors": []
+}

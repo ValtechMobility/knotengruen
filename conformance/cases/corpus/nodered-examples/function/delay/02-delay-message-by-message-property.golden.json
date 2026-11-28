@@ -1,0 +1,37 @@
+{
+  "messages": [
+    {
+      "node": "59b7b67a.a8e888",
+      "msg": {
+        "payload": "delay 1s",
+        "topic": "",
+        "delay": 1000
+      }
+    },
+    {
+      "node": "59b7b67a.a8e888",
+      "msg": {
+        "payload": "delay 1.5s",
+        "topic": "",
+        "delay": 1500
+      }
+    },
+    {
+      "node": "74ba3d1c.666034",
+      "msg": {
+        "payload": "Goodbye, World!",
+        "topic": "",
+        "delay": 1000
+      }
+    },
+    {
+      "node": "74ba3d1c.666034",
+      "msg": {
+        "payload": "Goodbye, World!",
+        "topic": "",
+        "delay": 1500
+      }
+    }
+  ],
+  "errors": []
+}

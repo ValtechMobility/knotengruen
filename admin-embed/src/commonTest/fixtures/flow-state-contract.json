@@ -1,0 +1,784 @@
+[
+ {
+  "name": "disabled",
+  "settings": {
+   "flowFile": "flows.json",
+   "credentialSecret": false
+  },
+  "steps": [
+   {
+    "name": "settings",
+    "method": "GET",
+    "path": "/settings",
+    "headers": {},
+    "status": 200,
+    "response": {
+     "runtimeState": {
+      "enabled": false,
+      "ui": false
+     }
+    },
+    "comms": [
+     {
+      "topic": "notification/runtime-state",
+      "data": {
+       "state": "start"
+      }
+     },
+     {
+      "topic": "notification/runtime-deploy",
+      "data": {
+       "revision": "8fd1f4afb32cadf413efb15ed43cfa32a2dafc774f7cce9473f9923c6f3664e7"
+      }
+     },
+     {
+      "topic": "status/d1",
+      "data": {
+       "text": "hi",
+       "fill": "grey",
+       "shape": "dot"
+      }
+     }
+    ],
+    "log": [
+     "[info] Starting flows",
+     "[info] Started flows"
+    ],
+    "runtimeConfig": {
+     "instanceId": "6e9049adca0d1a0b"
+    }
+   },
+   {
+    "name": "get state",
+    "method": "GET",
+    "path": "/flows/state",
+    "headers": {},
+    "status": 200,
+    "response": {
+     "state": "start"
+    },
+    "comms": [],
+    "log": [],
+    "runtimeConfig": {
+     "instanceId": "6e9049adca0d1a0b"
+    }
+   },
+   {
+    "name": "post stop",
+    "method": "POST",
+    "path": "/flows/state",
+    "headers": {},
+    "body": {
+     "state": "stop"
+    },
+    "status": 404,
+    "response": {
+     "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /flows/state</pre>\n</body>\n</html>"
+    },
+    "comms": [],
+    "log": [],
+    "runtimeConfig": {
+     "instanceId": "6e9049adca0d1a0b"
+    }
+   },
+   {
+    "name": "get state after post",
+    "method": "GET",
+    "path": "/flows/state",
+    "headers": {},
+    "status": 200,
+    "response": {
+     "state": "start"
+    },
+    "comms": [],
+    "log": [],
+    "runtimeConfig": {
+     "instanceId": "6e9049adca0d1a0b"
+    }
+   }
+  ]
+ },
+ {
+  "name": "api only",
+  "settings": {
+   "flowFile": "flows.json",
+   "credentialSecret": false,
+   "runtimeState": {
+    "enabled": true
+   }
+  },
+  "steps": [
+   {
+    "name": "settings",
+    "method": "GET",
+    "path": "/settings",
+    "headers": {},
+    "status": 200,
+    "response": {
+     "runtimeState": {
+      "enabled": true,
+      "ui": false
+     }
+    },
+    "comms": [
+     {
+      "topic": "notification/runtime-state",
+      "data": {
+       "state": "start"
+      }
+     },
+     {
+      "topic": "notification/runtime-deploy",
+      "data": {
+       "revision": "8fd1f4afb32cadf413efb15ed43cfa32a2dafc774f7cce9473f9923c6f3664e7"
+      }
+     },
+     {
+      "topic": "status/d1",
+      "data": {
+       "text": "hi",
+       "fill": "grey",
+       "shape": "dot"
+      }
+     }
+    ],
+    "log": [
+     "[info] Starting flows",
+     "[info] Started flows"
+    ],
+    "runtimeConfig": {
+     "instanceId": "78f73174895f73ec"
+    }
+   }
+  ]
+ },
+ {
+  "name": "ui without api",
+  "settings": {
+   "flowFile": "flows.json",
+   "credentialSecret": false,
+   "runtimeState": {
+    "enabled": false,
+    "ui": true
+   }
+  },
+  "steps": [
+   {
+    "name": "settings",
+    "method": "GET",
+    "path": "/settings",
+    "headers": {},
+    "status": 200,
+    "response": {
+     "runtimeState": {
+      "enabled": false,
+      "ui": false
+     }
+    },
+    "comms": [
+     {
+      "topic": "notification/runtime-state",
+      "data": {
+       "state": "start"
+      }
+     },
+     {
+      "topic": "notification/runtime-deploy",
+      "data": {
+       "revision": "8fd1f4afb32cadf413efb15ed43cfa32a2dafc774f7cce9473f9923c6f3664e7"
+      }
+     },
+     {
+      "topic": "status/d1",
+      "data": {
+       "text": "hi",
+       "fill": "grey",
+       "shape": "dot"
+      }
+     }
+    ],
+    "log": [
+     "[info] Starting flows",
+     "[info] Started flows"
+    ],
+    "runtimeConfig": {
+     "instanceId": "cd4b49304a5d6808"
+    }
+   },
+   {
+    "name": "post stop",
+    "method": "POST",
+    "path": "/flows/state",
+    "headers": {},
+    "body": {
+     "state": "stop"
+    },
+    "status": 404,
+    "response": {
+     "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /flows/state</pre>\n</body>\n</html>"
+    },
+    "comms": [],
+    "log": [],
+    "runtimeConfig": {
+     "instanceId": "cd4b49304a5d6808"
+    }
+   }
+  ]
+ },
+ {
+  "name": "enabled",
+  "settings": {
+   "flowFile": "flows.json",
+   "credentialSecret": false,
+   "runtimeState": {
+    "enabled": true,
+    "ui": true
+   }
+  },
+  "steps": [
+   {
+    "name": "settings",
+    "method": "GET",
+    "path": "/settings",
+    "headers": {},
+    "status": 200,
+    "response": {
+     "runtimeState": {
+      "enabled": true,
+      "ui": true
+     }
+    },
+    "comms": [
+     {
+      "topic": "notification/runtime-state",
+      "data": {
+       "state": "start"
+      }
+     },
+     {
+      "topic": "notification/runtime-deploy",
+      "data": {
+       "revision": "8fd1f4afb32cadf413efb15ed43cfa32a2dafc774f7cce9473f9923c6f3664e7"
+      }
+     },
+     {
+      "topic": "status/d1",
+      "data": {
+       "text": "hi",
+       "fill": "grey",
+       "shape": "dot"
+      }
+     }
+    ],
+    "log": [
+     "[info] Starting flows",
+     "[info] Started flows"
+    ],
+    "runtimeConfig": {
+     "instanceId": "b12a4ab57d898375"
+    }
+   },
+   {
+    "name": "get state",
+    "method": "GET",
+    "path": "/flows/state",
+    "headers": {},
+    "status": 200,
+    "response": {
+     "state": "start"
+    },
+    "comms": [],
+    "log": [],
+    "runtimeConfig": {
+     "instanceId": "b12a4ab57d898375"
+    }
+   },
+   {
+    "name": "stop",
+    "method": "POST",
+    "path": "/flows/state",
+    "headers": {},
+    "body": {
+     "state": "stop"
+    },
+    "status": 200,
+    "response": {
+     "state": "stop"
+    },
+    "comms": [
+     {
+      "topic": "status/d1",
+      "data": {}
+     },
+     {
+      "topic": "notification/runtime-state",
+      "data": {
+       "state": "stop"
+      }
+     }
+    ],
+    "log": [
+     "[info] Stopping flows",
+     "[info] Stopped flows"
+    ],
+    "runtimeConfig": {
+     "instanceId": "b12a4ab57d898375",
+     "runtimeFlowState": "stop"
+    }
+   },
+   {
+    "name": "get state stopped",
+    "method": "GET",
+    "path": "/flows/state",
+    "headers": {},
+    "status": 200,
+    "response": {
+     "state": "stop"
+    },
+    "comms": [],
+    "log": [],
+    "runtimeConfig": {
+     "instanceId": "b12a4ab57d898375",
+     "runtimeFlowState": "stop"
+    }
+   },
+   {
+    "name": "stop again",
+    "method": "POST",
+    "path": "/flows/state",
+    "headers": {},
+    "body": {
+     "state": "stop"
+    },
+    "status": 200,
+    "response": {
+     "state": "stop"
+    },
+    "comms": [],
+    "log": [],
+    "runtimeConfig": {
+     "instanceId": "b12a4ab57d898375",
+     "runtimeFlowState": "stop"
+    }
+   },
+   {
+    "name": "flows while stopped",
+    "method": "GET",
+    "path": "/flows",
+    "headers": {
+     "Node-RED-API-Version": "v2"
+    },
+    "status": 200,
+    "response": {
+     "rev": "<rev>"
+    },
+    "comms": [],
+    "log": [],
+    "runtimeConfig": {
+     "instanceId": "b12a4ab57d898375",
+     "runtimeFlowState": "stop"
+    }
+   },
+   {
+    "name": "deploy while stopped",
+    "method": "POST",
+    "path": "/flows",
+    "headers": {
+     "Node-RED-API-Version": "v2",
+     "Node-RED-Deployment-Type": "nodes"
+    },
+    "body": {
+     "flows": [
+      {
+       "id": "t1",
+       "type": "tab",
+       "label": "Flow 1",
+       "disabled": false,
+       "info": "",
+       "env": []
+      },
+      {
+       "id": "i1",
+       "type": "inject",
+       "z": "t1",
+       "name": "",
+       "props": [
+        {
+         "p": "payload"
+        }
+       ],
+       "repeat": "",
+       "crontab": "",
+       "once": true,
+       "onceDelay": 0.1,
+       "topic": "",
+       "payload": "changed",
+       "payloadType": "str",
+       "x": 100,
+       "y": 80,
+       "wires": [
+        [
+         "d1"
+        ]
+       ]
+      },
+      {
+       "id": "d1",
+       "type": "debug",
+       "z": "t1",
+       "name": "",
+       "active": true,
+       "tosidebar": true,
+       "console": false,
+       "tostatus": true,
+       "complete": "payload",
+       "targetType": "msg",
+       "statusVal": "payload",
+       "statusType": "auto",
+       "x": 300,
+       "y": 80,
+       "wires": []
+      }
+     ]
+    },
+    "status": 200,
+    "response": {
+     "rev": "<rev>"
+    },
+    "comms": [
+     {
+      "topic": "notification/runtime-deploy",
+      "data": {
+       "revision": "1318fef180008808bc786396e18e95954a0ea0f84b471793b607bcb7646ee7e3"
+      }
+     }
+    ],
+    "log": [
+     "[info] Updated flows"
+    ],
+    "runtimeConfig": {
+     "instanceId": "b12a4ab57d898375",
+     "runtimeFlowState": "stop"
+    }
+   },
+   {
+    "name": "get state after deploy",
+    "method": "GET",
+    "path": "/flows/state",
+    "headers": {},
+    "status": 200,
+    "response": {
+     "state": "stop"
+    },
+    "comms": [],
+    "log": [],
+    "runtimeConfig": {
+     "instanceId": "b12a4ab57d898375",
+     "runtimeFlowState": "stop"
+    }
+   },
+   {
+    "name": "reload while stopped",
+    "method": "POST",
+    "path": "/flows",
+    "headers": {
+     "Node-RED-API-Version": "v2",
+     "Node-RED-Deployment-Type": "reload"
+    },
+    "status": 200,
+    "response": {
+     "rev": "<rev>"
+    },
+    "comms": [
+     {
+      "topic": "notification/runtime-state",
+      "data": {}
+     },
+     {
+      "topic": "notification/runtime-state",
+      "data": {
+       "state": "stop",
+       "deploy": true
+      }
+     },
+     {
+      "topic": "notification/runtime-deploy",
+      "data": {
+       "revision": "1318fef180008808bc786396e18e95954a0ea0f84b471793b607bcb7646ee7e3"
+      }
+     }
+    ],
+    "log": [
+     "[info] Stopped flows"
+    ],
+    "runtimeConfig": {
+     "instanceId": "b12a4ab57d898375",
+     "runtimeFlowState": "stop"
+    }
+   },
+   {
+    "name": "get state after reload",
+    "method": "GET",
+    "path": "/flows/state",
+    "headers": {},
+    "status": 200,
+    "response": {
+     "state": "stop"
+    },
+    "comms": [],
+    "log": [],
+    "runtimeConfig": {
+     "instanceId": "b12a4ab57d898375",
+     "runtimeFlowState": "stop"
+    }
+   },
+   {
+    "name": "invalid state",
+    "method": "POST",
+    "path": "/flows/state",
+    "headers": {},
+    "body": {
+     "state": "bad-state"
+    },
+    "status": 400,
+    "response": {
+     "code": "invalid_run_state",
+     "message": "Cannot change flows runtime state to 'bad-state'}"
+    },
+    "comms": [],
+    "log": [],
+    "runtimeConfig": {
+     "instanceId": "b12a4ab57d898375",
+     "runtimeFlowState": "stop"
+    }
+   },
+   {
+    "name": "missing state",
+    "method": "POST",
+    "path": "/flows/state",
+    "headers": {},
+    "body": {},
+    "status": 400,
+    "response": {
+     "code": "invalid_run_state",
+     "message": "Cannot change flows runtime state to ''}"
+    },
+    "comms": [],
+    "log": [],
+    "runtimeConfig": {
+     "instanceId": "b12a4ab57d898375",
+     "runtimeFlowState": "stop"
+    }
+   },
+   {
+    "name": "start",
+    "method": "POST",
+    "path": "/flows/state",
+    "headers": {},
+    "body": {
+     "state": "start"
+    },
+    "status": 200,
+    "response": {
+     "state": "start"
+    },
+    "comms": [
+     {
+      "topic": "status/d1",
+      "data": {
+       "fill": "grey",
+       "shape": "ring"
+      }
+     },
+     {
+      "topic": "status/d1",
+      "data": {}
+     },
+     {
+      "topic": "notification/runtime-state",
+      "data": {
+       "state": "start"
+      }
+     },
+     {
+      "topic": "status/d1",
+      "data": {
+       "text": "changed",
+       "fill": "grey",
+       "shape": "dot"
+      }
+     }
+    ],
+    "log": [
+     "[info] Starting flows",
+     "[info] Started flows"
+    ],
+    "runtimeConfig": {
+     "instanceId": "b12a4ab57d898375",
+     "runtimeFlowState": "start"
+    }
+   },
+   {
+    "name": "get state started",
+    "method": "GET",
+    "path": "/flows/state",
+    "headers": {},
+    "status": 200,
+    "response": {
+     "state": "start"
+    },
+    "comms": [],
+    "log": [],
+    "runtimeConfig": {
+     "instanceId": "b12a4ab57d898375",
+     "runtimeFlowState": "start"
+    }
+   },
+   {
+    "name": "start again",
+    "method": "POST",
+    "path": "/flows/state",
+    "headers": {},
+    "body": {
+     "state": "start"
+    },
+    "status": 200,
+    "response": {
+     "state": "start"
+    },
+    "comms": [
+     {
+      "topic": "notification/runtime-state",
+      "data": {
+       "state": "start"
+      }
+     }
+    ],
+    "log": [
+     "[info] Starting flows",
+     "[info] Started flows"
+    ],
+    "runtimeConfig": {
+     "instanceId": "b12a4ab57d898375",
+     "runtimeFlowState": "start"
+    }
+   },
+   {
+    "name": "stop before restart",
+    "method": "POST",
+    "path": "/flows/state",
+    "headers": {},
+    "body": {
+     "state": "stop"
+    },
+    "status": 200,
+    "response": {
+     "state": "stop"
+    },
+    "comms": [
+     {
+      "topic": "status/d1",
+      "data": {}
+     },
+     {
+      "topic": "notification/runtime-state",
+      "data": {
+       "state": "stop"
+      }
+     }
+    ],
+    "log": [
+     "[info] Stopping flows",
+     "[info] Stopped flows"
+    ],
+    "runtimeConfig": {
+     "instanceId": "b12a4ab57d898375",
+     "runtimeFlowState": "stop"
+    }
+   },
+   {
+    "name": "restart with stored stop",
+    "startup": true,
+    "comms": [
+     {
+      "topic": "notification/runtime-state",
+      "data": {
+       "state": "stop"
+      }
+     }
+    ],
+    "log": [
+     "[info] Stopped flows"
+    ],
+    "runtimeConfig": {
+     "instanceId": "b12a4ab57d898375",
+     "runtimeFlowState": "stop"
+    }
+   },
+   {
+    "name": "get state after restart",
+    "method": "GET",
+    "path": "/flows/state",
+    "headers": {},
+    "status": 200,
+    "response": {
+     "state": "stop"
+    },
+    "comms": [],
+    "log": [],
+    "runtimeConfig": {
+     "instanceId": "b12a4ab57d898375",
+     "runtimeFlowState": "stop"
+    }
+   },
+   {
+    "name": "start after restart",
+    "method": "POST",
+    "path": "/flows/state",
+    "headers": {},
+    "body": {
+     "state": "start"
+    },
+    "status": 200,
+    "response": {
+     "state": "start"
+    },
+    "comms": [
+     {
+      "topic": "status/d1",
+      "data": {
+       "fill": "grey",
+       "shape": "ring"
+      }
+     },
+     {
+      "topic": "status/d1",
+      "data": {}
+     },
+     {
+      "topic": "notification/runtime-state",
+      "data": {
+       "state": "start"
+      }
+     },
+     {
+      "topic": "status/d1",
+      "data": {
+       "text": "changed",
+       "fill": "grey",
+       "shape": "dot"
+      }
+     }
+    ],
+    "log": [
+     "[info] Starting flows",
+     "[info] Started flows"
+    ],
+    "runtimeConfig": {
+     "instanceId": "b12a4ab57d898375",
+     "runtimeFlowState": "start"
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,182 @@
+{
+ "name": "gap: http-request: msg.requestTimeout (timeout, NaN, negative), msg.method/msg.url overrides, invalid transport",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "to",
+   "type": "http request",
+   "method": "GET",
+   "ret": "txt",
+   "paytoqs": "ignore",
+   "url": "http://127.0.0.1:18321/slow",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "ok",
+   "type": "http request",
+   "method": "GET",
+   "ret": "txt",
+   "paytoqs": "ignore",
+   "url": "http://127.0.0.1:18321/text",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "ov",
+   "type": "http request",
+   "method": "GET",
+   "ret": "obj",
+   "paytoqs": "ignore",
+   "url": "http://127.0.0.1:18321/echo",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "ftp",
+   "type": "http request",
+   "method": "GET",
+   "ret": "txt",
+   "paytoqs": "ignore",
+   "url": "ftp://127.0.0.1/file",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "st",
+   "type": "status",
+   "scope": [
+    "ftp"
+   ],
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "to",
+   "msg": {
+    "requestTimeout": 100
+   }
+  },
+  {
+   "awaitCount": 1
+  },
+  {
+   "receive": "ok",
+   "msg": {
+    "requestTimeout": "abc"
+   }
+  },
+  {
+   "awaitCount": 2
+  },
+  {
+   "receive": "ok",
+   "msg": {
+    "requestTimeout": -1
+   }
+  },
+  {
+   "awaitCount": 3
+  },
+  {
+   "receive": "ov",
+   "msg": {
+    "method": "POST",
+    "url": "http://127.0.0.1:18321/text",
+    "payload": "p"
+   }
+  },
+  {
+   "awaitCount": 4
+  },
+  {
+   "receive": "ftp",
+   "msg": {}
+  }
+ ],
+ "expectCount": 6,
+ "timeoutMs": 3000,
+ "requires": "http-test-server",
+ "note": "warnings (nooverride, timeout-isnan/-isnegative, invalid-transport) are not captured; the status is"
+}

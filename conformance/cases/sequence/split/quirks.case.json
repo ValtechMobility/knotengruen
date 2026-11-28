@@ -1,0 +1,26 @@
+{
+  "name": "split: config errors, null payload error, missing property (no done), stacked parts, string by bin delimiter, multi-byte string delimiter on buffer-like input",
+  "flow": [
+    { "id": "bad1", "type": "split", "splt": "1", "spltType": "bin", "wires": [["h1"]] },
+    { "id": "bad2", "type": "split", "splt": 0, "spltType": "len", "wires": [["h1"]] },
+    { "id": "bad3", "type": "split", "arraySplt": "x", "wires": [["h1"]] },
+    { "id": "bad4", "type": "split", "splt": 5, "spltType": "str", "wires": [["h1"]] },
+    { "id": "s1", "type": "split", "wires": [["h1"]] },
+    { "id": "s2", "type": "split", "splt": "[52]", "spltType": "bin", "wires": [["h2"]] },
+    { "id": "s3", "type": "split", "splt": "\\t", "property": "a.b", "addname": "k", "wires": [["h3"]] },
+    { "id": "h1", "type": "helper" }, { "id": "h2", "type": "helper" }, { "id": "h3", "type": "helper" }
+  ],
+  "steps": [
+    { "receive": "s1", "msg": { "payload": null } },
+    { "receive": "s1", "msg": { "topic": "no payload" } },
+    { "receive": "s1", "msg": { "payload": 5 } },
+    { "receive": "s1", "msg": { "payload": "x\ny", "parts": { "id": "outer", "index": 3, "count": 9 } } },
+    { "receive": "s1", "msg": { "payload": [] } },
+    { "receive": "s1", "msg": { "payload": "" } },
+    { "receive": "s2", "msg": { "payload": "1234123" } },
+    { "receive": "s3", "msg": { "a": { "b": "p\tq" } } },
+    { "receive": "s3", "msg": { "a": { "b": { "x": 1, "2": "two" } } } },
+    { "receive": "bad1", "msg": { "payload": "123" } }
+  ],
+  "timeoutMs": 300
+}

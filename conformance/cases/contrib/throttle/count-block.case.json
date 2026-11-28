@@ -1,0 +1,43 @@
+{
+  "name": "throttle: count mode (string/fractional limits) and block mode with msg.reset; done is never called",
+  "flow": [
+    {"id": "t1", "type": "tab"},
+    {"id": "cnt", "z": "t1", "type": "throttle", "name": "", "throttleType": "count", "countLimit": "3", "locked": false, "wires": [["out"]]},
+    {"id": "cnt1", "z": "t1", "type": "throttle", "name": "", "throttleType": "count", "countLimit": 1, "wires": [["out"]]},
+    {"id": "cnt15", "z": "t1", "type": "throttle", "name": "", "throttleType": "count", "countLimit": 1.5, "wires": [["out"]]},
+    {"id": "blk", "z": "t1", "type": "throttle", "name": "", "throttleType": "block", "blockSize": 2, "timeLimit": 0, "wires": [["out"]]},
+    {"id": "blk0", "z": "t1", "type": "throttle", "name": "", "throttleType": "block", "blockSize": "", "wires": [["out"]]},
+    {"id": "c1", "z": "t1", "type": "catch", "scope": null, "uncaught": false, "wires": [["caught"]]},
+    {"id": "cp", "z": "t1", "type": "complete", "scope": ["cnt", "cnt1", "cnt15", "blk", "blk0"], "uncaught": false, "wires": [["done"]]},
+    {"id": "out", "z": "t1", "type": "helper", "wires": []},
+    {"id": "caught", "z": "t1", "type": "helper", "wires": []},
+    {"id": "done", "z": "t1", "type": "helper", "wires": []}
+  ],
+  "steps": [
+    {"receive": "cnt", "msg": {"payload": 1, "n": "cnt"}},
+    {"receive": "cnt", "msg": {"payload": 2, "n": "cnt"}},
+    {"receive": "cnt", "msg": {"payload": 3, "n": "cnt"}},
+    {"receive": "cnt", "msg": {"payload": 4, "n": "cnt"}},
+    {"receive": "cnt", "msg": {"payload": 5, "n": "cnt"}},
+    {"receive": "cnt", "msg": {"payload": 6, "n": "cnt"}},
+    {"receive": "cnt", "msg": {"payload": 7, "n": "cnt"}},
+    {"receive": "cnt1", "msg": {"payload": 1, "n": "cnt1"}},
+    {"receive": "cnt1", "msg": {"payload": 2, "n": "cnt1"}},
+    {"receive": "cnt15", "msg": {"payload": 1, "n": "cnt15"}},
+    {"receive": "cnt15", "msg": {"payload": 2, "n": "cnt15"}},
+    {"receive": "cnt15", "msg": {"payload": 3, "n": "cnt15"}},
+    {"receive": "cnt15", "msg": {"payload": 4, "n": "cnt15"}},
+    {"receive": "blk", "msg": {"payload": 1, "n": "blk", "reset": true}},
+    {"receive": "blk", "msg": {"payload": 2, "n": "blk"}},
+    {"receive": "blk", "msg": {"payload": 3, "n": "blk"}},
+    {"receive": "blk", "msg": {"payload": 4, "n": "blk", "reset": 0}},
+    {"receive": "blk", "msg": {"payload": 5, "n": "blk", "reset": "yes"}},
+    {"receive": "blk", "msg": {"payload": 6, "n": "blk"}},
+    {"receive": "blk", "msg": {"payload": 7, "n": "blk"}},
+    {"receive": "blk", "msg": {"payload": 8, "n": "blk"}},
+    {"receive": "blk0", "msg": {"payload": 1, "n": "blk0"}},
+    {"receive": "blk0", "msg": {"payload": 2, "n": "blk0", "reset": true}},
+    {"receive": "blk0", "msg": {"payload": 3, "n": "blk0"}}
+  ],
+  "timeoutMs": 500
+}

@@ -1,0 +1,77 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": [
+          "1",
+          "10",
+          "9",
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": [
+          "100",
+          "10",
+          "9",
+          "1"
+        ]
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "data": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "node": "h4",
+      "msg": {
+        "payload": "c",
+        "parts": {
+          "id": "00beb5132ac720ba",
+          "type": "string",
+          "ch": "\n",
+          "index": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "node": "h4",
+      "msg": {
+        "payload": "b",
+        "parts": {
+          "id": "00beb5132ac720ba",
+          "type": "string",
+          "ch": "\n",
+          "index": 1,
+          "count": 3
+        }
+      }
+    },
+    {
+      "node": "h4",
+      "msg": {
+        "payload": "a",
+        "parts": {
+          "id": "00beb5132ac720ba",
+          "type": "string",
+          "ch": "\n",
+          "index": 2,
+          "count": 3
+        }
+      }
+    }
+  ],
+  "errors": []
+}

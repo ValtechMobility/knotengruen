@@ -1,0 +1,21 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": {
+          "x": 1
+        },
+        "topic": "legacy"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "",
+        "topic": "none"
+      }
+    }
+  ],
+  "errors": []
+}

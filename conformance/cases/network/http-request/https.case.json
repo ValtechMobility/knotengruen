@@ -1,0 +1,199 @@
+{
+ "name": "http request: https with a test-only CA (text, json, POST echo, relative redirect, cookie, url without scheme from msg)",
+ "requires": [
+  "http-test-server",
+  "https-test-server"
+ ],
+ "expectCount": 6,
+ "timeoutMs": 3000,
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "type": "http request",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "paytoqs": "ignore",
+   "wires": [
+    [
+     "h1"
+    ]
+   ],
+   "id": "t",
+   "method": "GET",
+   "ret": "txt",
+   "url": "https://127.0.0.1:18322/text"
+  },
+  {
+   "z": "t1",
+   "type": "http request",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "paytoqs": "ignore",
+   "wires": [
+    [
+     "h1"
+    ]
+   ],
+   "id": "j",
+   "method": "GET",
+   "ret": "obj",
+   "url": "https://127.0.0.1:18322/json"
+  },
+  {
+   "z": "t1",
+   "type": "http request",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "paytoqs": "ignore",
+   "wires": [
+    [
+     "h1"
+    ]
+   ],
+   "id": "p",
+   "method": "POST",
+   "ret": "obj",
+   "url": "https://127.0.0.1:18322/echo"
+  },
+  {
+   "z": "t1",
+   "type": "http request",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "paytoqs": "ignore",
+   "wires": [
+    [
+     "h1"
+    ]
+   ],
+   "id": "r",
+   "method": "GET",
+   "ret": "txt",
+   "url": "https://127.0.0.1:18322/redirect"
+  },
+  {
+   "z": "t1",
+   "type": "http request",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "paytoqs": "ignore",
+   "wires": [
+    [
+     "h1"
+    ]
+   ],
+   "id": "c",
+   "method": "GET",
+   "ret": "txt",
+   "url": "https://127.0.0.1:18322/cookie"
+  },
+  {
+   "z": "t1",
+   "type": "http request",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "paytoqs": "ignore",
+   "wires": [
+    [
+     "h1"
+    ]
+   ],
+   "id": "m",
+   "method": "GET",
+   "ret": "bin",
+   "url": ""
+  },
+  {
+   "id": "h1",
+   "z": "t1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "t",
+   "msg": {}
+  },
+  {
+   "awaitCount": 1
+  },
+  {
+   "receive": "j",
+   "msg": {}
+  },
+  {
+   "awaitCount": 2
+  },
+  {
+   "receive": "p",
+   "msg": {
+    "payload": {
+     "a": 1
+    },
+    "cookies": {
+     "k": "v"
+    }
+   }
+  },
+  {
+   "awaitCount": 3
+  },
+  {
+   "receive": "r",
+   "msg": {}
+  },
+  {
+   "awaitCount": 4
+  },
+  {
+   "receive": "c",
+   "msg": {}
+  },
+  {
+   "awaitCount": 5
+  },
+  {
+   "receive": "m",
+   "msg": {
+    "url": "https://127.0.0.1:18322/bin"
+   }
+  }
+ ]
+}

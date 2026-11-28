@@ -1,0 +1,11 @@
+{
+  "messages": [
+    {
+      "node": "h2",
+      "msg": {
+        "payload": "rewired"
+      }
+    }
+  ],
+  "errors": []
+}

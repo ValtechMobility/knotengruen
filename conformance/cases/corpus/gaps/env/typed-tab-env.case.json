@@ -1,0 +1,133 @@
+{
+ "name": "gap: env: tab env of type str/num/bool/json/bin/env and ${} substitution",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": [
+    {
+     "name": "S",
+     "value": "text",
+     "type": "str"
+    },
+    {
+     "name": "N",
+     "value": "1.5",
+     "type": "num"
+    },
+    {
+     "name": "B",
+     "value": "true",
+     "type": "bool"
+    },
+    {
+     "name": "J",
+     "value": "{\"a\":[1,null]}",
+     "type": "json"
+    },
+    {
+     "name": "BIN",
+     "value": "[1,2]",
+     "type": "bin"
+    },
+    {
+     "name": "REF",
+     "value": "S",
+     "type": "env"
+    },
+    {
+     "name": "SUB",
+     "value": "${S}-${N}-${NOPE}",
+     "type": "env"
+    }
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "c",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "S",
+     "tot": "env"
+    },
+    {
+     "t": "set",
+     "p": "n",
+     "pt": "msg",
+     "to": "N",
+     "tot": "env"
+    },
+    {
+     "t": "set",
+     "p": "b",
+     "pt": "msg",
+     "to": "B",
+     "tot": "env"
+    },
+    {
+     "t": "set",
+     "p": "j",
+     "pt": "msg",
+     "to": "J",
+     "tot": "env"
+    },
+    {
+     "t": "set",
+     "p": "bin",
+     "pt": "msg",
+     "to": "BIN",
+     "tot": "env"
+    },
+    {
+     "t": "set",
+     "p": "ref",
+     "pt": "msg",
+     "to": "REF",
+     "tot": "env"
+    },
+    {
+     "t": "set",
+     "p": "sub",
+     "pt": "msg",
+     "to": "SUB",
+     "tot": "env"
+    },
+    {
+     "t": "set",
+     "p": "missing",
+     "pt": "msg",
+     "to": "NOPE",
+     "tot": "env"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "c",
+   "msg": {}
+  }
+ ],
+ "expectCount": 1,
+ "timeoutMs": 500
+}

@@ -1,0 +1,50 @@
+{
+ "name": "gap: inject: once=true fires after onceDelay without input",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "in",
+   "type": "inject",
+   "props": [
+    {
+     "p": "payload"
+    },
+    {
+     "p": "topic",
+     "vt": "str"
+    }
+   ],
+   "payload": "42",
+   "payloadType": "num",
+   "topic": "t",
+   "repeat": "",
+   "crontab": "",
+   "once": true,
+   "onceDelay": 0.1,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [],
+ "expectCount": 1,
+ "timeoutMs": 1000
+}

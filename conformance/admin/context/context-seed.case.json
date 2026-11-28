@@ -1,0 +1,186 @@
+{
+ "name": "Context Data sidebar with functionGlobalContext and the default settings.js (exportGlobalContextKeys: false): seed values fill gets in every store, keys and listings leave them out",
+ "settings": {
+  "contextStorage": {
+   "default": {
+    "module": "memory"
+   },
+   "other": {
+    "module": "memory"
+   }
+  },
+  "functionGlobalContext": {
+   "gn": 1,
+   "gs": "seed",
+   "go": {
+    "a": 1
+   },
+   "gonly": "only",
+   "gdel": "seeded"
+  }
+ },
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "disabled": false,
+   "info": "",
+   "env": []
+  },
+  {
+   "id": "i1",
+   "type": "inject",
+   "z": "t1",
+   "name": "",
+   "props": [
+    {
+     "p": "payload"
+    }
+   ],
+   "repeat": "",
+   "crontab": "",
+   "once": true,
+   "onceDelay": 0.1,
+   "topic": "",
+   "payload": "",
+   "payloadType": "str",
+   "x": 100,
+   "y": 80,
+   "wires": [
+    [
+     "f1"
+    ]
+   ]
+  },
+  {
+   "id": "f1",
+   "type": "change",
+   "z": "t1",
+   "name": "",
+   "rules": [
+    {
+     "t": "set",
+     "p": "gs",
+     "pt": "global",
+     "to": "changed",
+     "tot": "str"
+    },
+    {
+     "t": "set",
+     "p": "own",
+     "pt": "global",
+     "to": "mine",
+     "tot": "str"
+    },
+    {
+     "t": "set",
+     "p": "#:(other)::gn",
+     "pt": "global",
+     "to": "1",
+     "tot": "num"
+    },
+    {
+     "t": "set",
+     "p": "#:(other)::go",
+     "pt": "global",
+     "to": "{\"a\":1}",
+     "tot": "json"
+    },
+    {
+     "t": "set",
+     "p": "#:(other)::gs",
+     "pt": "global",
+     "to": "seed",
+     "tot": "str"
+    },
+    {
+     "t": "set",
+     "p": "#:(other)::oown",
+     "pt": "global",
+     "to": "x",
+     "tot": "str"
+    },
+    {
+     "t": "set",
+     "p": "gdel",
+     "pt": "global",
+     "to": "tmp",
+     "tot": "str"
+    },
+    {
+     "t": "delete",
+     "p": "gdel",
+     "pt": "global"
+    }
+   ],
+   "x": 300,
+   "y": 80,
+   "wires": [
+    []
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "waitMs": 700
+  },
+  {
+   "request": "GET /context/global"
+  },
+  {
+   "request": "GET /context/global?keysOnly"
+  },
+  {
+   "request": "GET /context/global?store=default"
+  },
+  {
+   "request": "GET /context/global?store=other"
+  },
+  {
+   "request": "GET /context/global?store=default&keysOnly"
+  },
+  {
+   "request": "GET /context/global?store=other&keysOnly"
+  },
+  {
+   "request": "GET /context/global/gonly"
+  },
+  {
+   "request": "GET /context/global/gonly?store=other"
+  },
+  {
+   "request": "GET /context/global/gs"
+  },
+  {
+   "request": "GET /context/global/gs?store=other"
+  },
+  {
+   "request": "GET /context/global/gdel"
+  },
+  {
+   "request": "GET /context/global/go?keysOnly"
+  },
+  {
+   "request": "GET /context/global/go?store=other&keysOnly"
+  },
+  {
+   "request": "GET /context/global/go.a?store=other"
+  },
+  {
+   "request": "DELETE /context/global/gonly"
+  },
+  {
+   "request": "GET /context/global/gonly"
+  },
+  {
+   "request": "DELETE /context/global/gs"
+  },
+  {
+   "request": "GET /context/global/gs"
+  },
+  {
+   "request": "GET /context/global?keysOnly"
+  }
+ ]
+}

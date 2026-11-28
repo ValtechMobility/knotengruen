@@ -1,0 +1,72 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": [
+          [
+            2,
+            1
+          ],
+          null,
+          true,
+          1.5,
+          "8",
+          "B",
+          {
+            "x": 1
+          },
+          "a",
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": [
+          "10",
+          "1e1",
+          "9",
+          "x",
+          3,
+          null,
+          ""
+        ]
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "v": 5,
+        "parts": {
+          "id": "g",
+          "index": 0
+        }
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "v": 3,
+        "parts": {
+          "id": "g",
+          "index": 1,
+          "count": 3
+        }
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "v": 2,
+        "parts": {
+          "id": "g",
+          "index": 2
+        }
+      }
+    }
+  ],
+  "errors": []
+}

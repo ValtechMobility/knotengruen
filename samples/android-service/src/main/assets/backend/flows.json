@@ -1,0 +1,22 @@
+[
+    {"id": "f0a1b2c3d4e5f601", "type": "tab", "label": "Vehicle", "disabled": false, "info": "Stand-in for flows delivered by the cloud backend"},
+    {"id": "f0a1b2c3d4e5f602", "type": "host in", "z": "f0a1b2c3d4e5f601", "name": "vehicle speed", "channel": "vehicle.speed", "x": 120, "y": 100, "wires": [["f0a1b2c3d4e5f603"]]},
+    {"id": "f0a1b2c3d4e5f603", "type": "change", "z": "f0a1b2c3d4e5f601", "name": "remember speed (persistent flow context)",
+        "rules": [
+            {"t": "set", "p": "previous", "pt": "msg", "to": "lastSpeed", "tot": "flow"},
+            {"t": "set", "p": "lastSpeed", "pt": "flow", "to": "payload", "tot": "msg"}
+        ],
+        "action": "", "property": "", "from": "", "to": "", "reg": false, "x": 340, "y": 100, "wires": [["f0a1b2c3d4e5f604", "f0a1b2c3d4e5f606"]]},
+    {"id": "f0a1b2c3d4e5f604", "type": "switch", "z": "f0a1b2c3d4e5f601", "name": "over 120 km/h?", "property": "payload", "propertyType": "msg",
+        "rules": [{"t": "gt", "v": "120", "vt": "num"}], "checkall": "true", "repair": false, "outputs": 1, "x": 580, "y": 60, "wires": [["f0a1b2c3d4e5f605"]]},
+    {"id": "f0a1b2c3d4e5f605", "type": "template", "z": "f0a1b2c3d4e5f601", "name": "alert text", "field": "payload", "fieldType": "msg",
+        "format": "text", "syntax": "mustache", "template": "overspeed: {{payload}} km/h", "output": "str", "x": 760, "y": 60, "wires": [["f0a1b2c3d4e5f607"]]},
+    {"id": "f0a1b2c3d4e5f606", "type": "template", "z": "f0a1b2c3d4e5f601", "name": "telemetry text", "field": "payload", "fieldType": "msg",
+        "format": "text", "syntax": "mustache", "template": "speed={{payload}} previous={{previous}}", "output": "str", "x": 590, "y": 140, "wires": [["f0a1b2c3d4e5f608"]]},
+    {"id": "f0a1b2c3d4e5f607", "type": "host out", "z": "f0a1b2c3d4e5f601", "name": "alerts", "channel": "alerts", "x": 940, "y": 60, "wires": []},
+    {"id": "f0a1b2c3d4e5f608", "type": "host out", "z": "f0a1b2c3d4e5f601", "name": "telemetry", "channel": "telemetry", "x": 800, "y": 140, "wires": []},
+    {"id": "f0a1b2c3d4e5f609", "type": "inject", "z": "f0a1b2c3d4e5f601", "name": "heartbeat",
+        "props": [{"p": "payload"}, {"p": "topic", "vt": "str"}], "repeat": "30", "crontab": "", "once": true, "onceDelay": "1",
+        "topic": "heartbeat", "payload": "", "payloadType": "date", "x": 130, "y": 220, "wires": [["f0a1b2c3d4e5f60a"]]},
+    {"id": "f0a1b2c3d4e5f60a", "type": "host out", "z": "f0a1b2c3d4e5f601", "name": "heartbeat", "channel": "heartbeat", "x": 330, "y": 220, "wires": []}
+]

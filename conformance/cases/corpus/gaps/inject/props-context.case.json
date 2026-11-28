@@ -1,0 +1,87 @@
+{
+ "name": "gap: inject: props of type flow and global",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "set",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "f",
+     "pt": "flow",
+     "to": "fv",
+     "tot": "str"
+    },
+    {
+     "t": "set",
+     "p": "g",
+     "pt": "global",
+     "to": "7",
+     "tot": "num"
+    }
+   ],
+   "wires": [
+    [
+     "in"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "in",
+   "type": "inject",
+   "props": [
+    {
+     "p": "payload",
+     "v": "f",
+     "vt": "flow"
+    },
+    {
+     "p": "g",
+     "v": "g",
+     "vt": "global"
+    },
+    {
+     "p": "missing",
+     "v": "nope",
+     "vt": "flow"
+    }
+   ],
+   "repeat": "",
+   "crontab": "",
+   "once": false,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "set",
+   "msg": {}
+  }
+ ],
+ "expectCount": 1,
+ "timeoutMs": 500
+}

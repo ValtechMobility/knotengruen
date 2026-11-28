@@ -1,0 +1,16 @@
+{
+  "name": "range: JS Math.round halves, roll with negative input, string limits, swapped input range",
+  "flow": [
+    {"id":"r1","type":"range","minin":"0","maxin":"1","minout":"0","maxout":"1","action":"scale","round":true,"wires":[["h1"]]},
+    {"id":"r2","type":"range","minin":10,"maxin":0,"minout":0,"maxout":100,"action":"roll","round":false,"property":"v","wires":[["h1"]]},
+    {"id":"h1","type":"helper"}
+  ],
+  "steps": [
+    {"receive":"r1","msg":{"payload":2.5}},
+    {"receive":"r1","msg":{"payload":-2.5}},
+    {"receive":"r1","msg":{"payload":"0.5"}},
+    {"receive":"r2","msg":{"v":-3}},
+    {"receive":"r2","msg":{"v":true}}
+  ],
+  "expectCount": 5
+}

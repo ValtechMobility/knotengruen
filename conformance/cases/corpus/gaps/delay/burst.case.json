@@ -1,0 +1,58 @@
+{
+ "name": "gap: delay: rate limit with burst (send immediately until limit, then drop)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "d",
+   "type": "delay",
+   "pauseType": "burst",
+   "rate": "2",
+   "nbRateUnits": "1",
+   "rateUnits": "hour",
+   "drop": true,
+   "outputs": 1,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "d",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "receive": "d",
+   "msg": {
+    "payload": 2
+   }
+  },
+  {
+   "receive": "d",
+   "msg": {
+    "payload": 3
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

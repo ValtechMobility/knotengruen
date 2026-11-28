@@ -1,0 +1,33 @@
+{
+  "name": "counter: msg.reset after counting (number, init, reset 0 ignored), lower/upper clamps and flags, 0 limits",
+  "flow": [
+    {"id": "t1", "type": "tab"},
+    {"id": "r", "z": "t1", "type": "counter", "name": "", "init": "3", "wires": [["out"]]},
+    {"id": "up", "z": "t1", "type": "counter", "name": "", "upper": "2", "wires": [["out"]]},
+    {"id": "lo", "z": "t1", "type": "counter", "name": "", "init": 1, "lower": "0", "mode": "decrement", "wires": [["out"]]},
+    {"id": "zero", "z": "t1", "type": "counter", "name": "", "lower": 0, "upper": 0, "mode": "decrement", "wires": [["out"]]},
+    {"id": "nan", "z": "t1", "type": "counter", "name": "", "lower": "low", "upper": "high", "wires": [["out"]]},
+    {"id": "out", "z": "t1", "type": "helper", "wires": []}
+  ],
+  "steps": [
+    {"receive": "r", "msg": {"n": "r"}},
+    {"receive": "r", "msg": {"n": "r", "reset": true}},
+    {"receive": "r", "msg": {"n": "r", "reset": 10}},
+    {"receive": "r", "msg": {"n": "r", "reset": 0}},
+    {"receive": "r", "msg": {"n": "r", "reset": "20"}},
+    {"receive": "r", "msg": {"n": "r", "reset": -2, "increment": 5}},
+    {"receive": "r", "msg": {"n": "r", "reset": false}},
+    {"receive": "up", "msg": {"n": "up"}},
+    {"receive": "up", "msg": {"n": "up"}},
+    {"receive": "up", "msg": {"n": "up"}},
+    {"receive": "lo", "msg": {"n": "lo"}},
+    {"receive": "lo", "msg": {"n": "lo"}},
+    {"receive": "lo", "msg": {"n": "lo", "reset": -5, "increment": 1}},
+    {"receive": "zero", "msg": {"n": "zero"}},
+    {"receive": "zero", "msg": {"n": "zero"}},
+    {"receive": "zero", "msg": {"n": "zero", "increment": 5}},
+    {"receive": "nan", "msg": {"n": "nan", "increment": 100}},
+    {"receive": "nan", "msg": {"n": "nan", "decrement": 200}}
+  ],
+  "timeoutMs": 500
+}

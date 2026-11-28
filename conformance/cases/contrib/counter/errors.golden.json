@@ -1,0 +1,98 @@
+{
+  "messages": [
+    {
+      "node": "caught",
+      "msg": {
+        "n": "step",
+        "error": {
+          "message": "step is not a numeric value",
+          "source": {
+            "id": "step",
+            "type": "counter",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "step",
+        "count": null
+      }
+    },
+    {
+      "node": "caught",
+      "msg": {
+        "n": "step",
+        "reset": true,
+        "error": {
+          "message": "step is not a numeric value",
+          "source": {
+            "id": "step",
+            "type": "counter",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "step",
+        "reset": true,
+        "count": 0
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "init",
+        "count": null
+      }
+    },
+    {
+      "node": "caught",
+      "msg": {
+        "n": "mode",
+        "error": {
+          "message": "unknown mode 'up'",
+          "source": {
+            "id": "mode",
+            "type": "counter",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "mode",
+        "count": 0
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "mode",
+        "increment": 2,
+        "count": 2
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "step",
+      "error": "step is not a numeric value"
+    },
+    {
+      "node": "step",
+      "error": "step is not a numeric value"
+    },
+    {
+      "node": "mode",
+      "error": "unknown mode 'up'"
+    }
+  ]
+}

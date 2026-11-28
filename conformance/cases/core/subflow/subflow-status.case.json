@@ -1,0 +1,29 @@
+{
+  "name": "subflow-status node maps payloads and msg.status to the instance status seen by a status node",
+  "flow": [
+    {"id": "t1", "type": "tab"},
+    {"id": "j0", "type": "junction", "z": "t1", "x": 10, "y": 10, "wires": [["i1"]]},
+    {"id": "i1", "type": "subflow:sf1", "z": "t1", "name": "inst", "x": 20, "y": 10, "wires": [[]]},
+    {"id": "st", "type": "status", "z": "t1", "scope": null, "x": 30, "y": 10, "wires": [["h1"]]},
+    {"id": "h1", "type": "helper", "z": "t1", "x": 40, "y": 10},
+    {"id": "sf1", "type": "subflow", "name": "SF",
+      "in": [{"x": 0, "y": 0, "wires": [{"id": "sf1-j1"}]}],
+      "out": [],
+      "status": {"x": 0, "y": 0, "wires": [{"id": "sf1-j1", "port": 0}]}},
+    {"id": "sf1-j1", "type": "junction", "z": "sf1", "x": 10, "y": 10, "wires": [[]]}
+  ],
+  "steps": [
+    {"receive": "j0", "msg": {"payload": "text status"}},
+    {"waitMs": 10},
+    {"receive": "j0", "msg": {"payload": {"fill": "red", "shape": "dot", "text": "obj"}}},
+    {"waitMs": 10},
+    {"receive": "j0", "msg": {"payload": {"a": [1, 2, 3], "b": "a long string value here"}}},
+    {"waitMs": 10},
+    {"receive": "j0", "msg": {"payload": 42}},
+    {"waitMs": 10},
+    {"receive": "j0", "msg": {"status": {"fill": "green", "text": "common.status.connected"}}},
+    {"waitMs": 10},
+    {"receive": "j0", "msg": {"payload": {}}}
+  ],
+  "expectCount": 6
+}

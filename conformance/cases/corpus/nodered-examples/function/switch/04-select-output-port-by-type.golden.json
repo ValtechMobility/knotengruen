@@ -1,0 +1,19 @@
+{
+  "messages": [
+    {
+      "node": "ca403f12.477a8",
+      "msg": {
+        "payload": "number",
+        "topic": ""
+      }
+    },
+    {
+      "node": "d9669648.1177e8",
+      "msg": {
+        "payload": "string",
+        "topic": ""
+      }
+    }
+  ],
+  "errors": []
+}

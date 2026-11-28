@@ -1,0 +1,28 @@
+{
+  "messages": [
+    {
+      "node": "h2",
+      "msg": {
+        "topic": "t",
+        "error": {
+          "message": "SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+          "source": {
+            "id": "in",
+            "type": "inject",
+            "count": 1
+          }
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "long",
+      "error": "inject.errors.toolong"
+    },
+    {
+      "node": "in",
+      "error": "SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    }
+  ]
+}

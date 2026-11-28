@@ -1,0 +1,75 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "status": {
+          "fill": "grey",
+          "shape": "dot",
+          "text": "p1",
+          "source": {
+            "id": "d1",
+            "type": "debug"
+          }
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "status": {
+          "fill": "grey",
+          "shape": "dot",
+          "text": "tp",
+          "source": {
+            "id": "d2",
+            "type": "debug"
+          }
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "status": {
+          "fill": "grey",
+          "shape": "dot",
+          "text": "{ long: 'xxxxxxxxxxxxxxxxxxxxxxx...",
+          "source": {
+            "id": "d4",
+            "type": "debug"
+          }
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "status": {
+          "fill": "grey",
+          "shape": "dot",
+          "text": "[ 1, 2 ]",
+          "source": {
+            "id": "d5",
+            "type": "debug"
+          }
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "status": {
+          "fill": "blue",
+          "shape": "ring",
+          "text": "2",
+          "source": {
+            "id": "d3",
+            "type": "debug"
+          }
+        }
+      }
+    }
+  ],
+  "errors": []
+}

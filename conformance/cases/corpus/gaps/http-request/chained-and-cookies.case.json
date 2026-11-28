@@ -1,0 +1,133 @@
+{
+ "name": "gap: http-request: a response message reused for the next request drops its headers; msg.cookies and a cookie header",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "first",
+   "type": "http request",
+   "method": "GET",
+   "ret": "obj",
+   "paytoqs": "ignore",
+   "url": "http://127.0.0.1:18321/json",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "wires": [
+    [
+     "second"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "second",
+   "type": "http request",
+   "method": "GET",
+   "ret": "obj",
+   "paytoqs": "ignore",
+   "url": "http://127.0.0.1:18321/echo",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "ck",
+   "type": "http request",
+   "method": "GET",
+   "ret": "obj",
+   "paytoqs": "ignore",
+   "url": "http://127.0.0.1:18321/echo",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "first",
+   "msg": {}
+  },
+  {
+   "awaitCount": 1
+  },
+  {
+   "receive": "ck",
+   "msg": {
+    "cookies": {
+     "plain": "v 1",
+     "obj": {
+      "value": "a=b"
+     },
+     "raw": {
+      "value": "a%20b",
+      "encode": false
+     },
+     "gone": null
+    },
+    "headers": {
+     "cookie": "fromheader=1"
+    }
+   }
+  },
+  {
+   "awaitCount": 2
+  },
+  {
+   "receive": "ck",
+   "msg": {
+    "cookies": {
+     "bad": {
+      "value": "a b",
+      "encode": false
+     }
+    }
+   }
+  }
+ ],
+ "timeoutMs": 1500,
+ "requires": "http-test-server",
+ "note": "the last cookie value is invalid without encoding: node error, no message"
+}

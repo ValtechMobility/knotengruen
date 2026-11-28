@@ -1,0 +1,49 @@
+{
+ "name": "gap: inject: crontab at a fixed time; triggered manually",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "in",
+   "type": "inject",
+   "props": [
+    {
+     "p": "payload"
+    }
+   ],
+   "payload": "cron",
+   "payloadType": "str",
+   "repeat": "",
+   "crontab": "00 12 * * 1",
+   "once": false,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "in",
+   "msg": {}
+  }
+ ],
+ "expectCount": 1,
+ "timeoutMs": 500
+}

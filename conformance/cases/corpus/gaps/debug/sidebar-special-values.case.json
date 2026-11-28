@@ -1,0 +1,173 @@
+{
+ "name": "gap: debug: debug sidebar: NaN/Infinity, a Date and buffers inside objects (truncated)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "d1",
+   "type": "debug",
+   "name": "",
+   "active": true,
+   "tosidebar": true,
+   "console": false,
+   "tostatus": false,
+   "complete": "payload",
+   "targetType": "msg",
+   "statusVal": "",
+   "statusType": "auto",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "nan",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "NaN",
+     "tot": "num"
+    }
+   ],
+   "wires": [
+    [
+     "d1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "obj",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "{}",
+     "tot": "json"
+    },
+    {
+     "t": "set",
+     "p": "payload.nan",
+     "pt": "msg",
+     "to": "NaN",
+     "tot": "num"
+    },
+    {
+     "t": "set",
+     "p": "payload.inf",
+     "pt": "msg",
+     "to": "Infinity",
+     "tot": "num"
+    },
+    {
+     "t": "set",
+     "p": "payload.ninf",
+     "pt": "msg",
+     "to": "-Infinity",
+     "tot": "num"
+    },
+    {
+     "t": "set",
+     "p": "payload.buf",
+     "pt": "msg",
+     "to": "[1,2,3,4,5,6,7,8,9,10,11,12]",
+     "tot": "bin"
+    },
+    {
+     "t": "set",
+     "p": "payload.small",
+     "pt": "msg",
+     "to": "[255]",
+     "tot": "bin"
+    },
+    {
+     "t": "set",
+     "p": "payload.when",
+     "pt": "msg",
+     "to": "object",
+     "tot": "date"
+    },
+    {
+     "t": "set",
+     "p": "payload.list",
+     "pt": "msg",
+     "to": "[1,2,3,4,5,6,7,8,9,10,11,12]",
+     "tot": "json"
+    }
+   ],
+   "wires": [
+    [
+     "d1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "done",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "end",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "nan",
+   "msg": {}
+  },
+  {
+   "receive": "obj",
+   "msg": {}
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "done",
+   "msg": {}
+  }
+ ],
+ "expectCount": 1,
+ "settings": {
+  "debugMaxLength": 10
+ },
+ "captureDebug": true,
+ "now": 1718454896789,
+ "timeZone": "UTC",
+ "timeoutMs": 500
+}

@@ -1,0 +1,106 @@
+{
+ "name": "gap: context: context keys with #:(store):: prefix, nested paths and delete",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "w",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "#:(memory)::a.b",
+     "pt": "flow",
+     "to": "payload",
+     "tot": "msg"
+    },
+    {
+     "t": "set",
+     "p": "arr[1]",
+     "pt": "global",
+     "to": "7",
+     "tot": "num"
+    },
+    {
+     "t": "delete",
+     "p": "gone",
+     "pt": "flow"
+    }
+   ],
+   "wires": [
+    [
+     "r"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "r",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "a",
+     "tot": "flow"
+    },
+    {
+     "t": "set",
+     "p": "ab",
+     "pt": "msg",
+     "to": "#:(memory)::a.b",
+     "tot": "flow"
+    },
+    {
+     "t": "set",
+     "p": "arr",
+     "pt": "msg",
+     "to": "arr",
+     "tot": "global"
+    },
+    {
+     "t": "set",
+     "p": "gone",
+     "pt": "msg",
+     "to": "gone",
+     "tot": "flow"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "w",
+   "msg": {
+    "payload": {
+     "x": 1
+    }
+   }
+  }
+ ],
+ "expectCount": 1,
+ "timeoutMs": 500
+}

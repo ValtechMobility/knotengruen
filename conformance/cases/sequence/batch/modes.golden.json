@@ -1,0 +1,101 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 1,
+        "parts": {
+          "id": "1d2e65759341c906",
+          "index": 0,
+          "count": 2
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 2,
+        "parts": {
+          "id": "1d2e65759341c906",
+          "index": 1,
+          "count": 2
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 2,
+        "parts": {
+          "id": "2304af1e8dc8f4fd",
+          "index": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 3,
+        "parts": {
+          "id": "2304af1e8dc8f4fd",
+          "index": 1,
+          "count": 3
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 4,
+        "parts": {
+          "id": "2304af1e8dc8f4fd",
+          "index": 2,
+          "count": 3
+        }
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "topic": "A",
+        "payload": "a1",
+        "parts": {
+          "id": "c2ea7f913f2329ec",
+          "index": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "topic": "A",
+        "payload": "a0",
+        "parts": {
+          "id": "c2ea7f913f2329ec",
+          "index": 1,
+          "count": 3
+        }
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "topic": "B",
+        "payload": "b0",
+        "parts": {
+          "id": "c2ea7f913f2329ec",
+          "index": 2,
+          "count": 3
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "b3",
+      "error": "batch.no-parts"
+    }
+  ]
+}

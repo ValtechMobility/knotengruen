@@ -1,0 +1,212 @@
+{
+ "name": "gap: switch: neq/lte/gte/hask/null/nnull/empty/nempty with checkall",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "sw",
+   "type": "switch",
+   "property": "payload",
+   "propertyType": "msg",
+   "checkall": "true",
+   "repair": false,
+   "outputs": 8,
+   "rules": [
+    {
+     "t": "neq",
+     "v": "5",
+     "vt": "num"
+    },
+    {
+     "t": "lte",
+     "v": "5",
+     "vt": "num"
+    },
+    {
+     "t": "gte",
+     "v": "5",
+     "vt": "num"
+    },
+    {
+     "t": "hask",
+     "v": "k",
+     "vt": "str"
+    },
+    {
+     "t": "null"
+    },
+    {
+     "t": "nnull"
+    },
+    {
+     "t": "empty"
+    },
+    {
+     "t": "nempty"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ],
+    [
+     "h2"
+    ],
+    [
+     "h3"
+    ],
+    [
+     "h4"
+    ],
+    [
+     "h5"
+    ],
+    [
+     "h6"
+    ],
+    [
+     "h7"
+    ],
+    [
+     "h8"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h3",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h4",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h5",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "h6",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 270,
+   "y": 320,
+   "id": "h7",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 280,
+   "y": 360,
+   "id": "h8",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": 5
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": 7
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": "5"
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": {
+     "k": 1
+    }
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": null
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {}
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": ""
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": []
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": {}
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": [
+     0
+    ]
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

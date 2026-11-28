@@ -1,0 +1,52 @@
+{
+ "name": "gap: trigger: negative duration repeats op1 until reset",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "t",
+   "type": "trigger",
+   "op1": "tick",
+   "op1type": "str",
+   "op2": "",
+   "op2type": "nul",
+   "duration": "-40",
+   "extend": false,
+   "units": "ms",
+   "reset": "",
+   "bytopic": "all",
+   "topic": "topic",
+   "outputs": 1,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "t",
+   "msg": {
+    "payload": 1
+   }
+  }
+ ],
+ "expectCount": 3,
+ "timeoutMs": 600
+}

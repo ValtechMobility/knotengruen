@@ -1,0 +1,11 @@
+{
+  "name": "knotengruen-reference",
+  "private": true,
+  "description": "Reference Node-RED runtime used as test oracle (golden outputs) and source of the editor assets",
+  "dependencies": {
+    "node-red": "5.0.8",
+    "node-red-contrib-counter": "0.1.6",
+    "node-red-contrib-throttle": "0.1.7",
+    "node-red-node-test-helper": "0.3.6"
+  }
+}

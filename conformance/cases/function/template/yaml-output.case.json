@@ -1,0 +1,289 @@
+{
+ "name": "template: parsed YAML output (js-yaml subset)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": [
+    {
+     "name": "TPL_ENV",
+     "value": "envValue",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "id": "y0",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 760,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "yaml",
+   "syntax": "mustache",
+   "template": "key: {{topic}}\nvalue: {{payload}}",
+   "output": "yaml",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "y1",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 800,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "yaml",
+   "syntax": "mustache",
+   "template": "# comment\nint: 42\nneg: -7\nhex: 0x1F\noct: 0o17\nbin: 0b101\nfloat: 1.5e3\ndot: .5\nnotfloat: -.5\ninf: -.inf\nbool: True\nnull1: ~\nnull2:\nstr: yes\n",
+   "output": "yaml",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "y2",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 840,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "yaml",
+   "syntax": "mustache",
+   "template": "d1: 2001-12-14\nd2: 2001-12-14 21:59:43.10 -5\nd3: 2001-12-15T02:59:43.1Z\n",
+   "output": "yaml",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "y3",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 880,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "yaml",
+   "syntax": "mustache",
+   "template": "s1: 'it''s'   # c\ns2: \"tab\\tq\\\"\\u00e9\"\ns3: a#b\ns4: x # y\n1.0: numeric key\ntrue: bool key\n",
+   "output": "yaml",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "y4",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 920,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "yaml",
+   "syntax": "mustache",
+   "template": "just a scalar # with comment",
+   "output": "yaml",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "y5",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 960,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "yaml",
+   "syntax": "mustache",
+   "template": "'quoted scalar'",
+   "output": "yaml",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "y6",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 1000,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "yaml",
+   "syntax": "mustache",
+   "template": "",
+   "output": "yaml",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "y7",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 1040,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "yaml",
+   "syntax": "mustache",
+   "template": "# only comments\n",
+   "output": "yaml",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "y8",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 1080,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "yaml",
+   "syntax": "mustache",
+   "template": "dup: 1\ndup: 2",
+   "output": "yaml",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "h1",
+   "type": "helper",
+   "z": "t1",
+   "x": 600,
+   "y": 40,
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "y0",
+   "msg": {
+    "payload": "Hello, World!",
+    "topic": "message"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "y1",
+   "msg": {
+    "payload": "Hello, World!",
+    "topic": "message"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "y2",
+   "msg": {
+    "payload": "Hello, World!",
+    "topic": "message"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "y3",
+   "msg": {
+    "payload": "Hello, World!",
+    "topic": "message"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "y4",
+   "msg": {
+    "payload": "Hello, World!",
+    "topic": "message"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "y5",
+   "msg": {
+    "payload": "Hello, World!",
+    "topic": "message"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "y6",
+   "msg": {
+    "payload": "Hello, World!",
+    "topic": "message"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "y7",
+   "msg": {
+    "payload": "Hello, World!",
+    "topic": "message"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "y8",
+   "msg": {
+    "payload": "Hello, World!",
+    "topic": "message"
+   }
+  },
+  {
+   "waitMs": 10
+  }
+ ],
+ "timeoutMs": 1000
+}

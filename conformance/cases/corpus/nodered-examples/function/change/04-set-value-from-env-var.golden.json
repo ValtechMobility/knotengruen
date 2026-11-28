@@ -1,0 +1,12 @@
+{
+  "messages": [
+    {
+      "node": "6f203119.21895",
+      "msg": {
+        "payload": "/home/nodered",
+        "topic": ""
+      }
+    }
+  ],
+  "errors": []
+}

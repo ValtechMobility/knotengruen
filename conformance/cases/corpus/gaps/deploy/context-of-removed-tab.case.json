@@ -1,0 +1,157 @@
+{
+ "name": "gap: deploy: the flow context of a removed tab is gone when the tab is added again",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "id": "t2",
+   "type": "tab",
+   "label": "Flow 2",
+   "env": []
+  },
+  {
+   "z": "t2",
+   "x": 200,
+   "y": 40,
+   "id": "w",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "k",
+     "pt": "flow",
+     "to": "payload",
+     "tot": "msg"
+    }
+   ],
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t2",
+   "x": 210,
+   "y": 80,
+   "id": "r",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "k",
+     "tot": "flow"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t2",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "w",
+   "msg": {
+    "payload": "old"
+   }
+  },
+  {
+   "deploy": [
+    {
+     "id": "t1",
+     "type": "tab",
+     "label": "Flow 1",
+     "env": []
+    }
+   ],
+   "deployType": "flows"
+  },
+  {
+   "deploy": [
+    {
+     "id": "t1",
+     "type": "tab",
+     "label": "Flow 1",
+     "env": []
+    },
+    {
+     "id": "t2",
+     "type": "tab",
+     "label": "Flow 2",
+     "env": []
+    },
+    {
+     "z": "t2",
+     "x": 200,
+     "y": 40,
+     "id": "w",
+     "type": "change",
+     "rules": [
+      {
+       "t": "set",
+       "p": "k",
+       "pt": "flow",
+       "to": "payload",
+       "tot": "msg"
+      }
+     ],
+     "wires": [
+      []
+     ]
+    },
+    {
+     "z": "t2",
+     "x": 210,
+     "y": 80,
+     "id": "r",
+     "type": "change",
+     "rules": [
+      {
+       "t": "set",
+       "p": "payload",
+       "pt": "msg",
+       "to": "k",
+       "tot": "flow"
+      }
+     ],
+     "wires": [
+      [
+       "h1"
+      ]
+     ]
+    },
+    {
+     "z": "t2",
+     "x": 220,
+     "y": 120,
+     "id": "h1",
+     "type": "helper",
+     "wires": []
+    }
+   ],
+   "deployType": "flows"
+  },
+  {
+   "receive": "r",
+   "msg": {
+    "payload": "unset?"
+   }
+  }
+ ],
+ "expectCount": 1,
+ "timeoutMs": 500
+}

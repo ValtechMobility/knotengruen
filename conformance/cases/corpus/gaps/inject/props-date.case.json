@@ -1,0 +1,219 @@
+{
+ "name": "gap: inject: date timestamp/iso/object payloads (normalised by type checks)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "ts",
+   "type": "inject",
+   "props": [
+    {
+     "p": "payload",
+     "v": "",
+     "vt": "date"
+    },
+    {
+     "p": "topic",
+     "v": "timestamp",
+     "vt": "str"
+    }
+   ],
+   "repeat": "",
+   "crontab": "",
+   "once": false,
+   "wires": [
+    [
+     "sw"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "iso",
+   "type": "inject",
+   "props": [
+    {
+     "p": "payload",
+     "v": "iso",
+     "vt": "date"
+    },
+    {
+     "p": "topic",
+     "v": "iso",
+     "vt": "str"
+    }
+   ],
+   "repeat": "",
+   "crontab": "",
+   "once": false,
+   "wires": [
+    [
+     "sw"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "obj",
+   "type": "inject",
+   "props": [
+    {
+     "p": "payload",
+     "v": "object",
+     "vt": "date"
+    },
+    {
+     "p": "topic",
+     "v": "object",
+     "vt": "str"
+    }
+   ],
+   "repeat": "",
+   "crontab": "",
+   "once": false,
+   "wires": [
+    [
+     "sw"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "sw",
+   "type": "switch",
+   "property": "payload",
+   "propertyType": "msg",
+   "checkall": "false",
+   "outputs": 3,
+   "rules": [
+    {
+     "t": "istype",
+     "v": "number",
+     "vt": "number"
+    },
+    {
+     "t": "regex",
+     "v": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$",
+     "vt": "str",
+     "case": false
+    },
+    {
+     "t": "istype",
+     "v": "object",
+     "vt": "object"
+    }
+   ],
+   "wires": [
+    [
+     "n1"
+    ],
+    [
+     "n2"
+    ],
+    [
+     "n3"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "n1",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "number",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "n2",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "iso-string",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "n3",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "object",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 270,
+   "y": 320,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "ts",
+   "msg": {}
+  },
+  {
+   "receive": "iso",
+   "msg": {}
+  },
+  {
+   "receive": "obj",
+   "msg": {}
+  }
+ ],
+ "expectCount": 3,
+ "timeoutMs": 500
+}

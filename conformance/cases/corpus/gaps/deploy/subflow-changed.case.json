@@ -1,0 +1,191 @@
+{
+ "name": "gap: deploy: changing a subflow template restarts its instances (nodes deploy)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "id": "sf",
+   "type": "subflow",
+   "name": "SF",
+   "info": "",
+   "in": [
+    {
+     "x": 50,
+     "y": 30,
+     "wires": [
+      {
+       "id": "sf-n"
+      }
+     ]
+    }
+   ],
+   "out": [
+    {
+     "x": 300,
+     "y": 30,
+     "wires": [
+      {
+       "id": "sf-n",
+       "port": 0
+      }
+     ]
+    }
+   ],
+   "env": []
+  },
+  {
+   "z": "sf",
+   "x": 210,
+   "y": 80,
+   "id": "sf-n",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "sf-v1",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "i1",
+   "type": "subflow:sf",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "i1",
+   "msg": {}
+  },
+  {
+   "awaitCount": 1
+  },
+  {
+   "deploy": [
+    {
+     "id": "t1",
+     "type": "tab",
+     "label": "Flow 1",
+     "env": []
+    },
+    {
+     "id": "sf",
+     "type": "subflow",
+     "name": "SF",
+     "info": "",
+     "in": [
+      {
+       "x": 50,
+       "y": 30,
+       "wires": [
+        {
+         "id": "sf-n"
+        }
+       ]
+      }
+     ],
+     "out": [
+      {
+       "x": 300,
+       "y": 30,
+       "wires": [
+        {
+         "id": "sf-n",
+         "port": 0
+        }
+       ]
+      }
+     ],
+     "env": []
+    },
+    {
+     "z": "sf",
+     "x": 210,
+     "y": 80,
+     "id": "sf-n",
+     "type": "change",
+     "rules": [
+      {
+       "t": "set",
+       "p": "payload",
+       "pt": "msg",
+       "to": "sf-v2",
+       "tot": "str"
+      }
+     ],
+     "wires": [
+      []
+     ]
+    },
+    {
+     "z": "t1",
+     "x": 220,
+     "y": 120,
+     "id": "i1",
+     "type": "subflow:sf",
+     "wires": [
+      [
+       "h1"
+      ]
+     ]
+    },
+    {
+     "z": "t1",
+     "x": 230,
+     "y": 160,
+     "id": "h1",
+     "type": "helper",
+     "wires": []
+    },
+    {
+     "z": "t1",
+     "x": 240,
+     "y": 200,
+     "id": "h2",
+     "type": "helper",
+     "wires": []
+    }
+   ],
+   "deployType": "nodes"
+  },
+  {
+   "receive": "i1",
+   "msg": {}
+  }
+ ],
+ "expectCount": 2,
+ "timeoutMs": 500
+}

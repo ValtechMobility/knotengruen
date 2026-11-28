@@ -1,0 +1,21 @@
+{
+  "name": "delay: queue flush count larger than the queue throws, second output gets replaced messages",
+  "flow": [
+    {"id": "t1", "type": "tab"},
+    {"id": "d1", "z": "t1", "type": "delay", "pauseType": "queue", "rate": "1", "nbRateUnits": "1", "rateUnits": "hour", "drop": false, "outputs": 2, "wires": [["out"], ["second"]]},
+    {"id": "c1", "z": "t1", "type": "catch", "scope": ["d1"], "uncaught": false, "wires": [["caught"]]},
+    {"id": "out", "z": "t1", "type": "helper", "wires": []},
+    {"id": "second", "z": "t1", "type": "helper", "wires": []},
+    {"id": "caught", "z": "t1", "type": "helper", "wires": []}
+  ],
+  "steps": [
+    {"receive": "d1", "msg": {"payload": 1, "topic": "a"}},
+    {"receive": "d1", "msg": {"payload": 2, "topic": "a"}},
+    {"receive": "d1", "msg": {"payload": 3, "topic": "b"}},
+    {"receive": "d1", "msg": {"payload": 4, "flush": 5}},
+    {"waitMs": 50},
+    {"receive": "d1", "msg": {"payload": 5, "topic": "c"}},
+    {"receive": "d1", "msg": {"payload": 6, "topic": "c", "flush": 1}}
+  ],
+  "timeoutMs": 300
+}

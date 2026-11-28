@@ -1,0 +1,14 @@
+.gradle/
+build/
+.kotlin/
+local.properties
+.idea/
+*.iml
+.DS_Store
+node_modules/
+.playwright-mcp/
+graphify-out/
+tools/reference/.node-red-data/
+tools/reference/node_modules
+tools/reference/node-red-src
+.claude/settings*.json

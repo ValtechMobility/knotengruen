@@ -1,0 +1,22 @@
+{
+  "name": "trigger: extend with latest payload on 2nd output, numeric reset value, done/complete per message",
+  "flow": [
+    {"id": "t1", "type": "tab"},
+    {"id": "tr", "z": "t1", "type": "trigger", "op1": "{{payload}}-{{topic}}", "op1type": "str", "op2": "", "op2type": "payl", "duration": "60", "extend": true, "outputs": 2, "reset": 5, "bytopic": "topic", "wires": [["o1"], ["o2"]]},
+    {"id": "c1", "z": "t1", "type": "complete", "scope": ["tr"], "uncaught": false, "wires": [["done"]]},
+    {"id": "o1", "z": "t1", "type": "helper", "wires": []},
+    {"id": "o2", "z": "t1", "type": "helper", "wires": []},
+    {"id": "done", "z": "t1", "type": "helper", "wires": []}
+  ],
+  "steps": [
+    {"receive": "tr", "msg": {"payload": "a", "topic": "x"}},
+    {"waitMs": 20},
+    {"receive": "tr", "msg": {"payload": "b", "topic": "x"}},
+    {"receive": "tr", "msg": {"payload": "c", "topic": "y"}},
+    {"receive": "tr", "msg": {"payload": 5, "topic": "y"}},
+    {"waitMs": 200},
+    {"receive": "tr", "msg": {"payload": "d", "topic": "z"}},
+    {"receive": "tr", "msg": {"payload": "5", "topic": "z"}}
+  ],
+  "timeoutMs": 500
+}

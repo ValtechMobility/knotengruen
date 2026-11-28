@@ -1,0 +1,91 @@
+{
+ "name": "editor user settings and the update-notification answer, persisted in the userDir",
+ "flow": [],
+ "steps": [
+  {
+   "request": "GET /settings/user",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "POST /settings/user",
+   "body": {
+    "editor": {
+     "view": {
+      "view-show-grid": true,
+      "view-grid-size": 20
+     }
+    }
+   }
+  },
+  {
+   "request": "POST /settings/user",
+   "body": {
+    "editor": {
+     "view": {
+      "view-grid-size": 10
+     }
+    },
+    "other": 1
+   }
+  },
+  {
+   "request": "GET /settings/user",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "file": ".config.users.json"
+  },
+  {
+   "request": "POST /settings/user",
+   "body": {
+    "other": null,
+    "list": [
+     1,
+     2
+    ],
+    "telemetryEnabled": false
+   }
+  },
+  {
+   "request": "GET /settings/user",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "GET /settings",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "file": ".config.users.json"
+  },
+  {
+   "request": "POST /settings/user",
+   "rawBody": "not json",
+   "contentType": "application/json",
+   "divergence": {
+    "reason": "COMPATIBILITY \u00a72 Admin API: malformed JSON request body \u2014 Node-RED answers 400 with Express' HTML error page (stack trace), Knotengruen 400 with JSON {code: unexpected_error, message}",
+    "compare": [
+     "status"
+    ]
+   }
+  },
+  {
+   "request": "POST /settings/user",
+   "rawBody": "a=1&b=two",
+   "contentType": "application/x-www-form-urlencoded"
+  },
+  {
+   "request": "GET /settings/user",
+   "headers": {
+    "Accept": "application/json"
+   }
+  }
+ ]
+}

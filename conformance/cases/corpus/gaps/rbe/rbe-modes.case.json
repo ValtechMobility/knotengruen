@@ -1,0 +1,161 @@
+{
+ "name": "gap: rbe: rbe and rbei (ignore initial value), septopics on/off",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "f",
+   "type": "rbe",
+   "func": "rbe",
+   "gap": "",
+   "start": "",
+   "inout": "out",
+   "septopics": true,
+   "property": "payload",
+   "topi": "topic",
+   "wires": [
+    [
+     "h1",
+     "f2",
+     "f3"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "f2",
+   "type": "rbe",
+   "func": "rbei",
+   "gap": "",
+   "start": "",
+   "inout": "out",
+   "septopics": true,
+   "property": "payload",
+   "topi": "topic",
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "f3",
+   "type": "rbe",
+   "func": "rbe",
+   "gap": "",
+   "start": "",
+   "inout": "out",
+   "septopics": false,
+   "property": "payload",
+   "topi": "topic",
+   "wires": [
+    [
+     "h3"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h3",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "f",
+   "msg": {
+    "topic": "a",
+    "payload": 1
+   }
+  },
+  {
+   "receive": "f",
+   "msg": {
+    "topic": "a",
+    "payload": 1
+   }
+  },
+  {
+   "receive": "f",
+   "msg": {
+    "topic": "b",
+    "payload": 1
+   }
+  },
+  {
+   "receive": "f",
+   "msg": {
+    "topic": "a",
+    "payload": 2
+   }
+  },
+  {
+   "receive": "f",
+   "msg": {
+    "topic": "a",
+    "payload": {
+     "o": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "receive": "f",
+   "msg": {
+    "topic": "a",
+    "payload": {
+     "o": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "receive": "f",
+   "msg": {
+    "topic": "a",
+    "reset": true
+   }
+  },
+  {
+   "receive": "f",
+   "msg": {
+    "topic": "a",
+    "payload": 2
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

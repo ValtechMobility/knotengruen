@@ -1,0 +1,17 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "sf-v1"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "sf-v2"
+      }
+    }
+  ],
+  "errors": []
+}

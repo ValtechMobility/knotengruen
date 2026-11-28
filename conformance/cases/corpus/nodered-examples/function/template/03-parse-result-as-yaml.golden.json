@@ -1,0 +1,15 @@
+{
+  "messages": [
+    {
+      "node": "11fb2934.f5de27",
+      "msg": {
+        "payload": {
+          "key": "message",
+          "value": "Hello, World!"
+        },
+        "topic": "message"
+      }
+    }
+  ],
+  "errors": []
+}

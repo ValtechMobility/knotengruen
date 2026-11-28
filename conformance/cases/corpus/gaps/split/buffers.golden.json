@@ -1,0 +1,265 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            97
+          ]
+        },
+        "parts": {
+          "id": "5f457d389c798736",
+          "type": "buffer",
+          "ch": [
+            0
+          ],
+          "count": 3,
+          "index": 0
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            98,
+            99
+          ]
+        },
+        "parts": {
+          "id": "5f457d389c798736",
+          "type": "buffer",
+          "ch": [
+            0
+          ],
+          "count": 3,
+          "index": 1
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            100
+          ]
+        },
+        "parts": {
+          "id": "5f457d389c798736",
+          "type": "buffer",
+          "ch": [
+            0
+          ],
+          "count": 3,
+          "index": 2
+        }
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            97
+          ]
+        },
+        "parts": {
+          "id": "308222cba97cf96e",
+          "type": "buffer",
+          "ch": ",",
+          "count": 3,
+          "index": 0
+        }
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            98
+          ]
+        },
+        "parts": {
+          "id": "308222cba97cf96e",
+          "type": "buffer",
+          "ch": ",",
+          "count": 3,
+          "index": 1
+        }
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            99
+          ]
+        },
+        "parts": {
+          "id": "308222cba97cf96e",
+          "type": "buffer",
+          "ch": ",",
+          "count": 3,
+          "index": 2
+        }
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            1,
+            2
+          ]
+        },
+        "parts": {
+          "id": "dcc058a83a51d59d",
+          "type": "buffer",
+          "count": 3,
+          "len": 2,
+          "index": 0
+        }
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            3,
+            4
+          ]
+        },
+        "parts": {
+          "id": "dcc058a83a51d59d",
+          "type": "buffer",
+          "count": 3,
+          "len": 2,
+          "index": 1
+        }
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            5
+          ]
+        },
+        "parts": {
+          "id": "dcc058a83a51d59d",
+          "type": "buffer",
+          "count": 3,
+          "len": 2,
+          "index": 2
+        }
+      }
+    },
+    {
+      "node": "h4",
+      "msg": {
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            1,
+            2
+          ]
+        },
+        "parts": {
+          "id": "be308768d451d5e5",
+          "type": "buffer",
+          "len": 2,
+          "index": 0
+        }
+      }
+    },
+    {
+      "node": "h4",
+      "msg": {
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            3,
+            1
+          ]
+        },
+        "parts": {
+          "id": "b4f406de908cc004",
+          "type": "buffer",
+          "len": 2,
+          "index": 1
+        }
+      }
+    },
+    {
+      "node": "h4",
+      "msg": {
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            2,
+            3
+          ]
+        },
+        "parts": {
+          "id": "b4f406de908cc004",
+          "type": "buffer",
+          "len": 2,
+          "index": 2
+        }
+      }
+    },
+    {
+      "node": "h5",
+      "msg": {
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            97
+          ]
+        },
+        "parts": {
+          "id": "cf60b408996315d5",
+          "type": "buffer",
+          "ch": "\n",
+          "index": 0
+        }
+      }
+    },
+    {
+      "node": "h5",
+      "msg": {
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            98,
+            97
+          ]
+        },
+        "parts": {
+          "id": "ac8fb1aaefec5105",
+          "type": "buffer",
+          "ch": "\n",
+          "index": 1
+        }
+      }
+    }
+  ],
+  "errors": []
+}

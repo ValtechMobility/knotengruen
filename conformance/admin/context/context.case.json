@@ -1,0 +1,228 @@
+{
+ "name": "Context Data sidebar: node, flow and global context set by a change node, two stores",
+ "settings": {
+  "contextStorage": {
+   "default": {
+    "module": "memory"
+   },
+   "other": {
+    "module": "memory"
+   }
+  }
+ },
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "disabled": false,
+   "info": "",
+   "env": []
+  },
+  {
+   "id": "i1",
+   "type": "inject",
+   "z": "t1",
+   "name": "",
+   "props": [
+    {
+     "p": "payload"
+    }
+   ],
+   "repeat": "",
+   "crontab": "",
+   "once": true,
+   "onceDelay": 0.1,
+   "topic": "",
+   "payload": "{\"a\":1,\"b\":[1,2]}",
+   "payloadType": "json",
+   "x": 100,
+   "y": 80,
+   "wires": [
+    [
+     "c1",
+     "sfi"
+    ]
+   ]
+  },
+  {
+   "id": "c1",
+   "type": "change",
+   "z": "t1",
+   "name": "",
+   "rules": [
+    {
+     "t": "set",
+     "p": "f",
+     "pt": "flow",
+     "to": "payload",
+     "tot": "msg"
+    },
+    {
+     "t": "set",
+     "p": "#:(other)::g",
+     "pt": "global",
+     "to": "x",
+     "tot": "str"
+    },
+    {
+     "t": "set",
+     "p": "n",
+     "pt": "global",
+     "to": "5",
+     "tot": "num"
+    }
+   ],
+   "x": 300,
+   "y": 80,
+   "wires": [
+    []
+   ]
+  },
+  {
+   "id": "sfi",
+   "type": "subflow:sf1",
+   "z": "t1",
+   "name": "",
+   "x": 300,
+   "y": 160,
+   "wires": []
+  },
+  {
+   "id": "sf1",
+   "type": "subflow",
+   "name": "sub",
+   "info": "",
+   "category": "",
+   "in": [
+    {
+     "x": 50,
+     "y": 30,
+     "wires": [
+      {
+       "id": "sc1"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "env": []
+  },
+  {
+   "id": "sc1",
+   "type": "change",
+   "z": "sf1",
+   "name": "",
+   "rules": [
+    {
+     "t": "set",
+     "p": "inSub",
+     "pt": "flow",
+     "to": "7",
+     "tot": "num"
+    },
+    {
+     "t": "set",
+     "p": "$parent.up",
+     "pt": "flow",
+     "to": "8",
+     "tot": "num"
+    }
+   ],
+   "x": 200,
+   "y": 30,
+   "wires": [
+    []
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "waitMs": 700
+  },
+  {
+   "request": "GET /settings",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "GET /context/global"
+  },
+  {
+   "request": "GET /context/global?store=other"
+  },
+  {
+   "request": "GET /context/global/n"
+  },
+  {
+   "request": "GET /context/global/g?store=other"
+  },
+  {
+   "request": "GET /context/flow/t1"
+  },
+  {
+   "request": "GET /context/flow/t1/f.b"
+  },
+  {
+   "request": "GET /context/flow/t1/f?keysOnly"
+  },
+  {
+   "request": "GET /context/node/c1"
+  },
+  {
+   "request": "GET /context/flow/sfi"
+  },
+  {
+   "request": "GET /context/flow/sfi/inSub"
+  },
+  {
+   "request": "GET /context/flow/sfi/$parent.up"
+  },
+  {
+   "request": "GET /context/node/sfi-sc1"
+  },
+  {
+   "request": "GET /context/node/sfi"
+  },
+  {
+   "request": "GET /context/flow/sfi?keysOnly"
+  },
+  {
+   "request": "GET /context/node/c1?store=other&keysOnly"
+  },
+  {
+   "request": "DELETE /context/flow/sfi/inSub?store=nope"
+  },
+  {
+   "request": "DELETE /context/flow/sfi/inSub"
+  },
+  {
+   "request": "GET /context/flow/sfi"
+  },
+  {
+   "request": "GET /context/node/nope"
+  },
+  {
+   "request": "GET /context/global?store=nope"
+  },
+  {
+   "request": "DELETE /context/global/n"
+  },
+  {
+   "request": "GET /context/global"
+  },
+  {
+   "request": "DELETE /context/flow/t1/f.a"
+  },
+  {
+   "request": "GET /context/flow/t1/f"
+  },
+  {
+   "request": "DELETE /context/global"
+  },
+  {
+   "request": "GET /context/nope"
+  }
+ ]
+}

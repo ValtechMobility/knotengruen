@@ -1,0 +1,30 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": {
+          "method": "GET",
+          "path": "/echo",
+          "query": {},
+          "contentType": null,
+          "body": "{\"z\":1}",
+          "headers": {
+            "content-length": "7"
+          }
+        },
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "content-length": "113",
+          "connection": "close",
+          "x-node-red-request-node": "1cc054b4"
+        },
+        "responseUrl": "http://127.0.0.1:18321/echo",
+        "redirectList": [],
+        "retry": 0
+      }
+    }
+  ],
+  "errors": []
+}

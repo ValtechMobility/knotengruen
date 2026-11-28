@@ -1,0 +1,133 @@
+{
+  "name": "status of a nested instance is received by a status node of the containing subflow",
+  "flow": [
+    {
+      "id": "t1",
+      "type": "tab"
+    },
+    {
+      "id": "j0",
+      "type": "junction",
+      "z": "t1",
+      "x": 10,
+      "y": 10,
+      "wires": [
+        [
+          "outer"
+        ]
+      ]
+    },
+    {
+      "id": "outer",
+      "type": "subflow:sfA",
+      "z": "t1",
+      "x": 20,
+      "y": 10,
+      "wires": [
+        [
+          "h1"
+        ]
+      ]
+    },
+    {
+      "id": "h1",
+      "type": "helper",
+      "z": "t1",
+      "x": 40,
+      "y": 10
+    },
+    {
+      "id": "sfA",
+      "type": "subflow",
+      "name": "A",
+      "in": [
+        {
+          "x": 0,
+          "y": 0,
+          "wires": [
+            {
+              "id": "sfA-inner"
+            }
+          ]
+        }
+      ],
+      "out": [
+        {
+          "x": 0,
+          "y": 0,
+          "wires": [
+            {
+              "id": "sfA-st",
+              "port": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sfA-inner",
+      "type": "subflow:sfB",
+      "z": "sfA",
+      "name": "innerInst",
+      "x": 20,
+      "y": 10,
+      "wires": []
+    },
+    {
+      "id": "sfA-st",
+      "type": "status",
+      "z": "sfA",
+      "x": 20,
+      "y": 20,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "sfB",
+      "type": "subflow",
+      "name": "B",
+      "in": [
+        {
+          "x": 0,
+          "y": 0,
+          "wires": [
+            {
+              "id": "sfB-j"
+            }
+          ]
+        }
+      ],
+      "out": [],
+      "status": {
+        "x": 0,
+        "y": 0,
+        "wires": [
+          {
+            "id": "sfB-j",
+            "port": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "sfB-j",
+      "type": "junction",
+      "z": "sfB",
+      "x": 10,
+      "y": 10,
+      "wires": [
+        []
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "receive": "j0",
+      "msg": {
+        "payload": "hello"
+      }
+    }
+  ],
+  "timeoutMs": 300
+}

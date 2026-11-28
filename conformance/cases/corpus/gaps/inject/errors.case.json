@@ -1,0 +1,100 @@
+{
+ "name": "gap: inject: an invalid json property is reported; a too long repeat interval is reported",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "in",
+   "type": "inject",
+   "props": [
+    {
+     "p": "payload",
+     "v": "{bad",
+     "vt": "json"
+    },
+    {
+     "p": "topic",
+     "v": "t",
+     "vt": "str"
+    }
+   ],
+   "repeat": "",
+   "crontab": "",
+   "once": false,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "long",
+   "type": "inject",
+   "props": [
+    {
+     "p": "payload",
+     "v": "x",
+     "vt": "str"
+    }
+   ],
+   "repeat": "2147484",
+   "crontab": "",
+   "once": false,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "c1",
+   "type": "catch",
+   "scope": [
+    "in"
+   ],
+   "uncaught": false,
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "in",
+   "msg": {}
+  }
+ ],
+ "expectCount": 1,
+ "timeoutMs": 500
+}

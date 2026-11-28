@@ -1,0 +1,111 @@
+{
+  "messages": [
+    {
+      "node": "done",
+      "msg": {
+        "payload": "a-x",
+        "topic": "x",
+        "complete": {
+          "source": {
+            "id": "tr",
+            "type": "trigger"
+          }
+        }
+      }
+    },
+    {
+      "node": "o1",
+      "msg": {
+        "payload": "a-x",
+        "topic": "x"
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": "b",
+        "topic": "x",
+        "complete": {
+          "source": {
+            "id": "tr",
+            "type": "trigger"
+          }
+        }
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": "c-y",
+        "topic": "y",
+        "complete": {
+          "source": {
+            "id": "tr",
+            "type": "trigger"
+          }
+        }
+      }
+    },
+    {
+      "node": "o1",
+      "msg": {
+        "payload": "c-y",
+        "topic": "y"
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": 5,
+        "topic": "y",
+        "complete": {
+          "source": {
+            "id": "tr",
+            "type": "trigger"
+          }
+        }
+      }
+    },
+    {
+      "node": "o2",
+      "msg": {
+        "payload": "b",
+        "topic": "x"
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": "d-z",
+        "topic": "z",
+        "complete": {
+          "source": {
+            "id": "tr",
+            "type": "trigger"
+          }
+        }
+      }
+    },
+    {
+      "node": "o1",
+      "msg": {
+        "payload": "d-z",
+        "topic": "z"
+      }
+    },
+    {
+      "node": "done",
+      "msg": {
+        "payload": "5",
+        "topic": "z",
+        "complete": {
+          "source": {
+            "id": "tr",
+            "type": "trigger"
+          }
+        }
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,35 @@
+{
+  "name": "counter: msg.increment / msg.decrement coercion, decrement wins, invalid values report errors",
+  "flow": [
+    {"id": "t1", "type": "tab"},
+    {"id": "n", "z": "t1", "type": "counter", "name": "", "init": 5, "step": 10, "mode": "decrement", "wires": [["out"]]},
+    {"id": "c1", "z": "t1", "type": "catch", "scope": null, "uncaught": false, "wires": [["caught"]]},
+    {"id": "cp", "z": "t1", "type": "complete", "scope": ["n"], "uncaught": false, "wires": [["done"]]},
+    {"id": "out", "z": "t1", "type": "helper", "wires": []},
+    {"id": "caught", "z": "t1", "type": "helper", "wires": []},
+    {"id": "done", "z": "t1", "type": "helper", "wires": []}
+  ],
+  "steps": [
+    {"receive": "n", "msg": {"increment": 5}},
+    {"receive": "n", "msg": {"increment": "2"}},
+    {"receive": "n", "msg": {"increment": 0}},
+    {"receive": "n", "msg": {"increment": null}},
+    {"receive": "n", "msg": {"increment": ""}},
+    {"receive": "n", "msg": {"increment": false}},
+    {"receive": "n", "msg": {"increment": true}},
+    {"receive": "n", "msg": {"increment": -3}},
+    {"receive": "n", "msg": {"increment": [3]}},
+    {"receive": "n", "msg": {"increment": "abc"}},
+    {"receive": "n", "msg": {"increment": {}}},
+    {"receive": "n", "msg": {"decrement": 2}},
+    {"receive": "n", "msg": {"decrement": null}},
+    {"receive": "n", "msg": {"decrement": [1]}},
+    {"receive": "n", "msg": {"decrement": "0x10"}},
+    {"receive": "n", "msg": {"decrement": "1", "increment": 10}},
+    {"receive": "n", "msg": {"decrement": 0, "increment": 4}},
+    {"receive": "n", "msg": {"decrement": "x"}},
+    {"receive": "n", "msg": {"decrement": "x", "increment": 5}},
+    {"receive": "n", "msg": {"decrement": "x", "increment": "y"}}
+  ],
+  "timeoutMs": 500
+}

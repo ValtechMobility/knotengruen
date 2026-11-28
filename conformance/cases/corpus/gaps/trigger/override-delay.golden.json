@@ -1,0 +1,19 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 1,
+        "delay": 60
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 0,
+        "delay": 60
+      }
+    }
+  ],
+  "errors": []
+}

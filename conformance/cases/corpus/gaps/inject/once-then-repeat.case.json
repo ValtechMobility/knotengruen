@@ -1,0 +1,45 @@
+{
+ "name": "gap: inject: once with onceDelay followed by the repeat interval",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "in",
+   "type": "inject",
+   "props": [
+    {
+     "p": "payload",
+     "v": "tick",
+     "vt": "str"
+    }
+   ],
+   "repeat": "0.15",
+   "crontab": "",
+   "once": true,
+   "onceDelay": 0.05,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [],
+ "expectCount": 3,
+ "timeoutMs": 1000
+}

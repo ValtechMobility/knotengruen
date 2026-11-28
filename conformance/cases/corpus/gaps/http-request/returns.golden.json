@@ -1,0 +1,145 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8",
+          "content-length": "11",
+          "connection": "close",
+          "x-node-red-request-node": "4a721cb4"
+        },
+        "responseUrl": "http://127.0.0.1:18321/text",
+        "payload": "hello world",
+        "redirectList": [],
+        "retry": 0
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/octet-stream",
+          "content-length": "4",
+          "connection": "close",
+          "x-node-red-request-node": "44f29184"
+        },
+        "responseUrl": "http://127.0.0.1:18321/bin",
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            0,
+            1,
+            2,
+            255
+          ]
+        },
+        "redirectList": [],
+        "retry": 0
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "content-length": "27",
+          "connection": "close",
+          "x-node-red-request-node": "500aa40f"
+        },
+        "responseUrl": "http://127.0.0.1:18321/json",
+        "payload": {
+          "a": 1,
+          "b": [
+            true,
+            null,
+            "x"
+          ]
+        },
+        "redirectList": [],
+        "retry": 0
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "statusCode": 404,
+        "headers": {
+          "content-type": "text/plain",
+          "content-length": "10",
+          "connection": "close",
+          "x-node-red-request-node": "9dc5eb6c"
+        },
+        "responseUrl": "http://127.0.0.1:18321/status/404",
+        "payload": "status 404",
+        "redirectList": [],
+        "retry": 0
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8",
+          "content-length": "11",
+          "connection": "close",
+          "x-node-red-request-node": "4a721cb4"
+        },
+        "responseUrl": "http://127.0.0.1:18321/text",
+        "payload": "hello world",
+        "redirectList": [
+          {
+            "location": "/text"
+          }
+        ],
+        "retry": 0
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "text/plain",
+          "content-length": "2",
+          "connection": "close",
+          "set-cookie": [
+            "session=abc; Path=/"
+          ],
+          "x-node-red-request-node": "4a8f6b71"
+        },
+        "responseUrl": "http://127.0.0.1:18321/cookie",
+        "payload": "ok",
+        "redirectList": [],
+        "retry": 0,
+        "responseCookies": {
+          "session": {
+            "Path": "/",
+            "value": "abc"
+          }
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8",
+          "content-length": "11",
+          "connection": "close",
+          "x-node-red-request-node": "4a721cb4"
+        },
+        "responseUrl": "http://127.0.0.1:18321/text",
+        "payload": "hello world",
+        "redirectList": [],
+        "retry": 0
+      }
+    }
+  ],
+  "errors": []
+}

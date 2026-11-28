@@ -1,0 +1,84 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "end"
+      }
+    }
+  ],
+  "errors": [],
+  "debug": [
+    {
+      "id": "d1",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "property": "payload",
+      "msg": "abcdefghij...",
+      "format": "string[26]"
+    },
+    {
+      "id": "d1",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "property": "payload",
+      "msg": {
+        "__enc__": true,
+        "type": "array",
+        "data": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "length": 12
+      },
+      "format": "array[12]"
+    },
+    {
+      "id": "d1",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "property": "payload",
+      "msg": {
+        "long": "abcdefghij...",
+        "list": {
+          "__enc__": true,
+          "type": "array",
+          "data": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "length": 12
+        }
+      },
+      "format": "Object"
+    },
+    {
+      "id": "d1",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "property": "payload",
+      "msg": "0102030405",
+      "format": "buffer[12]"
+    }
+  ]
+}

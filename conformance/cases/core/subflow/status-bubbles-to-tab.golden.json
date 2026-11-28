@@ -1,0 +1,18 @@
+{
+  "messages": [
+    {
+      "node": "h2",
+      "msg": {
+        "status": {
+          "text": "hello",
+          "source": {
+            "id": "outer-sfA-inner",
+            "type": "subflow:sfB",
+            "name": "innerInst"
+          }
+        }
+      }
+    }
+  ],
+  "errors": []
+}

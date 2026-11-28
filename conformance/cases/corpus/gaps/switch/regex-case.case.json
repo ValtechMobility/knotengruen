@@ -1,0 +1,81 @@
+{
+ "name": "gap: switch: regex rule case-sensitive and case-insensitive",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "sw",
+   "type": "switch",
+   "property": "payload",
+   "propertyType": "msg",
+   "checkall": "true",
+   "outputs": 2,
+   "rules": [
+    {
+     "t": "regex",
+     "v": "^abc",
+     "vt": "str",
+     "case": false
+    },
+    {
+     "t": "regex",
+     "v": "^abc",
+     "vt": "str",
+     "case": true
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ],
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": "abcdef"
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": "ABCdef"
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": "xabc"
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

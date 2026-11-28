@@ -1,0 +1,129 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "url": "http://127.0.0.1:18321/text",
+        "statusCode": 200,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8",
+          "content-length": "11",
+          "connection": "close",
+          "x-node-red-request-node": "4a721cb4"
+        },
+        "responseUrl": "http://127.0.0.1:18321/text",
+        "payload": "hello world",
+        "redirectList": [],
+        "retry": 0
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "path": "echo",
+        "x": "a b",
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "content-length": "93",
+          "connection": "close",
+          "x-node-red-request-node": "7673470e"
+        },
+        "responseUrl": "http://127.0.0.1:18321/echo?x=a%20b",
+        "payload": {
+          "method": "GET",
+          "path": "/echo",
+          "query": {
+            "x": "a b"
+          },
+          "contentType": null,
+          "body": "",
+          "headers": {}
+        },
+        "redirectList": [],
+        "retry": 0
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": {
+          "method": "GET",
+          "path": "/echo",
+          "query": {
+            "fixed": "1",
+            "a": "1",
+            "b": "two"
+          },
+          "contentType": null,
+          "body": "",
+          "headers": {}
+        },
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "content-length": "113",
+          "connection": "close",
+          "x-node-red-request-node": "1cc054b4"
+        },
+        "responseUrl": "http://127.0.0.1:18321/echo?fixed=1&a=1&b=two",
+        "redirectList": [],
+        "retry": 0
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "acc": "text/plain",
+        "headers": {
+          "content-type": "application/json",
+          "content-length": "141",
+          "connection": "close",
+          "x-node-red-request-node": "9f508fcc"
+        },
+        "statusCode": 200,
+        "responseUrl": "http://127.0.0.1:18321/echo",
+        "payload": {
+          "method": "GET",
+          "path": "/echo",
+          "query": {},
+          "contentType": null,
+          "body": "",
+          "headers": {
+            "accept": "text/plain",
+            "x-custom": "cfg",
+            "x-msg-header": "m"
+          }
+        },
+        "redirectList": [],
+        "retry": 0
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": {
+          "method": "GET",
+          "path": "/echo",
+          "query": {
+            "l": "1"
+          },
+          "contentType": null,
+          "body": "",
+          "headers": {}
+        },
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "content-length": "91",
+          "connection": "close",
+          "x-node-red-request-node": "b96b714a"
+        },
+        "responseUrl": "http://127.0.0.1:18321/echo?l=1",
+        "redirectList": [],
+        "retry": 0
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,89 @@
+[versions]
+kotlin = "2.0.21"
+agp = "7.4.0"
+# D59 for every target: the baseline toolchain and versions — Kotlin 2.0.21, AGP 7.4.0, Gradle 8.4
+# (wrapper), its build plugins (Kover, ktlint Gradle plugin, detekt) and libraries on jvm, android and js, so adding
+# Knotengruen raises none of its versions (samples/android-compat-consumer, samples/js-compat-consumer)
+coroutines = "1.7.3"
+serialization = "1.7.3"
+kotlinx-io = "0.3.5"
+ktor = "2.1.3"
+kover = "0.6.1"
+# IntelliJ coverage engine of Kover 0.6.1 (`engine = IntellijEngine(...)`, baseline)
+intellij-coverage = "1.0.708"
+# KotlinCrypto hash (D28): baseline version (Java 8 bytecode)
+kotlincrypto-hash = "0.5.1"
+# Lint (D45): ktlint Gradle plugin + ktlint engine, detekt (baseline versions)
+ktlint-gradle = "12.1.0"
+ktlint = "1.1.1"
+detekt = "1.23.5"
+# Test libraries whose dependencies stay within the jvm/android baseline (newer ones raise coroutines,
+# kotlin-stdlib on the test classpaths)
+kotest = "5.8.1"
+# Test stack (D43): Turbine in commonTest; JUnit 5 (JUnit Platform), Truth, MockK for JVM/Android host tests only
+turbine = "0.13.0"
+junit5 = "5.14.4"
+truth = "1.4.5"
+mockk = "1.13.11"
+# Cucumber (D39): baseline version (6.x has no BOM)
+cucumber = "6.11.0"
+# OkHttp 4.x (D27, D32): strictly [4.9.3,4.13), prefer 4.12.0; used directly by nodes-network on Android/JVM
+# (no Ktor). 4.9.3 is what a host's Ktor 2.1 OkHttp engine may bring; nodes-network:jvmTestOkHttpMinimum
+# runs the jvm tests with it.
+okhttp = { strictly = "[4.9.3,4.13)", prefer = "4.12.0" }
+# npm packages whose editor files are bundled by the knotengruen.editor-assets fromNpm() of the editor modules;
+# the tarball integrity is pinned next to each fromNpm() call
+npm-leaflet = "1.9.4"
+npm-geoman-io-leaflet-geoman-free = "2.20.2"
+npm-node-red-contrib-throttle = "0.1.7"
+npm-node-red-contrib-counter = "0.1.6"
+# Node-RED's own packages: core-runtime-messages takes the runtime texts of their en-US catalogs (knotengruen.messages
+# fromNpm); integrity pinned there
+npm-node-red-core = "5.0.8"
+
+[libraries]
+coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+kotlinx-io-core = { module = "org.jetbrains.kotlinx:kotlinx-io-core", version.ref = "kotlinx-io" }
+ktor-server-cio = { module = "io.ktor:ktor-server-cio", version.ref = "ktor" }
+ktor-server-websockets = { module = "io.ktor:ktor-server-websockets", version.ref = "ktor" }
+ktor-client-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktor" }
+ktor-client-websockets = { module = "io.ktor:ktor-client-websockets", version.ref = "ktor" }
+okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
+kotlincrypto-hash-md = { module = "org.kotlincrypto.hash:md", version.ref = "kotlincrypto-hash" }
+kotlincrypto-hash-sha2 = { module = "org.kotlincrypto.hash:sha2", version.ref = "kotlincrypto-hash" }
+kotest-assertions = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
+turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit5" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+truth = { module = "com.google.truth:truth", version.ref = "truth" }
+mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+cucumber-java = { module = "io.cucumber:cucumber-java", version.ref = "cucumber" }
+cucumber-junit-platform-engine = { module = "io.cucumber:cucumber-junit-platform-engine", version.ref = "cucumber" }
+junit-platform-suite = { module = "org.junit.platform:junit-platform-suite" }
+# npm tarballs (Ivy repository "npmRegistry" in settings.gradle.kts; group = package name, module = name without scope)
+npm-leaflet = { module = "leaflet:leaflet", version.ref = "npm-leaflet" }
+npm-geoman-io-leaflet-geoman-free = { module = "@geoman-io/leaflet-geoman-free:leaflet-geoman-free", version.ref = "npm-geoman-io-leaflet-geoman-free" }
+npm-node-red-contrib-throttle = { module = "node-red-contrib-throttle:node-red-contrib-throttle", version.ref = "npm-node-red-contrib-throttle" }
+npm-node-red-contrib-counter = { module = "node-red-contrib-counter:node-red-contrib-counter", version.ref = "npm-node-red-contrib-counter" }
+npm-node-red-nodes = { module = "@node-red/nodes:nodes", version.ref = "npm-node-red-core" }
+npm-node-red-runtime = { module = "@node-red/runtime:runtime", version.ref = "npm-node-red-core" }
+# build-logic
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+serialization-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }
+agp-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+ktlint-gradle-plugin = { module = "org.jlleitschuh.gradle:ktlint-gradle", version.ref = "ktlint-gradle" }
+detekt-gradle-plugin = { module = "io.gitlab.arturbosch.detekt:detekt-gradle-plugin", version.ref = "detekt" }
+kover-gradle-plugin = { module = "org.jetbrains.kotlinx:kover", version.ref = "kover" }
+# The IntelliJ coverage reporter Kover 0.6.1 runs (its default engine version), used by the root
+# coverageByLevel task
+intellij-coverage-reporter = { module = "org.jetbrains.intellij.deps:intellij-coverage-reporter", version.ref = "intellij-coverage" }
+
+[plugins]
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
+# Maven Central publishing (D64): staging repository + close/release on the Central Portal's OSSRH staging API.
+# 2.0.0 needs Gradle 6.2+ (runs on the D59 Gradle 8.4); applied to the root project only, not shipped.
+nexus-publish = { id = "io.github.gradle-nexus.publish-plugin", version = "2.0.0" }

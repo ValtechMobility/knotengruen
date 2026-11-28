@@ -1,0 +1,162 @@
+{
+ "name": "gap: deploy: flow and global context survive a full deploy",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "w",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "k",
+     "pt": "flow",
+     "to": "payload",
+     "tot": "msg"
+    },
+    {
+     "t": "set",
+     "p": "g",
+     "pt": "global",
+     "to": "payload",
+     "tot": "msg"
+    }
+   ],
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "r",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "k",
+     "tot": "flow"
+    },
+    {
+     "t": "set",
+     "p": "global",
+     "pt": "msg",
+     "to": "g",
+     "tot": "global"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ],
+   "name": "r1"
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "w",
+   "msg": {
+    "payload": "kept"
+   }
+  },
+  {
+   "deploy": [
+    {
+     "id": "t1",
+     "type": "tab",
+     "label": "Flow 1",
+     "env": []
+    },
+    {
+     "z": "t1",
+     "x": 200,
+     "y": 40,
+     "id": "w",
+     "type": "change",
+     "rules": [
+      {
+       "t": "set",
+       "p": "k",
+       "pt": "flow",
+       "to": "payload",
+       "tot": "msg"
+      },
+      {
+       "t": "set",
+       "p": "g",
+       "pt": "global",
+       "to": "payload",
+       "tot": "msg"
+      }
+     ],
+     "wires": [
+      []
+     ]
+    },
+    {
+     "z": "t1",
+     "x": 210,
+     "y": 80,
+     "id": "r",
+     "type": "change",
+     "rules": [
+      {
+       "t": "set",
+       "p": "payload",
+       "pt": "msg",
+       "to": "k",
+       "tot": "flow"
+      },
+      {
+       "t": "set",
+       "p": "global",
+       "pt": "msg",
+       "to": "g",
+       "tot": "global"
+      }
+     ],
+     "wires": [
+      [
+       "h1"
+      ]
+     ],
+     "name": "r2"
+    },
+    {
+     "z": "t1",
+     "x": 220,
+     "y": 120,
+     "id": "h1",
+     "type": "helper",
+     "wires": []
+    }
+   ],
+   "deployType": "full"
+  },
+  {
+   "receive": "r",
+   "msg": {}
+  }
+ ],
+ "expectCount": 1,
+ "timeoutMs": 500
+}

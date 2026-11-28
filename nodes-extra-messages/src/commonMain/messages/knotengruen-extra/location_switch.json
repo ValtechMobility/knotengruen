@@ -1,0 +1,34 @@
+{
+    "location_switch": {
+        "errors": {
+            "no-provider": "location_switch: no location provider configured",
+            "ignored-geometries": "rule __rule__: ignored non-polygon geometries: __geometries__",
+            "out-of-range": "rule __rule__: coordinates outside -180..180 / -90..90, those parts never match",
+            "invalid-geojson": "rule __rule__: invalid GeoJSON: __error__",
+            "unknown-rule-type": "rule __rule__: unknown rule type \"__type__\", the rule never matches"
+        },
+        "geojson": {
+            "not-an-object": "expected a GeoJSON object, got __value__",
+            "not-an-object-nothing": "expected a GeoJSON object, got nothing",
+            "not-an-object-array": "expected a GeoJSON object, got an array",
+            "no-features": "FeatureCollection without a features array",
+            "not-a-feature": "feature __feature__ is not a Feature",
+            "geometry-not-an-object": "feature geometry is not an object",
+            "multipolygon-without-coordinates": "MultiPolygon without coordinates",
+            "unknown-type": "unknown GeoJSON type \"__type__\"",
+            "polygon-coordinates-not-an-array": "Polygon coordinates are not an array",
+            "polygon-without-outer-ring": "Polygon without an outer ring",
+            "ring-not-an-array": "Polygon coordinates: a ring is not an array",
+            "ring-too-short": "a ring needs at least __min__ positions",
+            "invalid-position": "invalid position __position__",
+            "invalid-json": "invalid JSON: __error__"
+        },
+        "debug": {
+            "no-position": "no valid position (__position__), message dropped",
+            "no-fix": "no fix"
+        },
+        "status": {
+            "invalid-rules": "invalid rules"
+        }
+    }
+}

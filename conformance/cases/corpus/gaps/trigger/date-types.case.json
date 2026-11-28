@@ -1,0 +1,102 @@
+{
+ "name": "gap: trigger: op1/op2 of type date (timestamps normalised by a type check)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "t",
+   "type": "trigger",
+   "op1": "",
+   "op1type": "date",
+   "op2": "",
+   "op2type": "date",
+   "duration": "50",
+   "extend": false,
+   "units": "ms",
+   "reset": "",
+   "bytopic": "all",
+   "topic": "topic",
+   "outputs": 1,
+   "wires": [
+    [
+     "sw"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "sw",
+   "type": "switch",
+   "property": "payload",
+   "propertyType": "msg",
+   "checkall": "true",
+   "outputs": 2,
+   "rules": [
+    {
+     "t": "istype",
+     "v": "number",
+     "vt": "number"
+    },
+    {
+     "t": "else"
+    }
+   ],
+   "wires": [
+    [
+     "n1"
+    ],
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "n1",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "number",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "t",
+   "msg": {
+    "payload": "x"
+   }
+  }
+ ],
+ "expectCount": 2,
+ "timeoutMs": 500
+}

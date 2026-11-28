@@ -1,0 +1,167 @@
+{
+ "name": "node admin routes: inject button and debug toggle with the editor's /comms traffic",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "disabled": false,
+   "info": "",
+   "env": []
+  },
+  {
+   "id": "i1",
+   "type": "inject",
+   "z": "t1",
+   "name": "",
+   "props": [
+    {
+     "p": "payload"
+    },
+    {
+     "p": "topic",
+     "vt": "str"
+    }
+   ],
+   "repeat": "",
+   "crontab": "",
+   "once": false,
+   "onceDelay": 0.1,
+   "topic": "t",
+   "payload": "hello",
+   "payloadType": "str",
+   "x": 100,
+   "y": 80,
+   "wires": [
+    [
+     "d1",
+     "d2"
+    ]
+   ]
+  },
+  {
+   "id": "d1",
+   "type": "debug",
+   "z": "t1",
+   "name": "out",
+   "active": true,
+   "tosidebar": true,
+   "console": false,
+   "tostatus": true,
+   "complete": "payload",
+   "targetType": "msg",
+   "statusVal": "payload",
+   "statusType": "auto",
+   "x": 300,
+   "y": 80,
+   "wires": []
+  },
+  {
+   "id": "d2",
+   "type": "debug",
+   "z": "t1",
+   "name": "",
+   "active": true,
+   "tosidebar": true,
+   "console": false,
+   "tostatus": false,
+   "complete": "true",
+   "targetType": "full",
+   "x": 300,
+   "y": 140,
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "subscribe": [
+    "notification/runtime-deploy"
+   ]
+  },
+  {
+   "subscribe": [
+    "debug",
+    "notification/#",
+    "status/#",
+    "notification/plugin/#",
+    "notification/node/#",
+    "event-log/#"
+   ]
+  },
+  {
+   "request": "POST /inject/i1",
+   "headers": {
+    "Accept": "*/*"
+   }
+  },
+  {
+   "request": "POST /inject/i1",
+   "body": {
+    "__user_inject_props__": [
+     {
+      "p": "payload",
+      "v": "custom",
+      "vt": "str"
+     }
+    ]
+   }
+  },
+  {
+   "request": "POST /inject/nope"
+  },
+  {
+   "request": "POST /debug/d1/disable"
+  },
+  {
+   "request": "POST /inject/i1"
+  },
+  {
+   "request": "POST /debug/d1/enable"
+  },
+  {
+   "request": "POST /debug/d1/sideways"
+  },
+  {
+   "request": "POST /debug/nope/enable"
+  },
+  {
+   "request": "POST /debug/disable",
+   "body": {
+    "nodes": [
+     "d1",
+     "d2",
+     "nope"
+    ]
+   }
+  },
+  {
+   "request": "POST /inject/i1"
+  },
+  {
+   "request": "POST /debug/enable",
+   "body": {
+    "nodes": [
+     "d1",
+     "d2"
+    ]
+   }
+  },
+  {
+   "request": "POST /debug/enable"
+  },
+  {
+   "request": "POST /debug/sideways",
+   "body": {
+    "nodes": [
+     "d1"
+    ]
+   }
+  },
+  {
+   "request": "POST /inject/i1"
+  },
+  {
+   "request": "POST /inject/i1"
+  }
+ ]
+}

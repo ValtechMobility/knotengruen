@@ -1,0 +1,340 @@
+{
+ "name": "gap: context: memory default alias and localfilesystem stores (with and without cache) across a full deploy",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "w",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "#:(file)::a.b",
+     "pt": "flow",
+     "to": "payload",
+     "tot": "msg"
+    },
+    {
+     "t": "set",
+     "p": "#:(file)::g",
+     "pt": "global",
+     "to": "5",
+     "tot": "num"
+    },
+    {
+     "t": "set",
+     "p": "#:(cached)::k",
+     "pt": "flow",
+     "to": "payload",
+     "tot": "msg"
+    },
+    {
+     "t": "set",
+     "p": "#:(file)::gone",
+     "pt": "flow",
+     "to": "x",
+     "tot": "str"
+    },
+    {
+     "t": "delete",
+     "p": "#:(file)::gone",
+     "pt": "flow"
+    },
+    {
+     "t": "set",
+     "p": "d",
+     "pt": "flow",
+     "to": "default store",
+     "tot": "str"
+    },
+    {
+     "t": "set",
+     "p": "#:(nope)::u",
+     "pt": "flow",
+     "to": "unknown store",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "r",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "a",
+     "pt": "msg",
+     "to": "#:(file)::a",
+     "tot": "flow"
+    },
+    {
+     "t": "set",
+     "p": "ab",
+     "pt": "msg",
+     "to": "#:(file)::a.b.x",
+     "tot": "flow"
+    },
+    {
+     "t": "set",
+     "p": "g",
+     "pt": "msg",
+     "to": "#:(file)::g",
+     "tot": "global"
+    },
+    {
+     "t": "set",
+     "p": "k",
+     "pt": "msg",
+     "to": "#:(cached)::k",
+     "tot": "flow"
+    },
+    {
+     "t": "set",
+     "p": "gone",
+     "pt": "msg",
+     "to": "#:(file)::gone",
+     "tot": "flow"
+    },
+    {
+     "t": "set",
+     "p": "d",
+     "pt": "msg",
+     "to": "#:(mem)::d",
+     "tot": "flow"
+    },
+    {
+     "t": "set",
+     "p": "u",
+     "pt": "msg",
+     "to": "u",
+     "tot": "flow"
+    },
+    {
+     "t": "set",
+     "p": "missing",
+     "pt": "msg",
+     "to": "#:(file)::missing",
+     "tot": "flow"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ],
+   "name": "r1"
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "w",
+   "msg": {
+    "payload": {
+     "x": 1
+    }
+   }
+  },
+  {
+   "waitMs": 100
+  },
+  {
+   "deploy": [
+    {
+     "id": "t1",
+     "type": "tab",
+     "label": "Flow 1",
+     "env": []
+    },
+    {
+     "z": "t1",
+     "x": 200,
+     "y": 40,
+     "id": "w",
+     "type": "change",
+     "rules": [
+      {
+       "t": "set",
+       "p": "#:(file)::a.b",
+       "pt": "flow",
+       "to": "payload",
+       "tot": "msg"
+      },
+      {
+       "t": "set",
+       "p": "#:(file)::g",
+       "pt": "global",
+       "to": "5",
+       "tot": "num"
+      },
+      {
+       "t": "set",
+       "p": "#:(cached)::k",
+       "pt": "flow",
+       "to": "payload",
+       "tot": "msg"
+      },
+      {
+       "t": "set",
+       "p": "#:(file)::gone",
+       "pt": "flow",
+       "to": "x",
+       "tot": "str"
+      },
+      {
+       "t": "delete",
+       "p": "#:(file)::gone",
+       "pt": "flow"
+      },
+      {
+       "t": "set",
+       "p": "d",
+       "pt": "flow",
+       "to": "default store",
+       "tot": "str"
+      },
+      {
+       "t": "set",
+       "p": "#:(nope)::u",
+       "pt": "flow",
+       "to": "unknown store",
+       "tot": "str"
+      }
+     ],
+     "wires": [
+      []
+     ]
+    },
+    {
+     "z": "t1",
+     "x": 210,
+     "y": 80,
+     "id": "r",
+     "type": "change",
+     "rules": [
+      {
+       "t": "set",
+       "p": "a",
+       "pt": "msg",
+       "to": "#:(file)::a",
+       "tot": "flow"
+      },
+      {
+       "t": "set",
+       "p": "ab",
+       "pt": "msg",
+       "to": "#:(file)::a.b.x",
+       "tot": "flow"
+      },
+      {
+       "t": "set",
+       "p": "g",
+       "pt": "msg",
+       "to": "#:(file)::g",
+       "tot": "global"
+      },
+      {
+       "t": "set",
+       "p": "k",
+       "pt": "msg",
+       "to": "#:(cached)::k",
+       "tot": "flow"
+      },
+      {
+       "t": "set",
+       "p": "gone",
+       "pt": "msg",
+       "to": "#:(file)::gone",
+       "tot": "flow"
+      },
+      {
+       "t": "set",
+       "p": "d",
+       "pt": "msg",
+       "to": "#:(mem)::d",
+       "tot": "flow"
+      },
+      {
+       "t": "set",
+       "p": "u",
+       "pt": "msg",
+       "to": "u",
+       "tot": "flow"
+      },
+      {
+       "t": "set",
+       "p": "missing",
+       "pt": "msg",
+       "to": "#:(file)::missing",
+       "tot": "flow"
+      }
+     ],
+     "wires": [
+      [
+       "h1"
+      ]
+     ],
+     "name": "r2"
+    },
+    {
+     "z": "t1",
+     "x": 220,
+     "y": 120,
+     "id": "h1",
+     "type": "helper",
+     "wires": []
+    }
+   ],
+   "deployType": "full"
+  },
+  {
+   "receive": "r",
+   "msg": {}
+  }
+ ],
+ "expectCount": 1,
+ "timeoutMs": 2000,
+ "settings": {
+  "contextStorage": {
+   "default": "mem",
+   "mem": {
+    "module": "memory"
+   },
+   "file": {
+    "module": "localfilesystem",
+    "config": {
+     "dir": "<tmp>",
+     "cache": false
+    }
+   },
+   "cached": {
+    "module": "localfilesystem",
+    "config": {
+     "dir": "<tmp>/cached",
+     "cache": true,
+     "flushInterval": 1
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "key": "a",
+        "payload": 1
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "key": "b",
+        "payload": 2
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "key": "a",
+        "payload": "timeout"
+      }
+    }
+  ],
+  "errors": []
+}

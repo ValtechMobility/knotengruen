@@ -1,0 +1,90 @@
+{
+ "name": "gap: batch: interval mode with and without empty sequences",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "bi",
+   "type": "batch",
+   "mode": "interval",
+   "count": 2,
+   "overlap": 0,
+   "interval": 0.15,
+   "allowEmptySequence": false,
+   "topics": [
+    {
+     "topic": ""
+    }
+   ],
+   "honourParts": false,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "be",
+   "type": "batch",
+   "mode": "interval",
+   "count": 2,
+   "overlap": 0,
+   "interval": 0.15,
+   "allowEmptySequence": true,
+   "topics": [
+    {
+     "topic": ""
+    }
+   ],
+   "honourParts": false,
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "bi",
+   "msg": {
+    "payload": "x"
+   }
+  },
+  {
+   "receive": "bi",
+   "msg": {
+    "payload": "y"
+   }
+  }
+ ],
+ "expectCount": 3,
+ "timeoutMs": 600,
+ "note": "empty sequence messages have payload undefined"
+}

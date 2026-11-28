@@ -1,0 +1,157 @@
+{
+ "name": "gap: link: link call: unknown dynamic target, unknown static target, links as a string",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "lcd",
+   "type": "link call",
+   "links": [],
+   "linkType": "dynamic",
+   "timeout": "1",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "lcs",
+   "type": "link call",
+   "links": [
+    "nope"
+   ],
+   "linkType": "static",
+   "timeout": "1",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "lcstr",
+   "type": "link call",
+   "links": "li",
+   "linkType": "static",
+   "timeout": "",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "li",
+   "type": "link in",
+   "name": "target",
+   "links": [],
+   "wires": [
+    [
+     "lo"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "lo",
+   "type": "link out",
+   "mode": "return",
+   "links": [],
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "c1",
+   "type": "catch",
+   "scope": [
+    "lcd",
+    "lcs"
+   ],
+   "uncaught": false,
+   "wires": [
+    [
+     "strip"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "strip",
+   "type": "change",
+   "rules": [
+    {
+     "t": "delete",
+     "p": "error.stack",
+     "pt": "msg"
+    }
+   ],
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 270,
+   "y": 320,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 280,
+   "y": 360,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "lcd",
+   "msg": {
+    "payload": "x",
+    "target": "missing"
+   }
+  },
+  {
+   "receive": "lcs",
+   "msg": {
+    "payload": "y"
+   }
+  },
+  {
+   "receive": "lcstr",
+   "msg": {
+    "payload": "z"
+   }
+  }
+ ],
+ "expectCount": 3,
+ "timeoutMs": 500
+}

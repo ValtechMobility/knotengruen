@@ -1,0 +1,838 @@
+{
+ "rulesApplied": [
+  "generated-flow-id",
+  "revision-of-generated-flow"
+ ],
+ "steps": [
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "t1",
+    "label": "Flow 1",
+    "disabled": false,
+    "info": "",
+    "env": [],
+    "nodes": [
+     {
+      "id": "gr1",
+      "type": "group",
+      "z": "t1",
+      "name": "grp",
+      "style": {
+       "label": true
+      },
+      "nodes": [
+       "l1"
+      ],
+      "x": 34,
+      "y": 79,
+      "w": 152,
+      "h": 82
+     },
+     {
+      "id": "n1",
+      "type": "comment",
+      "z": "t1",
+      "name": "c",
+      "info": "",
+      "x": 100,
+      "y": 40,
+      "wires": []
+     },
+     {
+      "id": "l1",
+      "type": "link out",
+      "z": "t1",
+      "g": "gr1",
+      "name": "",
+      "mode": "link",
+      "links": [
+       "l2"
+      ],
+      "x": 110,
+      "y": 120
+     },
+     {
+      "id": "l2",
+      "type": "link in",
+      "z": "t1",
+      "name": "",
+      "links": [
+       "l1"
+      ],
+      "x": 300,
+      "y": 120,
+      "wires": [
+       [
+        "sfi"
+       ]
+      ]
+     },
+     {
+      "id": "sfi",
+      "type": "subflow:sf1",
+      "z": "t1",
+      "name": "",
+      "x": 450,
+      "y": 120,
+      "wires": [],
+      "subflow": "sf1"
+     }
+    ]
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "global",
+    "configs": [
+     {
+      "id": "g1",
+      "type": "global-config",
+      "env": [],
+      "modules": {},
+      "_users": []
+     }
+    ],
+    "subflows": [
+     {
+      "id": "sf1",
+      "type": "subflow",
+      "name": "sub",
+      "info": "",
+      "category": "",
+      "in": [
+       {
+        "x": 50,
+        "y": 30,
+        "wires": [
+         {
+          "id": "sc1"
+         }
+        ]
+       }
+      ],
+      "out": [],
+      "env": [],
+      "configs": [
+       {
+        "id": "sg1",
+        "type": "global-config",
+        "z": "sf1",
+        "env": [],
+        "modules": {}
+       }
+      ],
+      "nodes": [
+       {
+        "id": "sc1",
+        "type": "change",
+        "z": "sf1",
+        "name": "",
+        "rules": [
+         {
+          "t": "set",
+          "p": "x",
+          "pt": "flow",
+          "to": "1",
+          "tot": "num"
+         }
+        ],
+        "x": 200,
+        "y": 30,
+        "wires": [
+         []
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "status": 404,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "code": "not_found",
+    "message": "Error"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "<generated:1>"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "<generated:1>",
+    "label": "Added",
+    "info": "x",
+    "nodes": [
+     {
+      "id": "a1",
+      "type": "comment",
+      "name": "a",
+      "info": "",
+      "x": 10,
+      "y": 10,
+      "wires": [],
+      "z": "<generated:1>"
+     }
+    ]
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "flows": [
+     {
+      "id": "t1",
+      "type": "tab",
+      "label": "Flow 1",
+      "disabled": false,
+      "info": "",
+      "env": []
+     },
+     {
+      "id": "n1",
+      "type": "comment",
+      "z": "t1",
+      "name": "c",
+      "info": "",
+      "x": 100,
+      "y": 40,
+      "wires": []
+     },
+     {
+      "id": "g1",
+      "type": "global-config",
+      "env": [],
+      "modules": {}
+     },
+     {
+      "id": "gr1",
+      "type": "group",
+      "z": "t1",
+      "name": "grp",
+      "style": {
+       "label": true
+      },
+      "nodes": [
+       "l1"
+      ],
+      "x": 34,
+      "y": 79,
+      "w": 152,
+      "h": 82
+     },
+     {
+      "id": "l1",
+      "type": "link out",
+      "z": "t1",
+      "g": "gr1",
+      "name": "",
+      "mode": "link",
+      "links": [
+       "l2"
+      ],
+      "x": 110,
+      "y": 120,
+      "wires": []
+     },
+     {
+      "id": "l2",
+      "type": "link in",
+      "z": "t1",
+      "name": "",
+      "links": [
+       "l1"
+      ],
+      "x": 300,
+      "y": 120,
+      "wires": [
+       [
+        "sfi"
+       ]
+      ]
+     },
+     {
+      "id": "sfi",
+      "type": "subflow:sf1",
+      "z": "t1",
+      "name": "",
+      "x": 450,
+      "y": 120,
+      "wires": []
+     },
+     {
+      "id": "sf1",
+      "type": "subflow",
+      "name": "sub",
+      "info": "",
+      "category": "",
+      "in": [
+       {
+        "x": 50,
+        "y": 30,
+        "wires": [
+         {
+          "id": "sc1"
+         }
+        ]
+       }
+      ],
+      "out": [],
+      "env": []
+     },
+     {
+      "id": "sc1",
+      "type": "change",
+      "z": "sf1",
+      "name": "",
+      "rules": [
+       {
+        "t": "set",
+        "p": "x",
+        "pt": "flow",
+        "to": "1",
+        "tot": "num"
+       }
+      ],
+      "x": 200,
+      "y": 30,
+      "wires": [
+       []
+      ]
+     },
+     {
+      "id": "sg1",
+      "type": "global-config",
+      "z": "sf1",
+      "env": [],
+      "modules": {}
+     },
+     {
+      "type": "tab",
+      "label": "Added",
+      "id": "<generated:1>",
+      "info": "x"
+     },
+     {
+      "id": "a1",
+      "type": "comment",
+      "name": "a",
+      "info": "",
+      "x": 10,
+      "y": 10,
+      "wires": [],
+      "z": "<generated:1>"
+     }
+    ]
+   }
+  },
+  {
+   "status": 400,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "code": "unexpected_error",
+    "message": "missing nodes property"
+   }
+  },
+  {
+   "status": 400,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "code": "unexpected_error",
+    "message": "duplicate id"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "<generated:1>"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "<generated:1>",
+    "label": "Renamed",
+    "nodes": [
+     {
+      "id": "a1",
+      "type": "comment",
+      "name": "b",
+      "info": "",
+      "x": 20,
+      "y": 20,
+      "wires": [],
+      "z": "<generated:1>"
+     }
+    ]
+   }
+  },
+  {
+   "status": 404,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "code": "not_found",
+    "message": "Error"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "global"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "global",
+    "configs": [
+     {
+      "id": "g1",
+      "type": "global-config",
+      "env": [
+       {
+        "name": "A",
+        "value": "1",
+        "type": "str"
+       }
+      ],
+      "modules": {},
+      "_users": []
+     }
+    ]
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "global"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "global",
+    "configs": [
+     {
+      "id": "g1",
+      "type": "global-config",
+      "env": [],
+      "modules": {},
+      "_users": []
+     }
+    ],
+    "subflows": [
+     {
+      "id": "sf1",
+      "type": "subflow",
+      "name": "sub2",
+      "info": "",
+      "category": "",
+      "in": [
+       {
+        "x": 50,
+        "y": 30,
+        "wires": [
+         {
+          "id": "sc1"
+         }
+        ]
+       }
+      ],
+      "out": [],
+      "env": [],
+      "configs": [],
+      "nodes": [
+       {
+        "id": "sc1",
+        "type": "change",
+        "z": "sf1",
+        "name": "",
+        "rules": [
+         {
+          "t": "set",
+          "p": "x",
+          "pt": "flow",
+          "to": "2",
+          "tot": "num"
+         }
+        ],
+        "x": 200,
+        "y": 30,
+        "wires": [
+         []
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "t1",
+    "label": "Flow 1",
+    "disabled": false,
+    "info": "",
+    "env": [],
+    "nodes": [
+     {
+      "id": "gr1",
+      "type": "group",
+      "z": "t1",
+      "name": "grp",
+      "style": {
+       "label": true
+      },
+      "nodes": [
+       "l1"
+      ],
+      "x": 34,
+      "y": 79,
+      "w": 152,
+      "h": 82
+     },
+     {
+      "id": "n1",
+      "type": "comment",
+      "z": "t1",
+      "name": "c",
+      "info": "",
+      "x": 100,
+      "y": 40,
+      "wires": []
+     },
+     {
+      "id": "l1",
+      "type": "link out",
+      "z": "t1",
+      "g": "gr1",
+      "name": "",
+      "mode": "link",
+      "links": [
+       "l2"
+      ],
+      "x": 110,
+      "y": 120
+     },
+     {
+      "id": "l2",
+      "type": "link in",
+      "z": "t1",
+      "name": "",
+      "links": [
+       "l1"
+      ],
+      "x": 300,
+      "y": 120,
+      "wires": [
+       [
+        "sfi"
+       ]
+      ]
+     },
+     {
+      "id": "sfi",
+      "type": "subflow:sf1",
+      "z": "t1",
+      "name": "",
+      "x": 450,
+      "y": 120,
+      "wires": [],
+      "subflow": "sf1"
+     }
+    ]
+   }
+  },
+  {
+   "status": 204,
+   "contentType": "",
+   "empty": true
+  },
+  {
+   "status": 404,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "code": "not_found",
+    "message": "Error"
+   }
+  },
+  {
+   "status": 400,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "code": "unexpected_error",
+    "message": "not allowed to remove global"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "flows": [
+     {
+      "id": "t1",
+      "type": "tab",
+      "label": "Flow 1",
+      "disabled": false,
+      "info": "",
+      "env": []
+     },
+     {
+      "id": "n1",
+      "type": "comment",
+      "z": "t1",
+      "name": "c",
+      "info": "",
+      "x": 100,
+      "y": 40,
+      "wires": []
+     },
+     {
+      "id": "gr1",
+      "type": "group",
+      "z": "t1",
+      "name": "grp",
+      "style": {
+       "label": true
+      },
+      "nodes": [
+       "l1"
+      ],
+      "x": 34,
+      "y": 79,
+      "w": 152,
+      "h": 82
+     },
+     {
+      "id": "l1",
+      "type": "link out",
+      "z": "t1",
+      "g": "gr1",
+      "name": "",
+      "mode": "link",
+      "links": [
+       "l2"
+      ],
+      "x": 110,
+      "y": 120,
+      "wires": []
+     },
+     {
+      "id": "l2",
+      "type": "link in",
+      "z": "t1",
+      "name": "",
+      "links": [
+       "l1"
+      ],
+      "x": 300,
+      "y": 120,
+      "wires": [
+       [
+        "sfi"
+       ]
+      ]
+     },
+     {
+      "id": "sfi",
+      "type": "subflow:sf1",
+      "z": "t1",
+      "name": "",
+      "x": 450,
+      "y": 120,
+      "wires": []
+     },
+     {
+      "id": "g1",
+      "type": "global-config",
+      "env": [],
+      "modules": {}
+     },
+     {
+      "id": "sc1",
+      "type": "change",
+      "z": "sf1",
+      "name": "",
+      "rules": [
+       {
+        "t": "set",
+        "p": "x",
+        "pt": "flow",
+        "to": "2",
+        "tot": "num"
+       }
+      ],
+      "x": 200,
+      "y": 30,
+      "wires": [
+       []
+      ]
+     },
+     {
+      "id": "sf1",
+      "type": "subflow",
+      "name": "sub2",
+      "info": "",
+      "category": "",
+      "in": [
+       {
+        "x": 50,
+        "y": 30,
+        "wires": [
+         {
+          "id": "sc1"
+         }
+        ]
+       }
+      ],
+      "out": [],
+      "env": []
+     }
+    ]
+   }
+  },
+  {
+   "json": [
+    {
+     "id": "t1",
+     "type": "tab",
+     "label": "Flow 1",
+     "disabled": false,
+     "info": "",
+     "env": []
+    },
+    {
+     "id": "n1",
+     "type": "comment",
+     "z": "t1",
+     "name": "c",
+     "info": "",
+     "x": 100,
+     "y": 40,
+     "wires": []
+    },
+    {
+     "id": "gr1",
+     "type": "group",
+     "z": "t1",
+     "name": "grp",
+     "style": {
+      "label": true
+     },
+     "nodes": [
+      "l1"
+     ],
+     "x": 34,
+     "y": 79,
+     "w": 152,
+     "h": 82
+    },
+    {
+     "id": "l1",
+     "type": "link out",
+     "z": "t1",
+     "g": "gr1",
+     "name": "",
+     "mode": "link",
+     "links": [
+      "l2"
+     ],
+     "x": 110,
+     "y": 120,
+     "wires": []
+    },
+    {
+     "id": "l2",
+     "type": "link in",
+     "z": "t1",
+     "name": "",
+     "links": [
+      "l1"
+     ],
+     "x": 300,
+     "y": 120,
+     "wires": [
+      [
+       "sfi"
+      ]
+     ]
+    },
+    {
+     "id": "sfi",
+     "type": "subflow:sf1",
+     "z": "t1",
+     "name": "",
+     "x": 450,
+     "y": 120,
+     "wires": []
+    },
+    {
+     "id": "g1",
+     "type": "global-config",
+     "env": [],
+     "modules": {}
+    },
+    {
+     "id": "sc1",
+     "type": "change",
+     "z": "sf1",
+     "name": "",
+     "rules": [
+      {
+       "t": "set",
+       "p": "x",
+       "pt": "flow",
+       "to": "2",
+       "tot": "num"
+      }
+     ],
+     "x": 200,
+     "y": 30,
+     "wires": [
+      []
+     ]
+    },
+    {
+     "id": "sf1",
+     "type": "subflow",
+     "name": "sub2",
+     "info": "",
+     "category": "",
+     "in": [
+      {
+       "x": 50,
+       "y": 30,
+       "wires": [
+        {
+         "id": "sc1"
+        }
+       ]
+      }
+     ],
+     "out": [],
+     "env": []
+    }
+   ]
+  }
+ ]
+}

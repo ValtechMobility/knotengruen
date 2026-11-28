@@ -1,0 +1,265 @@
+{
+ "rulesApplied": [],
+ "steps": [
+  {},
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {
+     "keys": [
+      {
+       "key": "arr"
+      },
+      {
+       "key": "nul"
+      },
+      {
+       "key": "str"
+      },
+      {
+       "key": "obj"
+      },
+      {
+       "key": "buf"
+      }
+     ]
+    },
+    "other": {
+     "keys": []
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {
+     "format": "array[2]"
+    }
+   }
+  },
+  {
+   "status": 400,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "code": "unexpected_error",
+    "message": "Cannot convert undefined or null to object"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {
+     "keys": []
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {
+     "keys": [
+      {
+       "key": "a"
+      },
+      {
+       "key": "b",
+       "format": "array[2]",
+       "length": 2
+      },
+      {
+       "key": "c",
+       "format": "object"
+      },
+      {
+       "key": "e"
+      }
+     ],
+     "format": "object"
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {
+     "keys": [
+      {
+       "key": "0"
+      },
+      {
+       "key": "1"
+      },
+      {
+       "key": "2"
+      }
+     ],
+     "format": "object"
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {
+     "keys": []
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "other": {
+     "gs": {
+      "msg": "x",
+      "format": "string[1]"
+     },
+     "gn": {
+      "msg": "5",
+      "format": "number"
+     },
+     "gb": {
+      "msg": "true",
+      "format": "boolean"
+     },
+     "go": {
+      "msg": "{\"k\":1}",
+      "format": "Object"
+     },
+     "gf": {
+      "msg": "changed",
+      "format": "string[7]"
+     }
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {},
+    "other": {
+     "gs": {
+      "msg": "x",
+      "format": "string[1]"
+     },
+     "gn": {
+      "msg": "5",
+      "format": "number"
+     },
+     "gb": {
+      "msg": "true",
+      "format": "boolean"
+     },
+     "go": {
+      "msg": "{\"k\":1}",
+      "format": "Object"
+     },
+     "gf": {
+      "msg": "changed",
+      "format": "string[7]"
+     }
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {
+     "keys": []
+    },
+    "other": {
+     "keys": [
+      {
+       "key": "gs"
+      },
+      {
+       "key": "gn"
+      },
+      {
+       "key": "gb"
+      },
+      {
+       "key": "go"
+      },
+      {
+       "key": "gf"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "other": {
+     "keys": [
+      {
+       "key": "gs"
+      },
+      {
+       "key": "gn"
+      },
+      {
+       "key": "gb"
+      },
+      {
+       "key": "go"
+      },
+      {
+       "key": "gf"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "msg": "x",
+    "format": "string[1]",
+    "store": "other"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "msg": "(undefined)",
+    "format": "undefined"
+   }
+  },
+  {
+   "status": 204,
+   "contentType": "",
+   "empty": true
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "msg": "{\"d\":1}",
+    "format": "Object"
+   }
+  },
+  {
+   "status": 404,
+   "contentType": "text/html; charset=utf-8",
+   "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /context/flow</pre>\n</body>\n</html>\n"
+  },
+  {
+   "status": 404,
+   "contentType": "text/html; charset=utf-8",
+   "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot DELETE /context/flow/t1</pre>\n</body>\n</html>\n"
+  }
+ ]
+}

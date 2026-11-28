@@ -1,0 +1,12 @@
+{
+  "messages": [
+    {
+      "node": "1ccc3174.cb926f",
+      "msg": {
+        "payload": "It is 4pm on a weekday!",
+        "topic": ""
+      }
+    }
+  ],
+  "errors": []
+}

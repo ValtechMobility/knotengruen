@@ -1,0 +1,249 @@
+{
+ "name": "gap: join: custom join to string/buffer/array/object/merged by count",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "js",
+   "type": "join",
+   "mode": "custom",
+   "build": "string",
+   "property": "payload",
+   "propertyType": "msg",
+   "key": "topic",
+   "joiner": ",",
+   "joinerType": "str",
+   "useparts": false,
+   "accumulate": false,
+   "timeout": "",
+   "count": "3",
+   "reduceRight": false,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "jb",
+   "type": "join",
+   "mode": "custom",
+   "build": "buffer",
+   "property": "payload",
+   "propertyType": "msg",
+   "key": "topic",
+   "joiner": "[45]",
+   "joinerType": "bin",
+   "useparts": false,
+   "accumulate": false,
+   "timeout": "",
+   "count": "2",
+   "reduceRight": false,
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "ja",
+   "type": "join",
+   "mode": "custom",
+   "build": "array",
+   "property": "payload",
+   "propertyType": "msg",
+   "key": "topic",
+   "joiner": "\\n",
+   "joinerType": "str",
+   "useparts": false,
+   "accumulate": false,
+   "timeout": "",
+   "count": "2",
+   "reduceRight": false,
+   "wires": [
+    [
+     "h3"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "jo",
+   "type": "join",
+   "mode": "custom",
+   "build": "object",
+   "property": "payload",
+   "propertyType": "msg",
+   "key": "topic",
+   "joiner": "\\n",
+   "joinerType": "str",
+   "useparts": false,
+   "accumulate": false,
+   "timeout": "",
+   "count": "2",
+   "reduceRight": false,
+   "wires": [
+    [
+     "h4"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "jm",
+   "type": "join",
+   "mode": "custom",
+   "build": "merged",
+   "property": "payload",
+   "propertyType": "msg",
+   "key": "topic",
+   "joiner": "\\n",
+   "joinerType": "str",
+   "useparts": false,
+   "accumulate": false,
+   "timeout": "",
+   "count": "2",
+   "reduceRight": false,
+   "wires": [
+    [
+     "h5"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 270,
+   "y": 320,
+   "id": "h3",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 280,
+   "y": 360,
+   "id": "h4",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 290,
+   "y": 400,
+   "id": "h5",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "js",
+   "msg": {
+    "payload": "a"
+   }
+  },
+  {
+   "receive": "js",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "receive": "js",
+   "msg": {
+    "payload": true
+   }
+  },
+  {
+   "receive": "jb",
+   "msg": {
+    "payload": "ab"
+   }
+  },
+  {
+   "receive": "jb",
+   "msg": {
+    "payload": "cd"
+   }
+  },
+  {
+   "receive": "ja",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "receive": "ja",
+   "msg": {
+    "payload": [
+     2
+    ]
+   }
+  },
+  {
+   "receive": "jo",
+   "msg": {
+    "topic": "x",
+    "payload": 1
+   }
+  },
+  {
+   "receive": "jo",
+   "msg": {
+    "topic": "y",
+    "payload": 2
+   }
+  },
+  {
+   "receive": "jm",
+   "msg": {
+    "payload": {
+     "a": 1,
+     "b": 1
+    }
+   }
+  },
+  {
+   "receive": "jm",
+   "msg": {
+    "payload": {
+     "b": 2
+    }
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

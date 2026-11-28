@@ -1,0 +1,13 @@
+{
+  "name": "a node whose id equals its type, without x/y, is a self-referencing config node: its flow does not start, other flows do",
+  "flow": [
+    {"id": "t1", "type": "tab"},
+    {"id": "junction", "type": "junction", "z": "t1", "wires": [[]]},
+    {"id": "j1", "type": "junction", "z": "t1", "x": 10, "y": 10, "wires": [["h2"]]},
+    {"id": "t2", "type": "tab"},
+    {"id": "j2", "type": "junction", "z": "t2", "x": 10, "y": 10, "wires": [["h2"]]},
+    {"id": "h2", "type": "helper", "z": "t2", "x": 20, "y": 10}
+  ],
+  "steps": [{"receive": "j2", "msg": {"payload": "a"}}],
+  "expectCount": 1
+}

@@ -1,0 +1,187 @@
+{
+ "rulesApplied": [
+  "express-error-stack",
+  "settings-examples-library",
+  "settings-of-unported-nodes"
+ ],
+ "steps": [
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {}
+  },
+  {
+   "status": 204,
+   "contentType": "",
+   "empty": true
+  },
+  {
+   "status": 204,
+   "contentType": "",
+   "empty": true
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "editor": {
+     "view": {
+      "view-show-grid": true,
+      "view-grid-size": 10
+     }
+    },
+    "other": 1
+   }
+  },
+  {
+   "json": {
+    "_": {
+     "editor": {
+      "view": {
+       "view-show-grid": true,
+       "view-grid-size": 10
+      }
+     },
+     "other": 1
+    }
+   }
+  },
+  {
+   "status": 204,
+   "contentType": "",
+   "empty": true
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "editor": {
+     "view": {
+      "view-show-grid": true,
+      "view-grid-size": 10
+     }
+    },
+    "list": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "httpNodeRoot": "/",
+    "version": "5.0.8",
+    "context": {
+     "default": "memory",
+     "stores": [
+      "memory"
+     ]
+    },
+    "codeEditor": {
+     "lib": "monaco",
+     "options": {}
+    },
+    "markdownEditor": {
+     "mermaid": {
+      "enabled": true
+     }
+    },
+    "libraries": [
+     {
+      "id": "local",
+      "label": "editor:library.types.local",
+      "user": false,
+      "icon": "font-awesome/fa-hdd-o"
+     }
+    ],
+    "flowFilePretty": true,
+    "externalModules": {
+     "palette": {
+      "allowInstall": false,
+      "allowUpload": false
+     }
+    },
+    "flowEncryptionType": "disabled",
+    "diagnostics": {
+     "enabled": false,
+     "ui": false
+    },
+    "telemetryEnabled": false,
+    "runtimeState": {
+     "enabled": false,
+     "ui": false
+    },
+    "editorTheme": {
+     "palette": {},
+     "projects": {
+      "enabled": false,
+      "workflow": {
+       "mode": "manual"
+      }
+     },
+     "multiplayer": {
+      "enabled": false
+     },
+     "languages": [
+      "de",
+      "en-US",
+      "es-ES",
+      "fr",
+      "ja",
+      "ko",
+      "pt-BR",
+      "ru",
+      "zh-CN",
+      "zh-TW"
+     ]
+    }
+   }
+  },
+  {
+   "json": {
+    "_": {
+     "editor": {
+      "view": {
+       "view-show-grid": true,
+       "view-grid-size": 10
+      }
+     },
+     "list": [
+      1,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "status": 400,
+   "contentType": "text/html; charset=utf-8",
+   "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>SyntaxError: Unexpected token &#39;n&#39;, &quot;not json&quot; is not valid JSON<br> &nbsp; &nbsp;at <stack></pre>\n</body>\n</html>\n"
+  },
+  {
+   "status": 204,
+   "contentType": "",
+   "empty": true
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "editor": {
+     "view": {
+      "view-show-grid": true,
+      "view-grid-size": 10
+     }
+    },
+    "list": [
+     1,
+     2
+    ],
+    "b": "two",
+    "a": "1"
+   }
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "name": "gap: batch: msg.reset clears count/interval/concat batches; overflow errors",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "bc",
+   "type": "batch",
+   "mode": "count",
+   "count": 3,
+   "overlap": 0,
+   "interval": 1,
+   "allowEmptySequence": false,
+   "topics": [
+    {
+     "topic": ""
+    }
+   ],
+   "honourParts": false,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "bo",
+   "type": "batch",
+   "mode": "count",
+   "count": 5,
+   "overlap": 0,
+   "interval": 1,
+   "allowEmptySequence": false,
+   "topics": [
+    {
+     "topic": ""
+    }
+   ],
+   "honourParts": false,
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "bk",
+   "type": "batch",
+   "mode": "concat",
+   "count": 2,
+   "overlap": 0,
+   "interval": 1,
+   "allowEmptySequence": false,
+   "topics": [
+    {
+     "topic": "a"
+    },
+    {
+     "topic": "b"
+    }
+   ],
+   "honourParts": false,
+   "wires": [
+    [
+     "h3"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h3",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "bc",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "receive": "bc",
+   "msg": {
+    "reset": true
+   }
+  },
+  {
+   "receive": "bc",
+   "msg": {
+    "payload": 2
+   }
+  },
+  {
+   "receive": "bc",
+   "msg": {
+    "payload": 3
+   }
+  },
+  {
+   "receive": "bc",
+   "msg": {
+    "payload": 4
+   }
+  },
+  {
+   "receive": "bo",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "receive": "bo",
+   "msg": {
+    "payload": 2
+   }
+  },
+  {
+   "receive": "bo",
+   "msg": {
+    "payload": 3
+   }
+  },
+  {
+   "receive": "bk",
+   "msg": {
+    "payload": "no parts",
+    "topic": "a"
+   }
+  },
+  {
+   "receive": "bk",
+   "msg": {
+    "reset": true
+   }
+  }
+ ],
+ "settings": {
+  "nodeMessageBufferMaxLength": 2
+ },
+ "timeoutMs": 500
+}

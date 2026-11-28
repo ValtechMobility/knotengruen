@@ -1,0 +1,23 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "X C D emu",
+        "needle": "needle",
+        "num": 6,
+        "flag": false
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "nothing",
+        "needle": "zzz",
+        "num": 55,
+        "flag": false
+      }
+    }
+  ],
+  "errors": []
+}

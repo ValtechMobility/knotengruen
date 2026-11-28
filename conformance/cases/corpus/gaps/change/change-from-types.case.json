@@ -1,0 +1,147 @@
+{
+ "name": "gap: change: change with from types msg/flow/global/num/bool/env",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": [
+    {
+     "name": "FROMV",
+     "value": "emu",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "ctx",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "from",
+     "pt": "flow",
+     "to": "cat",
+     "tot": "str"
+    },
+    {
+     "t": "set",
+     "p": "from",
+     "pt": "global",
+     "to": "dog",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "ch",
+   "type": "change",
+   "rules": [
+    {
+     "t": "change",
+     "p": "payload",
+     "pt": "msg",
+     "from": "needle",
+     "fromt": "msg",
+     "to": "X",
+     "tot": "str"
+    },
+    {
+     "t": "change",
+     "p": "payload",
+     "pt": "msg",
+     "from": "from",
+     "fromt": "flow",
+     "to": "C",
+     "tot": "str"
+    },
+    {
+     "t": "change",
+     "p": "payload",
+     "pt": "msg",
+     "from": "from",
+     "fromt": "global",
+     "to": "D",
+     "tot": "str"
+    },
+    {
+     "t": "change",
+     "p": "payload",
+     "pt": "msg",
+     "from": "FROMV",
+     "fromt": "env",
+     "to": "E",
+     "tot": "str"
+    },
+    {
+     "t": "change",
+     "p": "num",
+     "pt": "msg",
+     "from": "5",
+     "fromt": "num",
+     "to": "6",
+     "tot": "num"
+    },
+    {
+     "t": "change",
+     "p": "flag",
+     "pt": "msg",
+     "from": "true",
+     "fromt": "bool",
+     "to": "false",
+     "tot": "bool"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "ctx",
+   "msg": {}
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "ch",
+   "msg": {
+    "payload": "needle cat dog emu",
+    "needle": "needle",
+    "num": 5,
+    "flag": true
+   }
+  },
+  {
+   "receive": "ch",
+   "msg": {
+    "payload": "nothing",
+    "needle": "zzz",
+    "num": 55,
+    "flag": "true"
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

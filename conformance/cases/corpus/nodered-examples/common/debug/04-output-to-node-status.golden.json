@@ -1,0 +1,12 @@
+{
+  "messages": [
+    {
+      "node": "b0646a4d.db4bc8",
+      "msg": {
+        "payload": "Hello, World!",
+        "topic": ""
+      }
+    }
+  ],
+  "errors": []
+}

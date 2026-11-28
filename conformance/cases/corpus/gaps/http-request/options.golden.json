@@ -1,0 +1,87 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8",
+          "content-length": "11",
+          "connection": "close",
+          "x-node-red-request-node": "4a721cb4"
+        },
+        "responseUrl": "http://127.0.0.1:18321/text",
+        "payload": "hello world",
+        "redirectList": [],
+        "retry": 0
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "statusCode": 500,
+        "headers": {
+          "content-type": "text/plain",
+          "content-length": "10",
+          "connection": "close",
+          "x-node-red-request-node": "9dc5eb6c"
+        },
+        "responseUrl": "http://127.0.0.1:18321/status/500",
+        "payload": "status 500",
+        "redirectList": [],
+        "retry": 0
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "RequestError: connect ECONNREFUSED 127.0.0.1:1 : http://127.0.0.1:1/nothing",
+        "statusCode": "ECONNREFUSED"
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "error": {
+          "message": "RequestError: connect ECONNREFUSED 127.0.0.1:1",
+          "source": {
+            "id": "bad",
+            "type": "http request",
+            "count": 1
+          },
+          "code": "ECONNREFUSED",
+          "cause": {
+            "errno": -111,
+            "code": "ECONNREFUSED",
+            "syscall": "connect",
+            "address": "127.0.0.1",
+            "port": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "error": {
+          "message": "httpin.errors.no-url",
+          "source": {
+            "id": "nourl",
+            "type": "http request",
+            "count": 1
+          }
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "bad",
+      "error": "RequestError: connect ECONNREFUSED 127.0.0.1:1"
+    },
+    {
+      "node": "nourl",
+      "error": "httpin.errors.no-url"
+    }
+  ]
+}

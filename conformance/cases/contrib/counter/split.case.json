@@ -1,0 +1,20 @@
+{
+  "name": "counter: split outputs (count as payload with flags, untouched message on output 2)",
+  "flow": [
+    {"id": "t1", "type": "tab"},
+    {"id": "s", "z": "t1", "type": "counter", "name": "", "outputs": "2", "upper": 1, "wires": [["count"], ["orig"]]},
+    {"id": "b", "z": "t1", "type": "counter", "name": "", "outputs": 2, "lower": "5", "upper": "3", "wires": [["count"], ["orig"]]},
+    {"id": "sx", "z": "t1", "type": "counter", "name": "", "outputs": "x", "wires": [["count"], ["orig"]]},
+    {"id": "one", "z": "t1", "type": "counter", "name": "", "outputs": "2", "wires": [["count"]]},
+    {"id": "count", "z": "t1", "type": "helper", "wires": []},
+    {"id": "orig", "z": "t1", "type": "helper", "wires": []}
+  ],
+  "steps": [
+    {"receive": "s", "msg": {"payload": "a", "topic": "t"}},
+    {"receive": "s", "msg": {"payload": "b"}},
+    {"receive": "b", "msg": {"payload": "c"}},
+    {"receive": "sx", "msg": {"payload": "d"}},
+    {"receive": "one", "msg": {"payload": "e"}}
+  ],
+  "timeoutMs": 500
+}

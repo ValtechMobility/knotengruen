@@ -1,0 +1,42 @@
+{
+ "name": "library: the local library of a fresh userDir (listings, entries, save)",
+ "flow": [],
+ "steps": [
+  {
+   "request": "GET /library/local/flows/"
+  },
+  {
+   "request": "GET /library/local/flows"
+  },
+  {
+   "request": "GET /library/local/functions/"
+  },
+  {
+   "request": "GET /library/local/flows/nope.json"
+  },
+  {
+   "request": "POST /library/local/flows/saved.json",
+   "body": [
+    {
+     "id": "x1",
+     "type": "comment",
+     "name": "c",
+     "x": 10,
+     "y": 10,
+     "wires": []
+    }
+   ],
+   "divergence": {
+    "reason": "COMPATIBILITY \u00a72 Admin API: library save \u2014 answers 400 unsupported (Node-RED writes <userDir>/lib/flows/saved.json)"
+   },
+   "knotengruen": {
+    "status": 400,
+    "contentType": "application/json; charset=utf-8",
+    "json": {
+     "code": "unsupported",
+     "message": "unsupported: library"
+    }
+   }
+  }
+ ]
+}

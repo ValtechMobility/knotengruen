@@ -1,0 +1,101 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "topic": "a",
+        "payload": 1
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "topic": "b",
+        "payload": 1
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "topic": "a",
+        "payload": 2
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "topic": "a",
+        "payload": {
+          "o": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "topic": "a",
+        "payload": 2
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "topic": "a",
+        "payload": 1
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "topic": "a",
+        "payload": 2
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "topic": "a",
+        "payload": 2
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "topic": "a",
+        "payload": {
+          "o": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "topic": "a",
+        "payload": {
+          "o": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "topic": "a",
+        "payload": 2
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "topic": "a",
+        "payload": 2
+      }
+    }
+  ],
+  "errors": []
+}

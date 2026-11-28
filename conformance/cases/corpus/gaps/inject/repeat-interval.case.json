@@ -1,0 +1,44 @@
+{
+ "name": "gap: inject: repeat every 0.2 s emits periodically",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "in",
+   "type": "inject",
+   "props": [
+    {
+     "p": "payload"
+    }
+   ],
+   "payload": "tick",
+   "payloadType": "str",
+   "repeat": "0.2",
+   "crontab": "",
+   "once": false,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [],
+ "expectCount": 2,
+ "timeoutMs": 1000
+}

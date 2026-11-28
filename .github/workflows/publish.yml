@@ -1,0 +1,147 @@
+# Publishes every library module (io.github.valtechmobility:knotengruen-*) signed to Maven Central
+# (CONTRIBUTING.md#releasing). A Maven Central release cannot be undone, so there are two modes:
+# - release: only a created GitHub release (version = tag without the leading "v", v0.1.0 -> 0.1.0): the full gate (gate.yml), then one staging repository on the Central Portal's OSSRH staging API
+#   that is closed (uploaded to the Portal and validated) and released.
+# - dry-run (every manual run): the same signed upload and close, so the Portal validates signatures,
+#   POMs, sources and javadoc jars, then the deployment and the staging repository are dropped
+#   (tools/publishing/drop-staged-deployment.sh); nothing is released.
+# The build refuses -SNAPSHOT, malformed and unsigned publications (releasePublicationCheck).
+name: publish
+
+on:
+  release:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Dry-run version without a leading v, e.g. 0.0.0-dryrun.1 (nothing is released)"
+        type: string
+        required: true
+      skip_gate:
+        description: "dry-run only: skip the gate (faster iteration on the publishing steps)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  # never two publications at once (one staging repository per run)
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.skip_gate) }}
+    uses: ./.github/workflows/gate.yml
+
+  publish:
+    needs: gate
+    # the gate passed, or was skipped for a dry run only
+    if: >-
+      ${{ !cancelled() && (needs.gate.result == 'success' || (needs.gate.result == 'skipped' &&
+      github.event_name == 'workflow_dispatch' && inputs.skip_gate)) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    # Deployment environment (repository settings): allowed only for main and v* tags; add required reviewers
+    # there once the plan allows it. No Gradle cache in this job: it builds the signed artifacts from scratch.
+    environment: maven-central
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      # Same toolchain as gate.yml (D59): Gradle on JDK 17, the libraries compile with the JDK 21 toolchain.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            17
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Gradle properties and Android SDK
+        run: |
+          mkdir -p "$HOME/.gradle"
+          echo "org.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_17_X64" >> "$HOME/.gradle/gradle.properties"
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+
+      - name: Mode and version
+        id: version
+        env:
+          EVENT: ${{ github.event_name }}
+          TAG: ${{ github.event.release.tag_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [[ "$EVENT" == release ]]; then
+            mode=release
+            if [[ "$TAG" != v* ]]; then echo "::error::release tag '$TAG' does not start with v"; exit 1; fi
+            version="${TAG#v}"
+          else
+            mode=dry-run
+            version="$INPUT_VERSION"
+          fi
+          if [[ "$mode" != release && "$mode" != dry-run ]]; then echo "::error::unknown mode '$mode'"; exit 1; fi
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+(\.[0-9A-Za-z]+)*)?$ || "$version" == *-SNAPSHOT ]]; then
+            echo "::error::version '$version' is not <major>.<minor>.<patch>[-qualifier] (no -SNAPSHOT)"
+            exit 1
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "### $mode of $version" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Signing key
+        env:
+          GPG_SECRET_KEY: ${{ secrets.OSSRH_GPG_SECRET_KEY }}
+        run: |
+          umask 077
+          printf '%s' "$GPG_SECRET_KEY" | base64 --decode > "$RUNNER_TEMP/secring.gpg"
+
+      # The signing properties as in the reference setup (-P; GitHub masks the secret values in the log); the
+      # configuration cache is off, so no credential is written to it. ORG_GRADLE_PROJECT_signing.* environment
+      # variables cannot be used: the wrapper's /bin/sh drops names with dots.
+      # release: close + release; dry-run: close only (the Portal validates the USER_MANAGED deployment, which is
+      # never published without a release call) and the next step drops it.
+      - name: Upload to the staging repository and close it
+        env:
+          MAVEN_USERNAME: ${{ secrets.OSSRH_USERNAME }}
+          MAVEN_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
+          SIGNING_KEY_ID: ${{ secrets.OSSRH_GPG_SECRET_KEY_ID }}
+          SIGNING_PASSWORD: ${{ secrets.OSSRH_GPG_SECRET_KEY_PASSWORD }}
+          MODE: ${{ steps.version.outputs.mode }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # Gradle's signing wants the short key id (8 hex digits); the secret may hold the long id or the
+          # fingerprint, which both end with it.
+          key_id="$(printf '%s' "$SIGNING_KEY_ID" | tr -d ' :\n')"
+          key_id="${key_id#0x}"
+          key_id="${key_id: -8}"
+          if [[ ! "$key_id" =~ ^[0-9A-Fa-f]{8}$ ]]; then echo "::error::OSSRH_GPG_SECRET_KEY_ID is not a key id"; exit 1; fi
+          echo "::add-mask::$key_id"
+          if [[ "$MODE" == release ]]; then
+            staging=closeAndReleaseSonatypeStagingRepository
+          else
+            staging=closeSonatypeStagingRepository
+          fi
+          ./gradlew --no-configuration-cache -Pkotlin.incremental=false --max-workers=2 \
+            "-Pknotengruen.version=$VERSION" \
+            "-Psigning.keyId=$key_id" "-Psigning.password=$SIGNING_PASSWORD" \
+            "-Psigning.secretKeyRingFile=$RUNNER_TEMP/secring.gpg" \
+            publishToSonatype "$staging"
+
+      - name: Dry run - wait for the Portal validation, then drop the deployment
+        if: ${{ steps.version.outputs.mode == 'dry-run' }}
+        env:
+          MAVEN_USERNAME: ${{ secrets.OSSRH_USERNAME }}
+          MAVEN_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: tools/publishing/drop-staged-deployment.sh "io.github.valtechmobility:knotengruen:$VERSION"
+
+      - name: Remove the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/secring.gpg"

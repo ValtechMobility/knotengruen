@@ -1,0 +1,192 @@
+{
+ "name": "gap: debug: complete message, nested property and named debug in a subflow",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "dm",
+   "type": "debug",
+   "name": "whole",
+   "active": true,
+   "tosidebar": true,
+   "console": false,
+   "tostatus": false,
+   "complete": "true",
+   "targetType": "msg",
+   "statusVal": "",
+   "statusType": "auto",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "dp",
+   "type": "debug",
+   "name": "",
+   "active": true,
+   "tosidebar": true,
+   "console": false,
+   "tostatus": false,
+   "complete": "payload.deep.x",
+   "targetType": "msg",
+   "statusVal": "",
+   "statusType": "auto",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "dt",
+   "type": "debug",
+   "name": "",
+   "active": true,
+   "tosidebar": true,
+   "console": false,
+   "tostatus": false,
+   "complete": "topic",
+   "targetType": "msg",
+   "statusVal": "",
+   "statusType": "auto",
+   "wires": []
+  },
+  {
+   "id": "sf",
+   "type": "subflow",
+   "name": "SF",
+   "info": "",
+   "in": [
+    {
+     "x": 50,
+     "y": 30,
+     "wires": [
+      {
+       "id": "sf-n"
+      }
+     ]
+    }
+   ],
+   "out": [
+    {
+     "x": 300,
+     "y": 30,
+     "wires": [
+      {
+       "id": "sf-n",
+       "port": 0
+      }
+     ]
+    }
+   ],
+   "env": []
+  },
+  {
+   "z": "sf",
+   "x": 240,
+   "y": 200,
+   "id": "sf-n",
+   "type": "debug",
+   "name": "in subflow",
+   "active": true,
+   "tosidebar": true,
+   "console": false,
+   "tostatus": false,
+   "complete": "payload",
+   "targetType": "msg",
+   "statusVal": "",
+   "statusType": "auto",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "i1",
+   "type": "subflow:sf",
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "done",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "end",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 270,
+   "y": 320,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "dm",
+   "msg": {
+    "payload": 1,
+    "topic": "t"
+   }
+  },
+  {
+   "receive": "dp",
+   "msg": {
+    "payload": {
+     "deep": {
+      "x": [
+       1,
+       2
+      ]
+     }
+    }
+   }
+  },
+  {
+   "receive": "dt",
+   "msg": {
+    "topic": "the topic"
+   }
+  },
+  {
+   "receive": "i1",
+   "msg": {
+    "payload": "sub"
+   }
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "done",
+   "msg": {}
+  }
+ ],
+ "expectCount": 1,
+ "captureDebug": true,
+ "timeoutMs": 500
+}

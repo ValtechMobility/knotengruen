@@ -1,0 +1,91 @@
+{
+ "name": "gap: junction: junction passes messages to all wires; unknown node is inert",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "j",
+   "type": "junction",
+   "wires": [
+    [
+     "h1",
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "u",
+   "type": "unknown",
+   "wires": [
+    [
+     "h3"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "cm",
+   "type": "comment",
+   "name": "note",
+   "info": "comment nodes do nothing",
+   "wires": []
+  },
+  {
+   "id": "gc",
+   "type": "global-config",
+   "name": "global-config",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "h3",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "j",
+   "msg": {
+    "payload": "fan"
+   }
+  },
+  {
+   "receive": "u",
+   "msg": {
+    "payload": "void"
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

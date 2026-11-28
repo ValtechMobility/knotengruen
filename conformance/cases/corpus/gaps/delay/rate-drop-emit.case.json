@@ -1,0 +1,107 @@
+{
+ "name": "gap: delay: rate limit with drop and with emit to second output",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "dr",
+   "type": "delay",
+   "pauseType": "rate",
+   "rate": "1",
+   "nbRateUnits": "1",
+   "rateUnits": "hour",
+   "drop": true,
+   "outputs": 1,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "em",
+   "type": "delay",
+   "pauseType": "rate",
+   "rate": "1",
+   "nbRateUnits": "1",
+   "rateUnits": "day",
+   "drop": true,
+   "outputs": 2,
+   "wires": [
+    [
+     "h2"
+    ],
+    [
+     "h3"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h3",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "dr",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "receive": "dr",
+   "msg": {
+    "payload": 2
+   }
+  },
+  {
+   "receive": "em",
+   "msg": {
+    "payload": 3
+   }
+  },
+  {
+   "receive": "em",
+   "msg": {
+    "payload": 4
+   }
+  },
+  {
+   "receive": "em",
+   "msg": {
+    "payload": 5
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

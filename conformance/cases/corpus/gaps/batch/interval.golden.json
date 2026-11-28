@@ -1,0 +1,38 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "x",
+        "parts": {
+          "id": "f2ed9a0faed4893b",
+          "index": 0,
+          "count": 2
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "y",
+        "parts": {
+          "id": "f2ed9a0faed4893b",
+          "index": 1,
+          "count": 2
+        }
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": null,
+        "parts": {
+          "id": "253f3a6244ed0d29",
+          "index": 0,
+          "count": 1
+        }
+      }
+    }
+  ],
+  "errors": []
+}

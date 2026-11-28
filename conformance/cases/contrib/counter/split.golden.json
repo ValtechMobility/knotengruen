@@ -1,0 +1,63 @@
+{
+  "messages": [
+    {
+      "node": "count",
+      "msg": {
+        "payload": 1
+      }
+    },
+    {
+      "node": "orig",
+      "msg": {
+        "payload": "a",
+        "topic": "t"
+      }
+    },
+    {
+      "node": "count",
+      "msg": {
+        "payload": 1,
+        "countUpperLimitReached": true
+      }
+    },
+    {
+      "node": "orig",
+      "msg": {
+        "payload": "b"
+      }
+    },
+    {
+      "node": "count",
+      "msg": {
+        "payload": 3,
+        "countLowerLimitReached": true,
+        "countUpperLimitReached": true
+      }
+    },
+    {
+      "node": "orig",
+      "msg": {
+        "payload": "c"
+      }
+    },
+    {
+      "node": "count",
+      "msg": {
+        "payload": 1
+      }
+    },
+    {
+      "node": "orig",
+      "msg": {
+        "payload": "d"
+      }
+    },
+    {
+      "node": "count",
+      "msg": {
+        "payload": 1
+      }
+    }
+  ],
+  "errors": []
+}

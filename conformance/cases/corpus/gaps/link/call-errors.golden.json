@@ -1,0 +1,50 @@
+{
+  "messages": [
+    {
+      "node": "h2",
+      "msg": {
+        "payload": "x",
+        "target": "missing",
+        "error": {
+          "message": "Error: target link-in node 'missing' not found",
+          "source": {
+            "id": "lcd",
+            "type": "link call",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": "y",
+        "error": {
+          "message": "Error: target link-in node 'nope' not found",
+          "source": {
+            "id": "lcs",
+            "type": "link call",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "z",
+        "_event": "node:lo"
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "lcd",
+      "error": "Error: target link-in node 'missing' not found"
+    },
+    {
+      "node": "lcs",
+      "error": "Error: target link-in node 'nope' not found"
+    }
+  ]
+}

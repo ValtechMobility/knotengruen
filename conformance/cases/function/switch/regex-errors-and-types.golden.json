@@ -1,0 +1,68 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "xa{"
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "payload": "xa{"
+      }
+    },
+    {
+      "node": "h4",
+      "msg": {
+        "payload": "xa{"
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": "\nX1"
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "payload": "\nX1"
+      }
+    },
+    {
+      "node": "h4",
+      "msg": {
+        "payload": "\nX1"
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "payload": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "node": "h4",
+      "msg": {
+        "payload": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "s2",
+      "error": "SyntaxError: Invalid regular expression: /(/: Unterminated group"
+    },
+    {
+      "node": "s3",
+      "error": "TypeError: operators[rule.t] is not a function"
+    }
+  ]
+}

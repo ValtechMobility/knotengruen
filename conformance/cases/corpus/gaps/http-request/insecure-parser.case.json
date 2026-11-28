@@ -1,0 +1,50 @@
+{
+ "name": "gap: http-request: insecureHTTPParser (unsupported on Node.js; accepted on Android/JVM)",
+ "timeoutMs": 2000,
+ "requires": "http-test-server",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "ip",
+   "type": "http request",
+   "method": "GET",
+   "ret": "txt",
+   "paytoqs": "ignore",
+   "url": "http://127.0.0.1:18321/text",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": true,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 270,
+   "y": 320,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "ip",
+   "msg": {}
+  }
+ ]
+}

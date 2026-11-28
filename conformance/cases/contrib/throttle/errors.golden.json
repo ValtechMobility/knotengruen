@@ -1,0 +1,115 @@
+{
+  "messages": [
+    {
+      "node": "caught",
+      "msg": {
+        "payload": "et",
+        "error": {
+          "message": "time limit is not numeric",
+          "source": {
+            "id": "et",
+            "type": "throttle",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "caught",
+      "msg": {
+        "payload": "ei",
+        "error": {
+          "message": "time limit is not numeric",
+          "source": {
+            "id": "ei",
+            "type": "throttle",
+            "name": "named",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "caught",
+      "msg": {
+        "payload": "ec",
+        "error": {
+          "message": "count limit is not numeric",
+          "source": {
+            "id": "ec",
+            "type": "throttle",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "caught",
+      "msg": {
+        "payload": "eb",
+        "error": {
+          "message": "block size is not numeric",
+          "source": {
+            "id": "eb",
+            "type": "throttle",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "caught",
+      "msg": {
+        "payload": "eu",
+        "error": {
+          "message": "unknown throttle type 'rate'",
+          "source": {
+            "id": "eu",
+            "type": "throttle",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "caught",
+      "msg": {
+        "payload": "en",
+        "error": {
+          "message": "unknown throttle type '7'",
+          "source": {
+            "id": "en",
+            "type": "throttle",
+            "count": 1
+          }
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "et",
+      "error": "time limit is not numeric"
+    },
+    {
+      "node": "ei",
+      "error": "time limit is not numeric"
+    },
+    {
+      "node": "ec",
+      "error": "count limit is not numeric"
+    },
+    {
+      "node": "eb",
+      "error": "block size is not numeric"
+    },
+    {
+      "node": "eu",
+      "error": "unknown throttle type 'rate'"
+    },
+    {
+      "node": "en",
+      "error": "unknown throttle type '7'"
+    }
+  ]
+}

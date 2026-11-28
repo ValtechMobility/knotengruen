@@ -1,0 +1,359 @@
+{
+ "name": "gap: trigger: op1/op2 types bool/json/bin/flow/global/env/pay/payl",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": [
+    {
+     "name": "TRIG",
+     "value": "envV",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "ctx",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "v",
+     "pt": "flow",
+     "to": "flowV",
+     "tot": "str"
+    },
+    {
+     "t": "set",
+     "p": "v",
+     "pt": "global",
+     "to": "globalV",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "t1a",
+   "type": "trigger",
+   "op1": "true",
+   "op1type": "bool",
+   "op2": "{\"done\":1}",
+   "op2type": "json",
+   "duration": "50",
+   "extend": false,
+   "overrideDelay": false,
+   "units": "ms",
+   "reset": "",
+   "bytopic": "all",
+   "topic": "topic",
+   "outputs": 1,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "t1b",
+   "type": "trigger",
+   "op1": "[1,2]",
+   "op1type": "bin",
+   "op2": "v",
+   "op2type": "flow",
+   "duration": "50",
+   "extend": false,
+   "units": "ms",
+   "reset": "",
+   "bytopic": "all",
+   "topic": "topic",
+   "outputs": 1,
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "t1c",
+   "type": "trigger",
+   "op1": "v",
+   "op1type": "global",
+   "op2": "TRIG",
+   "op2type": "env",
+   "duration": "50",
+   "extend": false,
+   "units": "ms",
+   "reset": "",
+   "bytopic": "all",
+   "topic": "topic",
+   "outputs": 1,
+   "wires": [
+    [
+     "h3"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "t1d",
+   "type": "trigger",
+   "op1": "TRIG",
+   "op1type": "env",
+   "op2": "v",
+   "op2type": "global",
+   "duration": "50",
+   "extend": false,
+   "units": "ms",
+   "reset": "",
+   "bytopic": "all",
+   "topic": "topic",
+   "outputs": 1,
+   "wires": [
+    [
+     "h4"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "t1e",
+   "type": "trigger",
+   "op1": "v",
+   "op1type": "flow",
+   "op2": "[3]",
+   "op2type": "bin",
+   "duration": "50",
+   "extend": false,
+   "units": "ms",
+   "reset": "",
+   "bytopic": "all",
+   "topic": "topic",
+   "outputs": 1,
+   "wires": [
+    [
+     "h5"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "t1f",
+   "type": "trigger",
+   "op1": "{\"start\":1}",
+   "op1type": "json",
+   "op2": "",
+   "op2type": "payl",
+   "duration": "80",
+   "extend": false,
+   "units": "ms",
+   "reset": "",
+   "bytopic": "all",
+   "topic": "topic",
+   "outputs": 1,
+   "wires": [
+    [
+     "h6"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 270,
+   "y": 320,
+   "id": "t1g",
+   "type": "trigger",
+   "op1": "",
+   "op1type": "pay",
+   "op2": "",
+   "op2type": "pay",
+   "duration": "50",
+   "extend": false,
+   "units": "ms",
+   "reset": "",
+   "bytopic": "all",
+   "topic": "topic",
+   "outputs": 1,
+   "wires": [
+    [
+     "h7"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 280,
+   "y": 360,
+   "id": "t1h",
+   "type": "trigger",
+   "op1": "9",
+   "op1type": "num",
+   "op2": "10",
+   "op2type": "num",
+   "duration": "50",
+   "extend": false,
+   "units": "ms",
+   "reset": "",
+   "bytopic": "all",
+   "topic": "topic",
+   "outputs": 1,
+   "wires": [
+    [
+     "h8"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 290,
+   "y": 400,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 300,
+   "y": 440,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 310,
+   "y": 480,
+   "id": "h3",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 320,
+   "y": 520,
+   "id": "h4",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 330,
+   "y": 560,
+   "id": "h5",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 340,
+   "y": 600,
+   "id": "h6",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 350,
+   "y": 640,
+   "id": "h7",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 360,
+   "y": 680,
+   "id": "h8",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "ctx",
+   "msg": {}
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "t1a",
+   "msg": {
+    "payload": "in-t1a"
+   }
+  },
+  {
+   "receive": "t1b",
+   "msg": {
+    "payload": "in-t1b"
+   }
+  },
+  {
+   "receive": "t1c",
+   "msg": {
+    "payload": "in-t1c"
+   }
+  },
+  {
+   "receive": "t1d",
+   "msg": {
+    "payload": "in-t1d"
+   }
+  },
+  {
+   "receive": "t1e",
+   "msg": {
+    "payload": "in-t1e"
+   }
+  },
+  {
+   "receive": "t1g",
+   "msg": {
+    "payload": "in-t1g"
+   }
+  },
+  {
+   "receive": "t1h",
+   "msg": {
+    "payload": "in-t1h"
+   }
+  },
+  {
+   "receive": "t1f",
+   "msg": {
+    "payload": "first"
+   }
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "t1f",
+   "msg": {
+    "payload": "latest"
+   }
+  }
+ ],
+ "timeoutMs": 400
+}

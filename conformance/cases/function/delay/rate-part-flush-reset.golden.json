@@ -1,0 +1,48 @@
+{
+  "messages": [
+    {
+      "node": "out",
+      "msg": {
+        "payload": 1,
+        "topic": "foo"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 3,
+        "topic": "boo",
+        "toFront": true
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 2,
+        "topic": "far"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 5,
+        "topic": "fob"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 6,
+        "topic": "fib"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 7,
+        "topic": "new"
+      }
+    }
+  ],
+  "errors": []
+}

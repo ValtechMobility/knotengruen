@@ -1,0 +1,28 @@
+{
+  "name": "rbe: reset deletes previous[msg.topic], null/object values, custom topic property, percentage band with start",
+  "flow": [
+    {"id": "t1", "type": "tab"},
+    {"id": "r1", "z": "t1", "type": "rbe", "func": "rbe", "gap": "0", "topi": "key", "wires": [["o1"]]},
+    {"id": "r2", "z": "t1", "type": "rbe", "func": "narrowbandEq", "gap": "10%", "start": "100", "inout": "in", "septopics": false, "wires": [["o2"]]},
+    {"id": "o1", "z": "t1", "type": "helper", "wires": []},
+    {"id": "o2", "z": "t1", "type": "helper", "wires": []}
+  ],
+  "steps": [
+    {"receive": "r1", "msg": {"payload": null, "key": "a"}},
+    {"receive": "r1", "msg": {"payload": null, "key": "a"}},
+    {"receive": "r1", "msg": {"payload": [1, 2], "key": "a"}},
+    {"receive": "r1", "msg": {"payload": [1, 2], "key": "a"}},
+    {"receive": "r1", "msg": {"payload": [1, 2], "key": "b"}},
+    {"receive": "r1", "msg": {"reset": true, "key": "a", "topic": "b"}},
+    {"receive": "r1", "msg": {"payload": [1, 2], "key": "a"}},
+    {"receive": "r1", "msg": {"payload": [1, 2], "key": "b"}},
+    {"receive": "r1", "msg": {"payload": 7, "key": 0}},
+    {"receive": "r1", "msg": {"payload": 7, "key": "x"}},
+    {"receive": "r2", "msg": {"payload": 105}},
+    {"receive": "r2", "msg": {"payload": "125 W"}},
+    {"receive": "r2", "msg": {"payload": 120}},
+    {"receive": "r2", "msg": {"payload": 160}},
+    {"receive": "r2", "msg": {"payload": 150}}
+  ],
+  "timeoutMs": 200
+}

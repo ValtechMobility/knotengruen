@@ -1,0 +1,26 @@
+{
+  "messages": [
+    {
+      "node": "60248c98.69fd44",
+      "msg": {
+        "payload": "<10",
+        "topic": ""
+      }
+    },
+    {
+      "node": "60248c98.69fd44",
+      "msg": {
+        "payload": "<10",
+        "topic": ""
+      }
+    },
+    {
+      "node": "e9a51608.c322b8",
+      "msg": {
+        "payload": ">-10",
+        "topic": ""
+      }
+    }
+  ],
+  "errors": []
+}

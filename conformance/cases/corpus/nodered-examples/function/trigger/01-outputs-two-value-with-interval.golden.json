@@ -1,0 +1,19 @@
+{
+  "messages": [
+    {
+      "node": "1b0f8c3e.1fd7e4",
+      "msg": {
+        "payload": "1",
+        "topic": ""
+      }
+    },
+    {
+      "node": "1b0f8c3e.1fd7e4",
+      "msg": {
+        "payload": "0",
+        "topic": ""
+      }
+    }
+  ],
+  "errors": []
+}

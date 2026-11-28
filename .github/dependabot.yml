@@ -1,0 +1,8 @@
+# Keeps the commit-pinned GitHub Actions current (pull requests update the SHA and its version comment).
+# Gradle and npm dependencies are not managed here: their versions are pinned on purpose (D59).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

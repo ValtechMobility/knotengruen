@@ -1,0 +1,21 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "items": [
+          1,
+          "two",
+          3
+        ],
+        "obj": {
+          "a": {
+            "b": "deep"
+          }
+        },
+        "payload": "[1][two][3]empty flowName globalName envValue deep"
+      }
+    }
+  ],
+  "errors": []
+}

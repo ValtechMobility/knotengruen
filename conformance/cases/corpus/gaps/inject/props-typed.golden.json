@@ -1,0 +1,67 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "incoming": {
+          "k": "v"
+        },
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            1,
+            2,
+            255
+          ]
+        },
+        "topic": "tp",
+        "n": 1.5,
+        "b": true,
+        "j": {
+          "a": [
+            1,
+            {
+              "b": null
+            }
+          ]
+        },
+        "e": "from-tab",
+        "copy": {
+          "k": "v"
+        },
+        "deep": {
+          "path": "x"
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            1,
+            2,
+            255
+          ]
+        },
+        "topic": "tp",
+        "n": 1.5,
+        "b": true,
+        "j": {
+          "a": [
+            1,
+            {
+              "b": null
+            }
+          ]
+        },
+        "e": "from-tab",
+        "deep": {
+          "path": "x"
+        }
+      }
+    }
+  ],
+  "errors": []
+}

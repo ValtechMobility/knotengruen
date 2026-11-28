@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Knotengruen pre-commit hook. Install once per clone: ./gradlew installGitHooks
+# Requires bash >= 4 and GNU grep (Linux dev machines).
+# 1. Rejects literal invisible characters in the STAGED content of Kotlin files (write them as \uXXXX escapes).
+#    Same character set as invisibleCharsCheck in build-logic/src/main/kotlin/knotengruen.lint.gradle.kts — keep in sync.
+# 2. Runs ktlintFormat for the modules with staged Kotlin files and aborts the commit if that changed any file, so the
+#    formatting can be reviewed and staged (never auto-staged). Skipped when a staged Kotlin file also has unstaged
+#    changes (formatting the working tree would mix them up) — `check` still enforces ktlint.
+# Bypass in emergencies: git commit --no-verify
+set -euo pipefail
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+mapfile -d '' -t files < <(git diff --cached -z --name-only --diff-filter=ACMR -- '*.kt' '*.kts')
+[ ${#files[@]} -eq 0 ] && exit 0
+
+# UTF-8 byte sequences of U+00A0 U+00AD U+061C U+1680 U+180E U+2000-200F U+2028-202F U+205F-2069 U+3000 U+FEFF;
+# byte-level under LC_ALL=C so the check works in any locale
+pattern='\xC2[\xA0\xAD]|\xD8\x9C|\xE1\x9A\x80|\xE1\xA0\x8E|\xE2\x80[\x80-\x8F\xA8-\xAF]|\xE2\x81[\x9F-\xA9]|\xE3\x80\x80|\xEF\xBB\xBF'
+bad=0
+for f in "${files[@]}"; do
+  rc=0
+  git show ":$f" | LC_ALL=C grep -qaP "$pattern" || rc=$?
+  case $rc in
+    0) echo "pre-commit: literal invisible character in $f (write it as a \\uXXXX escape)"; bad=1 ;;
+    1) ;;
+    *) echo "pre-commit: invisible-character check failed for $f (grep exit $rc)"; exit 1 ;;
+  esac
+done
+[ $bad -eq 0 ] || exit 1
+
+partial=()
+for f in "${files[@]}"; do git diff --quiet -- "$f" || partial+=("$f"); done
+if [ ${#partial[@]} -gt 0 ]; then
+  echo "pre-commit: skipping ktlintFormat (partially staged Kotlin files):"; printf '  %s\n' "${partial[@]}"
+  exit 0
+fi
+
+# Gradle module = nearest directory above src/ with a build.gradle.kts that settings.gradle.kts includes
+# (skips build-logic and standalone builds such as samples/android-compat-consumer)
+declare -A modules=()
+for f in "${files[@]}"; do
+  case "$f" in */src/*) d=${f%%/src/*} ;; *) continue ;; esac
+  while [ -n "$d" ] && [ ! -f "$d/build.gradle.kts" ]; do [ "$d" = "${d%/*}" ] && d="" || d=${d%/*}; done
+  [ -n "$d" ] || continue
+  grep -qF "include(\":${d//\//:}\")" settings.gradle.kts && modules[":${d//\//:}:ktlintFormat"]=1
+done
+[ ${#modules[@]} -eq 0 ] && exit 0
+
+before=$(git status --porcelain=v1 -z | sha1sum)
+JAVA_HOME="$(tools/gradle-jdk.sh)" ./gradlew -q "${!modules[@]}" >/dev/null || { echo "pre-commit: ktlintFormat failed (run it manually to see why)"; exit 1; }
+if [ "$before" != "$(git status --porcelain=v1 -z | sha1sum)" ] || ! git diff --quiet -- "${files[@]}"; then
+  echo "pre-commit: ktlintFormat changed files; review and stage them, then commit again:"
+  git diff --name-only | sed 's/^/  /'
+  exit 1
+fi

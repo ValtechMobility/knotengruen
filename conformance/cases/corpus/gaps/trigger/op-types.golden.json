@@ -1,0 +1,116 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": true
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "payload": "globalV"
+      }
+    },
+    {
+      "node": "h4",
+      "msg": {
+        "payload": "envV"
+      }
+    },
+    {
+      "node": "h5",
+      "msg": {
+        "payload": "flowV"
+      }
+    },
+    {
+      "node": "h7",
+      "msg": {
+        "payload": "in-t1g"
+      }
+    },
+    {
+      "node": "h8",
+      "msg": {
+        "payload": 9
+      }
+    },
+    {
+      "node": "h6",
+      "msg": {
+        "payload": {
+          "start": 1
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": {
+          "done": 1
+        }
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": "flowV"
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "payload": "envV"
+      }
+    },
+    {
+      "node": "h4",
+      "msg": {
+        "payload": "globalV"
+      }
+    },
+    {
+      "node": "h5",
+      "msg": {
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            3
+          ]
+        }
+      }
+    },
+    {
+      "node": "h7",
+      "msg": {
+        "payload": "in-t1g"
+      }
+    },
+    {
+      "node": "h8",
+      "msg": {
+        "payload": 10
+      }
+    },
+    {
+      "node": "h6",
+      "msg": {
+        "payload": "latest"
+      }
+    }
+  ],
+  "errors": []
+}

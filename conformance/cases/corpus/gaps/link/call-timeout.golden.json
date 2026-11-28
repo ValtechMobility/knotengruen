@@ -1,0 +1,25 @@
+{
+  "messages": [
+    {
+      "node": "h2",
+      "msg": {
+        "payload": "lost",
+        "_linkSource": [],
+        "error": {
+          "message": "timeout",
+          "source": {
+            "id": "lc",
+            "type": "link call",
+            "count": 1
+          }
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "lc",
+      "error": "timeout"
+    }
+  ]
+}

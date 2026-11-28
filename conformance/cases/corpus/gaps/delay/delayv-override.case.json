@@ -1,0 +1,59 @@
+{
+ "name": "gap: delay: delay by msg.delay; missing msg.delay uses configured value",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "d",
+   "type": "delay",
+   "pauseType": "delayv",
+   "timeout": "100",
+   "timeoutUnits": "milliseconds",
+   "drop": false,
+   "outputs": 1,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "d",
+   "msg": {
+    "payload": "b",
+    "delay": 200
+   }
+  },
+  {
+   "receive": "d",
+   "msg": {
+    "payload": "a",
+    "delay": 20
+   }
+  },
+  {
+   "receive": "d",
+   "msg": {
+    "payload": "default"
+   }
+  }
+ ],
+ "timeoutMs": 600
+}

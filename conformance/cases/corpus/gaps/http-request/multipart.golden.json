@@ -1,0 +1,54 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": {
+          "contentType": "multipart/form-data",
+          "parts": [
+            {
+              "name": "field",
+              "filename": null,
+              "contentType": null,
+              "body": "746578742076616c7565"
+            },
+            {
+              "name": "num",
+              "filename": null,
+              "contentType": null,
+              "body": "35"
+            },
+            {
+              "name": "obj",
+              "filename": null,
+              "contentType": null,
+              "body": "7b2261223a317d"
+            },
+            {
+              "name": "file",
+              "filename": "a.txt",
+              "contentType": "text/plain",
+              "body": "6869"
+            },
+            {
+              "name": "plain",
+              "filename": null,
+              "contentType": null,
+              "body": "6e6f206f7074696f6e73"
+            },
+            {
+              "name": "raw",
+              "filename": null,
+              "contentType": "application/octet-stream",
+              "body": "00ff"
+            }
+          ]
+        },
+        "statusCode": 200,
+        "redirectList": [],
+        "retry": 0
+      }
+    }
+  ],
+  "errors": []
+}

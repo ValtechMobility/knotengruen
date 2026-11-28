@@ -1,0 +1,268 @@
+{
+ "rulesApplied": [],
+ "steps": [
+  {},
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {
+     "gs": {
+      "msg": "changed",
+      "format": "string[7]"
+     },
+     "own": {
+      "msg": "mine",
+      "format": "string[4]"
+     }
+    },
+    "other": {
+     "go": {
+      "msg": "{\"a\":1}",
+      "format": "Object"
+     },
+     "oown": {
+      "msg": "x",
+      "format": "string[1]"
+     }
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {
+     "keys": [
+      {
+       "key": "gs"
+      },
+      {
+       "key": "own"
+      }
+     ]
+    },
+    "other": {
+     "keys": [
+      {
+       "key": "gn"
+      },
+      {
+       "key": "go"
+      },
+      {
+       "key": "gs"
+      },
+      {
+       "key": "oown"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {
+     "gs": {
+      "msg": "changed",
+      "format": "string[7]"
+     },
+     "own": {
+      "msg": "mine",
+      "format": "string[4]"
+     }
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "other": {
+     "go": {
+      "msg": "{\"a\":1}",
+      "format": "Object"
+     },
+     "oown": {
+      "msg": "x",
+      "format": "string[1]"
+     }
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {
+     "keys": [
+      {
+       "key": "gs"
+      },
+      {
+       "key": "own"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "other": {
+     "keys": [
+      {
+       "key": "gn"
+      },
+      {
+       "key": "go"
+      },
+      {
+       "key": "gs"
+      },
+      {
+       "key": "oown"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "msg": "only",
+    "format": "string[4]"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "msg": "only",
+    "format": "string[4]",
+    "store": "other"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "msg": "changed",
+    "format": "string[7]"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "msg": "seed",
+    "format": "string[4]",
+    "store": "other"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "msg": "seeded",
+    "format": "string[6]"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {
+     "keys": [
+      {
+       "key": "a"
+      }
+     ],
+     "format": "object"
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "other": {
+     "keys": [
+      {
+       "key": "a"
+      }
+     ],
+     "format": "object"
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "msg": "1",
+    "format": "number",
+    "store": "other"
+   }
+  },
+  {
+   "status": 204,
+   "contentType": "",
+   "empty": true
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "msg": "only",
+    "format": "string[4]"
+   }
+  },
+  {
+   "status": 204,
+   "contentType": "",
+   "empty": true
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "msg": "seed",
+    "format": "string[4]"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {
+     "keys": [
+      {
+       "key": "own"
+      }
+     ]
+    },
+    "other": {
+     "keys": [
+      {
+       "key": "gn"
+      },
+      {
+       "key": "go"
+      },
+      {
+       "key": "gs"
+      },
+      {
+       "key": "oown"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 1
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 4,
+        "toFront": true
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 2
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 5
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 6
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "flushmsg"
+      }
+    }
+  ],
+  "errors": []
+}

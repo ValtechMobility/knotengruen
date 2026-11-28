@@ -1,0 +1,85 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "status": {
+          "text": "text status",
+          "source": {
+            "id": "i1",
+            "type": "subflow:sf1",
+            "name": "inst"
+          }
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "status": {
+          "fill": "red",
+          "shape": "dot",
+          "text": "obj",
+          "source": {
+            "id": "i1",
+            "type": "subflow:sf1",
+            "name": "inst"
+          }
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "status": {
+          "text": "{ a: [ 1, 2, 3 ], b: 'a long str...",
+          "source": {
+            "id": "i1",
+            "type": "subflow:sf1",
+            "name": "inst"
+          }
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "status": {
+          "text": "42",
+          "source": {
+            "id": "i1",
+            "type": "subflow:sf1",
+            "name": "inst"
+          }
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "status": {
+          "fill": "green",
+          "text": "node-red:common.status.connected",
+          "source": {
+            "id": "i1",
+            "type": "subflow:sf1",
+            "name": "inst"
+          }
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "status": {
+          "source": {
+            "id": "i1",
+            "type": "subflow:sf1",
+            "name": "inst"
+          }
+        }
+      }
+    }
+  ],
+  "errors": []
+}

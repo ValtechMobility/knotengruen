@@ -1,0 +1,1448 @@
+[
+ {
+  "flow": "flows-library/020546215faf4bb2ca4b1ebcac609154.json",
+  "types": {
+   "subflow": 1,
+   "change": 2,
+   "switch": 1
+  },
+  "variants": [
+   "change|pt=flow",
+   "change|pt=msg",
+   "change|set.tot=env",
+   "change|set.tot=str",
+   "change|t=set",
+   "switch|checkall=true",
+   "switch|propertyType=flow",
+   "switch|repair=false",
+   "switch|t=else",
+   "switch|t=eq",
+   "switch|vt(value)=str"
+  ],
+  "deferred": [],
+  "subflows": 1,
+  "envOnTabsOrSubflows": true
+ },
+ {
+  "flow": "flows-library/07f42c03e2b093186c21bf20f5e9a5d3.json",
+  "types": {
+   "switch": 1,
+   "link out": 2,
+   "link in": 1,
+   "comment": 2
+  },
+  "variants": [
+   "comment|present=yes",
+   "link in|present=yes",
+   "link out|mode=link",
+   "switch|checkall=true",
+   "switch|propertyType=msg",
+   "switch|repair=false",
+   "switch|t=cont",
+   "switch|t=else",
+   "switch|t=eq",
+   "switch|vt(value)=str"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "flows-library/0c82cee96cf273f8db0589b1b7ba5deb.json",
+  "types": {
+   "tab": 1,
+   "inject": 1,
+   "debug": 1,
+   "change": 1
+  },
+  "variants": [
+   "change|change.fromt=str",
+   "change|change.tot=str",
+   "change|pt=msg",
+   "change|t=change",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=str",
+   "inject|repeat=none"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "flows-library/115767e1ac5e7e509d09.json",
+  "types": {
+   "inject": 1,
+   "debug": 1
+  },
+  "variants": [
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|date.format=timestamp",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=date",
+   "inject|repeat=none"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "flows-library/24568df7c3dfd1708f9836073ec0edb4.json",
+  "types": {
+   "subflow": 1,
+   "rbe": 1,
+   "change": 1,
+   "switch": 3,
+   "subflow:c635959e.1e0438": 1
+  },
+  "variants": [
+   "change|pt=msg",
+   "change|set.tot=bool",
+   "change|t=set",
+   "rbe|func=rbe",
+   "rbe|inout=out",
+   "rbe|septopics=true",
+   "switch|checkall=true",
+   "switch|propertyType=msg",
+   "switch|repair=false",
+   "switch|t=false",
+   "switch|t=true"
+  ],
+  "deferred": [],
+  "subflows": 1,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "flows-library/395a54b2736c4c7a85a9360e4761ed65.json",
+  "types": {
+   "inject": 4,
+   "change": 4,
+   "debug": 4,
+   "comment": 4
+  },
+  "variants": [
+   "change|pt=global",
+   "change|set.dc=false",
+   "change|set.tot=json",
+   "change|set.tot=msg",
+   "change|t=delete",
+   "change|t=set",
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=complete",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|date.format=timestamp",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=date",
+   "inject|prop.vt=global",
+   "inject|prop.vt=num",
+   "inject|prop.vt=str",
+   "inject|repeat=none"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "flows-library/69a4bde3f65223fa320d4b18828fd8e3.json",
+  "types": {
+   "tab": 1,
+   "inject": 1,
+   "debug": 1,
+   "change": 1
+  },
+  "variants": [
+   "change|change.fromt=re",
+   "change|change.tot=str",
+   "change|pt=msg",
+   "change|t=change",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=str",
+   "inject|repeat=none"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "flows-library/6b4591aad09968f03d6da6d6bc26899c.json",
+  "types": {
+   "tab": 1,
+   "inject": 1,
+   "debug": 1
+  },
+  "variants": [
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|date.format=timestamp",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=date",
+   "inject|repeat=none"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/common/complete/01 - Handle completion of node execution.json",
+  "types": {
+   "inject": 1,
+   "debug": 2,
+   "complete": 1,
+   "comment": 3
+  },
+  "variants": [
+   "comment|present=yes",
+   "complete|scope=target",
+   "complete|uncaught=false",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=str",
+   "inject|repeat=none"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/common/debug/01 - Output payload value.json",
+  "types": {
+   "comment": 1,
+   "inject": 1,
+   "debug": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=str",
+   "inject|prop.vt=string",
+   "inject|repeat=none"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/common/debug/02 - Output complete message.json",
+  "types": {
+   "comment": 1,
+   "inject": 1,
+   "debug": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=complete",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=str",
+   "inject|prop.vt=string",
+   "inject|repeat=none"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/common/debug/03 - Output to console.json",
+  "types": {
+   "comment": 1,
+   "inject": 1,
+   "debug": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=true",
+   "debug|output=payload",
+   "debug|tosidebar=false",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=str",
+   "inject|repeat=none"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/common/debug/04 - Output to node status.json",
+  "types": {
+   "comment": 1,
+   "inject": 1,
+   "debug": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|statusType=auto",
+   "debug|tosidebar=false",
+   "debug|tostatus=true",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=str",
+   "inject|repeat=none"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/common/inject/01 - Trigger a flow at startup.json",
+  "types": {
+   "comment": 1,
+   "inject": 1,
+   "debug": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=true",
+   "inject|prop.p=payload",
+   "inject|prop.vt=str",
+   "inject|repeat=none"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/common/inject/02 - Trigger a flow at regular intervals.json",
+  "types": {
+   "comment": 1,
+   "inject": 1,
+   "debug": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|date.format=timestamp",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=date",
+   "inject|repeat=interval"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/common/inject/03 - Trigger a flow at a specific time.json",
+  "types": {
+   "comment": 1,
+   "inject": 1,
+   "debug": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=str",
+   "inject|repeat=time"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/common/link/01 - Link within a tab.json",
+  "types": {
+   "link in": 1,
+   "link out": 1,
+   "inject": 1,
+   "debug": 1,
+   "comment": 4
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=str",
+   "inject|repeat=none",
+   "link in|present=yes",
+   "link out|mode=link"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/common/link/02 - Link across tabs.json",
+  "types": {
+   "tab": 2,
+   "link out": 1,
+   "inject": 1,
+   "comment": 6,
+   "link in": 1,
+   "debug": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=str",
+   "inject|repeat=none",
+   "link in|present=yes",
+   "link out|mode=link"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/common/status/01 - Handle status message output.json",
+  "types": {
+   "inject": 1,
+   "debug": 2,
+   "comment": 3,
+   "status": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=complete",
+   "debug|output=payload",
+   "debug|statusType=auto",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "debug|tostatus=true",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=str",
+   "inject|repeat=none",
+   "status|scope=target"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/change/01 - Set payload value.json",
+  "types": {
+   "comment": 1,
+   "inject": 1,
+   "change": 1,
+   "debug": 1
+  },
+  "variants": [
+   "change|pt=msg",
+   "change|set.tot=str",
+   "change|t=set",
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|date.format=timestamp",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=date",
+   "inject|repeat=none"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/change/02 - Set any property value.json",
+  "types": {
+   "comment": 1,
+   "inject": 1,
+   "debug": 1,
+   "change": 1
+  },
+  "variants": [
+   "change|pt=msg",
+   "change|set.tot=str",
+   "change|t=set",
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=complete",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|date.format=timestamp",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=date",
+   "inject|prop.vt=str",
+   "inject|repeat=none"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/change/04 - Set value from env var.json",
+  "types": {
+   "comment": 1,
+   "inject": 1,
+   "debug": 1,
+   "change": 1
+  },
+  "variants": [
+   "change|pt=msg",
+   "change|set.tot=env",
+   "change|t=set",
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|date.format=timestamp",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=date",
+   "inject|prop.vt=str",
+   "inject|repeat=none"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/change/06 - Delete message property.json",
+  "types": {
+   "comment": 1,
+   "inject": 1,
+   "change": 1,
+   "debug": 1
+  },
+  "variants": [
+   "change|pt=msg",
+   "change|t=delete",
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|date.format=timestamp",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=date",
+   "inject|repeat=none"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/change/07 - Move message property.json",
+  "types": {
+   "comment": 1,
+   "inject": 1,
+   "change": 1,
+   "debug": 1
+  },
+  "variants": [
+   "change|move.tot=msg",
+   "change|pt=msg",
+   "change|t=move",
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|date.format=timestamp",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=date",
+   "inject|prop.vt=str",
+   "inject|repeat=none"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/delay/01 - Delay message.json",
+  "types": {
+   "comment": 1,
+   "inject": 1,
+   "debug": 2,
+   "delay": 1,
+   "change": 1
+  },
+  "variants": [
+   "change|pt=msg",
+   "change|set.tot=str",
+   "change|t=set",
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "delay|pauseType=delay",
+   "delay|timeoutUnits=seconds",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=str",
+   "inject|repeat=none"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/delay/02 - Delay message by message property.json",
+  "types": {
+   "comment": 1,
+   "inject": 2,
+   "debug": 2,
+   "delay": 1,
+   "change": 1
+  },
+  "variants": [
+   "change|pt=msg",
+   "change|set.tot=str",
+   "change|t=set",
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "delay|pauseType=delayv",
+   "delay|timeoutUnits=seconds",
+   "inject|once=false",
+   "inject|prop.p=other",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=num",
+   "inject|prop.vt=str",
+   "inject|repeat=none"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/delay/03 - Reset or flush pending message.json",
+  "types": {
+   "comment": 1,
+   "inject": 3,
+   "debug": 2,
+   "delay": 1,
+   "change": 1
+  },
+  "variants": [
+   "change|pt=msg",
+   "change|set.tot=str",
+   "change|t=set",
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "delay|pauseType=delay",
+   "delay|timeoutUnits=minutes",
+   "inject|once=false",
+   "inject|prop.p=other",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=bool",
+   "inject|prop.vt=str",
+   "inject|repeat=none"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/delay/04 - Limit message rate.json",
+  "types": {
+   "comment": 1,
+   "inject": 1,
+   "split": 1,
+   "delay": 1,
+   "debug": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "delay|allowrate=false",
+   "delay|pauseType=rate",
+   "delay|rate.drop=queue",
+   "delay|rateUnits=second",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=json",
+   "inject|repeat=none",
+   "split|addname=none",
+   "split|arraySplt=1",
+   "split|property=payload",
+   "split|spltType=str",
+   "split|stream=false"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/delay/05 - Limit message rate for each topic.json",
+  "types": {
+   "comment": 2,
+   "inject": 1,
+   "delay": 1,
+   "debug": 1,
+   "split": 1,
+   "change": 1
+  },
+  "variants": [
+   "change|pt=msg",
+   "change|set.dc=false",
+   "change|set.tot=msg",
+   "change|t=set",
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "delay|allowrate=false",
+   "delay|pauseType=timed",
+   "delay|rateUnits=second",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=json",
+   "inject|prop.vt=str",
+   "inject|repeat=none",
+   "split|addname=none",
+   "split|arraySplt=1",
+   "split|property=payload",
+   "split|spltType=str",
+   "split|stream=false"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/range/01 - Scale input value.json",
+  "types": {
+   "comment": 1,
+   "inject": 3,
+   "range": 1,
+   "debug": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=num",
+   "inject|repeat=none",
+   "range|action=clamp",
+   "range|round=false"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/range/02 - Scale input and round to integer.json",
+  "types": {
+   "comment": 1,
+   "inject": 3,
+   "range": 1,
+   "debug": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=num",
+   "inject|prop.vt=str",
+   "inject|repeat=none",
+   "range|action=scale",
+   "range|round=true"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/range/03 - Limit input.json",
+  "types": {
+   "comment": 1,
+   "inject": 3,
+   "range": 1,
+   "debug": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=num",
+   "inject|prop.vt=str",
+   "inject|repeat=none",
+   "range|action=clamp",
+   "range|round=false"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/range/04 - Scale and wrap input.json",
+  "types": {
+   "comment": 1,
+   "inject": 3,
+   "range": 1,
+   "debug": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=num",
+   "inject|prop.vt=str",
+   "inject|repeat=none",
+   "range|action=roll",
+   "range|round=false"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/switch/01 - Select output port.json",
+  "types": {
+   "comment": 1,
+   "switch": 1,
+   "debug": 3,
+   "change": 3,
+   "inject": 3
+  },
+  "variants": [
+   "change|pt=msg",
+   "change|set.tot=str",
+   "change|t=set",
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=num",
+   "inject|prop.vt=str",
+   "inject|repeat=none",
+   "switch|checkall=true",
+   "switch|propertyType=msg",
+   "switch|repair=false",
+   "switch|t=eq",
+   "switch|t=gt",
+   "switch|t=lt",
+   "switch|vt(value)=num"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/switch/02 - Check all rules.json",
+  "types": {
+   "comment": 1,
+   "switch": 1,
+   "debug": 2,
+   "change": 2,
+   "inject": 3
+  },
+  "variants": [
+   "change|pt=msg",
+   "change|set.tot=str",
+   "change|t=set",
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=num",
+   "inject|prop.vt=str",
+   "inject|repeat=none",
+   "switch|checkall=true",
+   "switch|propertyType=msg",
+   "switch|repair=false",
+   "switch|t=gt",
+   "switch|t=lt",
+   "switch|vt(value)=num"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/switch/03 - Stop after first match.json",
+  "types": {
+   "comment": 1,
+   "switch": 1,
+   "debug": 2,
+   "change": 2,
+   "inject": 3
+  },
+  "variants": [
+   "change|pt=msg",
+   "change|set.tot=str",
+   "change|t=set",
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=num",
+   "inject|prop.vt=str",
+   "inject|repeat=none",
+   "switch|checkall=false",
+   "switch|propertyType=msg",
+   "switch|repair=false",
+   "switch|t=gt",
+   "switch|t=lt",
+   "switch|vt(value)=num"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/switch/04 - Select output port by type.json",
+  "types": {
+   "comment": 1,
+   "switch": 1,
+   "debug": 2,
+   "change": 2,
+   "inject": 2
+  },
+  "variants": [
+   "change|pt=msg",
+   "change|set.tot=str",
+   "change|t=set",
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=num",
+   "inject|prop.vt=str",
+   "inject|repeat=none",
+   "switch|checkall=false",
+   "switch|propertyType=msg",
+   "switch|repair=false",
+   "switch|t=istype",
+   "switch|vt(istype)=number",
+   "switch|vt(istype)=string"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/switch/07 - Recreate message sequence.json",
+  "types": {
+   "comment": 1,
+   "switch": 1,
+   "debug": 2,
+   "inject": 1,
+   "split": 1,
+   "join": 2
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=json",
+   "inject|prop.vt=str",
+   "inject|repeat=none",
+   "join|mode=auto",
+   "split|addname=none",
+   "split|arraySplt=1",
+   "split|property=payload",
+   "split|spltType=str",
+   "split|stream=false",
+   "switch|checkall=true",
+   "switch|propertyType=msg",
+   "switch|repair=true",
+   "switch|t=else",
+   "switch|t=gt",
+   "switch|vt(value)=str"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/switch/08 - Route message based on properties.json",
+  "types": {
+   "comment": 1,
+   "switch": 1,
+   "inject": 3,
+   "debug": 3
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=num",
+   "inject|prop.vt=str",
+   "inject|repeat=none",
+   "switch|checkall=true",
+   "switch|propertyType=msg",
+   "switch|repair=false",
+   "switch|t=eq",
+   "switch|vt(value)=str"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/switch/09 - Route message based on context value.json",
+  "types": {
+   "comment": 1,
+   "inject": 5,
+   "switch": 1,
+   "debug": 3,
+   "change": 1
+  },
+  "variants": [
+   "change|pt=flow",
+   "change|set.dc=false",
+   "change|set.tot=msg",
+   "change|t=set",
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|statusType=auto",
+   "debug|tosidebar=true",
+   "debug|tostatus=true",
+   "inject|date.format=timestamp",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=date",
+   "inject|prop.vt=num",
+   "inject|repeat=none",
+   "switch|checkall=true",
+   "switch|propertyType=flow",
+   "switch|repair=false",
+   "switch|t=eq",
+   "switch|vt(value)=num"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/template/01 - Use mustache syntax.json",
+  "types": {
+   "comment": 1,
+   "inject": 1,
+   "template": 1,
+   "debug": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=json",
+   "inject|prop.vt=str",
+   "inject|repeat=none",
+   "template|fieldType=msg",
+   "template|format=handlebars",
+   "template|output=str",
+   "template|syntax=mustache"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/template/02 - Parse result as JSON.json",
+  "types": {
+   "comment": 1,
+   "inject": 1,
+   "template": 1,
+   "debug": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=str",
+   "inject|repeat=none",
+   "template|fieldType=msg",
+   "template|format=json",
+   "template|output=json",
+   "template|syntax=mustache"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/template/03 - Parse result as YAML.json",
+  "types": {
+   "comment": 1,
+   "inject": 1,
+   "template": 1,
+   "debug": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=str",
+   "inject|repeat=none",
+   "template|fieldType=msg",
+   "template|format=yaml",
+   "template|output=yaml",
+   "template|syntax=mustache"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/trigger/01 - Outputs two value with interval.json",
+  "types": {
+   "inject": 1,
+   "debug": 1,
+   "trigger": 1,
+   "comment": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|date.format=timestamp",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=date",
+   "inject|prop.vt=str",
+   "inject|repeat=none",
+   "trigger|bytopic=all",
+   "trigger|extend=false",
+   "trigger|mode=send-then-wait",
+   "trigger|op1type=str",
+   "trigger|op2type=str",
+   "trigger|outputs=1",
+   "trigger|overrideDelay=false",
+   "trigger|reset=none",
+   "trigger|units=s"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/trigger/02 - Trigger a flow if message is not received after defined time.json",
+  "types": {
+   "comment": 1,
+   "debug": 2,
+   "inject": 1,
+   "trigger": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|date.format=timestamp",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=date",
+   "inject|repeat=none",
+   "trigger|bytopic=all",
+   "trigger|extend=true",
+   "trigger|mode=send-then-wait",
+   "trigger|op1type=nul",
+   "trigger|op2type=str",
+   "trigger|outputs=1",
+   "trigger|overrideDelay=false",
+   "trigger|reset=none",
+   "trigger|units=s"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/function/trigger/03 - Send placeholder message when a stream stops sending.json",
+  "types": {
+   "inject": 1,
+   "debug": 1,
+   "trigger": 2,
+   "comment": 1
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|date.format=timestamp",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=date",
+   "inject|repeat=none",
+   "trigger|bytopic=all",
+   "trigger|extend=false",
+   "trigger|extend=true",
+   "trigger|mode=send-then-wait",
+   "trigger|op1type=num",
+   "trigger|op1type=str",
+   "trigger|op2type=bool",
+   "trigger|op2type=str",
+   "trigger|outputs=1",
+   "trigger|overrideDelay=false",
+   "trigger|reset=none",
+   "trigger|reset=set",
+   "trigger|units=s"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/sequence/batch/03 - Concatenate mode.json",
+  "types": {
+   "inject": 2,
+   "split": 2,
+   "batch": 2,
+   "join": 2,
+   "debug": 2,
+   "comment": 6,
+   "switch": 1,
+   "change": 2
+  },
+  "variants": [
+   "batch|honourParts=false",
+   "batch|mode=concat",
+   "change|pt=msg",
+   "change|set.tot=str",
+   "change|t=set",
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.p=topic",
+   "inject|prop.vt=json",
+   "inject|prop.vt=str",
+   "inject|repeat=none",
+   "join|mode=auto",
+   "split|addname=none",
+   "split|arraySplt=1",
+   "split|property=payload",
+   "split|spltType=str",
+   "split|stream=false",
+   "switch|checkall=true",
+   "switch|propertyType=msg",
+   "switch|repair=true",
+   "switch|t=else",
+   "switch|t=gt",
+   "switch|vt(value)=num"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ },
+ {
+  "flow": "nodered-examples/sequence/split/01 - Split message payload.json",
+  "types": {
+   "comment": 9,
+   "split": 4,
+   "inject": 4,
+   "template": 4,
+   "debug": 4
+  },
+  "variants": [
+   "comment|present=yes",
+   "debug|active=true",
+   "debug|console=false",
+   "debug|output=complete",
+   "debug|output=payload",
+   "debug|tosidebar=true",
+   "debug|tostatus=false",
+   "inject|date.format=timestamp",
+   "inject|once=false",
+   "inject|prop.p=payload",
+   "inject|prop.vt=date",
+   "inject|repeat=none",
+   "split|addname=none",
+   "split|addname=set",
+   "split|arraySplt=1",
+   "split|property=payload",
+   "split|spltType=len",
+   "split|spltType=str",
+   "split|stream=false",
+   "template|fieldType=msg",
+   "template|format=handlebars",
+   "template|format=json",
+   "template|output=json",
+   "template|output=str",
+   "template|syntax=plain"
+  ],
+  "deferred": [],
+  "subflows": 0,
+  "envOnTabsOrSubflows": false
+ }
+]

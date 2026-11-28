@@ -1,0 +1,29 @@
+{
+  "name": "throttle: time mode in milliseconds, minutes and the default unit, locked time mode",
+  "flow": [
+    {"id": "t1", "type": "tab"},
+    {"id": "tms", "z": "t1", "type": "throttle", "name": "", "throttleType": "time", "timeLimit": "200", "timeLimitType": "milliseconds", "wires": [["out"]]},
+    {"id": "tmin", "z": "t1", "type": "throttle", "name": "", "throttleType": "time", "timeLimit": 1, "timeLimitType": "minutes", "wires": [["out"]]},
+    {"id": "tdef", "z": "t1", "type": "throttle", "name": "", "timeLimit": "1", "wires": [["out"]]},
+    {"id": "tlck", "z": "t1", "type": "throttle", "name": "", "throttleType": "time", "timeLimit": 100, "timeLimitType": "ms", "locked": true, "wires": [["out"]]},
+    {"id": "out", "z": "t1", "type": "helper", "wires": []}
+  ],
+  "steps": [
+    {"receive": "tms", "msg": {"payload": 1, "n": "tms"}},
+    {"receive": "tms", "msg": {"payload": 2, "n": "tms"}},
+    {"receive": "tmin", "msg": {"payload": 1, "n": "tmin"}},
+    {"receive": "tdef", "msg": {"payload": 1, "n": "tdef"}},
+    {"receive": "tlck", "msg": {"payload": 1, "n": "tlck"}},
+    {"waitMs": 100},
+    {"receive": "tms", "msg": {"payload": 3, "n": "tms"}},
+    {"receive": "tmin", "msg": {"payload": 2, "n": "tmin"}},
+    {"receive": "tdef", "msg": {"payload": 2, "n": "tdef"}},
+    {"waitMs": 150},
+    {"receive": "tms", "msg": {"payload": 4, "n": "tms"}},
+    {"receive": "tms", "msg": {"payload": 5, "n": "tms"}},
+    {"receive": "tlck", "msg": {"payload": 2, "n": "tlck"}},
+    {"receive": "tlck", "msg": {"payload": 3, "n": "tlck"}},
+    {"receive": "tdef", "msg": {"payload": 3, "n": "tdef"}}
+  ],
+  "timeoutMs": 800
+}

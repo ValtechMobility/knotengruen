@@ -1,0 +1,33 @@
+{
+  "name": "throttle: reset mode, and locked count/block/reset modes",
+  "flow": [
+    {"id": "t1", "type": "tab"},
+    {"id": "rst", "z": "t1", "type": "throttle", "name": "", "throttleType": "reset", "wires": [["out"]]},
+    {"id": "lcnt", "z": "t1", "type": "throttle", "name": "", "throttleType": "count", "countLimit": 3, "locked": true, "wires": [["out"]]},
+    {"id": "lblk", "z": "t1", "type": "throttle", "name": "", "throttleType": "block", "blockSize": "1", "locked": "yes", "wires": [["out"]]},
+    {"id": "lrst", "z": "t1", "type": "throttle", "name": "", "throttleType": "reset", "locked": true, "wires": [["out"]]},
+    {"id": "out", "z": "t1", "type": "helper", "wires": []}
+  ],
+  "steps": [
+    {"receive": "rst", "msg": {"payload": 1, "n": "rst", "reset": true}},
+    {"receive": "rst", "msg": {"payload": 2, "n": "rst"}},
+    {"receive": "rst", "msg": {"payload": 3, "n": "rst", "reset": 1}},
+    {"receive": "rst", "msg": {"payload": 4, "n": "rst"}},
+    {"receive": "rst", "msg": {"payload": 5, "n": "rst", "reset": false}},
+    {"receive": "rst", "msg": {"payload": 6, "n": "rst"}},
+    {"receive": "lcnt", "msg": {"payload": 1, "n": "lcnt"}},
+    {"receive": "lcnt", "msg": {"payload": 2, "n": "lcnt"}},
+    {"receive": "lcnt", "msg": {"payload": 3, "n": "lcnt"}},
+    {"receive": "lcnt", "msg": {"payload": 4, "n": "lcnt"}},
+    {"receive": "lcnt", "msg": {"payload": 5, "n": "lcnt"}},
+    {"receive": "lblk", "msg": {"payload": 1, "n": "lblk"}},
+    {"receive": "lblk", "msg": {"payload": 2, "n": "lblk", "reset": "x"}},
+    {"receive": "lblk", "msg": {"payload": 3, "n": "lblk"}},
+    {"receive": "lblk", "msg": {"payload": 4, "n": "lblk"}},
+    {"receive": "lrst", "msg": {"payload": 1, "n": "lrst"}},
+    {"receive": "lrst", "msg": {"payload": 2, "n": "lrst", "reset": true}},
+    {"receive": "lrst", "msg": {"payload": 3, "n": "lrst"}},
+    {"receive": "lrst", "msg": {"payload": 4, "n": "lrst"}}
+  ],
+  "timeoutMs": 500
+}

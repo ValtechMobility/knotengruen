@@ -1,0 +1,23 @@
+{
+  "messages": [
+    {
+      "node": "h2",
+      "msg": {
+        "payload": "x",
+        "complete": {
+          "source": {
+            "id": "j0",
+            "type": "junction"
+          }
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "x"
+      }
+    }
+  ],
+  "errors": []
+}

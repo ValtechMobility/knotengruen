@@ -1,0 +1,9 @@
+{
+    "host": {
+        "errors": {
+            "no-channel": "no channel configured",
+            "no-collector": "no collector for host channel '__channel__': message dropped",
+            "collector-too-slow": "host channel '__channel__': collector too slow, __dropped__ message(s) dropped (buffer __capacity__, __overflow__)"
+        }
+    }
+}

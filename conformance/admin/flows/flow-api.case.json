@@ -1,0 +1,321 @@
+{
+ "name": "single-flow API: get, add, update, delete (incl. the global flow with subflows, groups, link out, errors)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "disabled": false,
+   "info": "",
+   "env": []
+  },
+  {
+   "id": "n1",
+   "type": "comment",
+   "z": "t1",
+   "name": "c",
+   "info": "",
+   "x": 100,
+   "y": 40,
+   "wires": []
+  },
+  {
+   "id": "g1",
+   "type": "global-config",
+   "env": [],
+   "modules": {}
+  },
+  {
+   "id": "gr1",
+   "type": "group",
+   "z": "t1",
+   "name": "grp",
+   "style": {
+    "label": true
+   },
+   "nodes": [
+    "l1"
+   ],
+   "x": 34,
+   "y": 79,
+   "w": 152,
+   "h": 82
+  },
+  {
+   "id": "l1",
+   "type": "link out",
+   "z": "t1",
+   "g": "gr1",
+   "name": "",
+   "mode": "link",
+   "links": [
+    "l2"
+   ],
+   "x": 110,
+   "y": 120,
+   "wires": []
+  },
+  {
+   "id": "l2",
+   "type": "link in",
+   "z": "t1",
+   "name": "",
+   "links": [
+    "l1"
+   ],
+   "x": 300,
+   "y": 120,
+   "wires": [
+    [
+     "sfi"
+    ]
+   ]
+  },
+  {
+   "id": "sfi",
+   "type": "subflow:sf1",
+   "z": "t1",
+   "name": "",
+   "x": 450,
+   "y": 120,
+   "wires": []
+  },
+  {
+   "id": "sf1",
+   "type": "subflow",
+   "name": "sub",
+   "info": "",
+   "category": "",
+   "in": [
+    {
+     "x": 50,
+     "y": 30,
+     "wires": [
+      {
+       "id": "sc1"
+      }
+     ]
+    }
+   ],
+   "out": [],
+   "env": []
+  },
+  {
+   "id": "sc1",
+   "type": "change",
+   "z": "sf1",
+   "name": "",
+   "rules": [
+    {
+     "t": "set",
+     "p": "x",
+     "pt": "flow",
+     "to": "1",
+     "tot": "num"
+    }
+   ],
+   "x": 200,
+   "y": 30,
+   "wires": [
+    []
+   ]
+  },
+  {
+   "id": "sg1",
+   "type": "global-config",
+   "z": "sf1",
+   "env": [],
+   "modules": {}
+  }
+ ],
+ "steps": [
+  {
+   "request": "GET /flow/t1"
+  },
+  {
+   "request": "GET /flow/global"
+  },
+  {
+   "request": "GET /flow/nope"
+  },
+  {
+   "request": "POST /flow",
+   "body": {
+    "label": "Added",
+    "info": "x",
+    "nodes": [
+     {
+      "id": "a1",
+      "type": "comment",
+      "name": "a",
+      "info": "",
+      "x": 10,
+      "y": 10,
+      "wires": []
+     }
+    ]
+   }
+  },
+  {
+   "request": "GET /flow/{{lastId}}"
+  },
+  {
+   "request": "GET /flows",
+   "headers": {
+    "Node-RED-API-Version": "v2"
+   }
+  },
+  {
+   "request": "POST /flow",
+   "body": {
+    "label": "Bad"
+   }
+  },
+  {
+   "request": "POST /flow",
+   "body": {
+    "label": "Dup",
+    "nodes": [
+     {
+      "id": "n1",
+      "type": "comment",
+      "x": 1,
+      "y": 1,
+      "wires": []
+     }
+    ]
+   }
+  },
+  {
+   "request": "PUT /flow/{{lastId}}",
+   "body": {
+    "label": "Renamed",
+    "nodes": [
+     {
+      "id": "a1",
+      "type": "comment",
+      "name": "b",
+      "info": "",
+      "x": 20,
+      "y": 20,
+      "wires": []
+     }
+    ]
+   }
+  },
+  {
+   "request": "GET /flow/{{lastId}}"
+  },
+  {
+   "request": "PUT /flow/nope",
+   "body": {
+    "label": "x",
+    "nodes": []
+   }
+  },
+  {
+   "request": "PUT /flow/global",
+   "body": {
+    "configs": [
+     {
+      "id": "g1",
+      "type": "global-config",
+      "env": [
+       {
+        "name": "A",
+        "value": "1",
+        "type": "str"
+       }
+      ],
+      "modules": {}
+     }
+    ]
+   }
+  },
+  {
+   "request": "GET /flow/global"
+  },
+  {
+   "request": "PUT /flow/global",
+   "body": {
+    "configs": [
+     {
+      "id": "g1",
+      "type": "global-config",
+      "env": [],
+      "modules": {}
+     }
+    ],
+    "subflows": [
+     {
+      "id": "sf1",
+      "type": "subflow",
+      "name": "sub2",
+      "info": "",
+      "category": "",
+      "in": [
+       {
+        "x": 50,
+        "y": 30,
+        "wires": [
+         {
+          "id": "sc1"
+         }
+        ]
+       }
+      ],
+      "out": [],
+      "env": [],
+      "nodes": [
+       {
+        "id": "sc1",
+        "type": "change",
+        "z": "sf1",
+        "name": "",
+        "rules": [
+         {
+          "t": "set",
+          "p": "x",
+          "pt": "flow",
+          "to": "2",
+          "tot": "num"
+         }
+        ],
+        "x": 200,
+        "y": 30,
+        "wires": [
+         []
+        ]
+       }
+      ],
+      "configs": []
+     }
+    ]
+   }
+  },
+  {
+   "request": "GET /flow/global"
+  },
+  {
+   "request": "GET /flow/t1"
+  },
+  {
+   "request": "DELETE /flow/{{lastId}}"
+  },
+  {
+   "request": "DELETE /flow/nope"
+  },
+  {
+   "request": "DELETE /flow/global"
+  },
+  {
+   "request": "GET /flows",
+   "headers": {
+    "Node-RED-API-Version": "v2"
+   }
+  },
+  {
+   "file": "flows.json"
+  }
+ ]
+}

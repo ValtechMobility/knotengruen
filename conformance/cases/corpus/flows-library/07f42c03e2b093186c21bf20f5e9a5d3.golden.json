@@ -1,0 +1,44 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "user_id": "@user1:m.company.co",
+        "payload": "a",
+        "_event": "node:dbd89dca.7eb9e"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "user_id": "@user2:m.company.co",
+        "payload": "b",
+        "_event": "node:dbd89dca.7eb9e"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "user_id": "@x:m.tekos.co",
+        "payload": "c",
+        "_event": "node:dbd89dca.7eb9e"
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "user_id": "@mallory:evil.example",
+        "payload": "d",
+        "_event": "node:f3e194ce.857478"
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": "no user",
+        "_event": "node:f3e194ce.857478"
+      }
+    }
+  ],
+  "errors": []
+}

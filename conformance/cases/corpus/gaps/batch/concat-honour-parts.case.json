@@ -1,0 +1,147 @@
+{
+ "name": "gap: batch: concat mode honouring msg.parts of incoming sequences",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "s1",
+   "type": "split",
+   "splt": "\\n",
+   "spltType": "str",
+   "arraySplt": 1,
+   "arraySpltType": "len",
+   "stream": false,
+   "addname": "",
+   "property": "payload",
+   "wires": [
+    [
+     "ta"
+    ]
+   ],
+   "topic": "A"
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "s2",
+   "type": "split",
+   "splt": "\\n",
+   "spltType": "str",
+   "arraySplt": 1,
+   "arraySpltType": "len",
+   "stream": false,
+   "addname": "",
+   "property": "payload",
+   "wires": [
+    [
+     "tb"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "ta",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "topic",
+     "pt": "msg",
+     "to": "A",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    [
+     "bc"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "tb",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "topic",
+     "pt": "msg",
+     "to": "B",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    [
+     "bc"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "bc",
+   "type": "batch",
+   "mode": "concat",
+   "count": 2,
+   "overlap": 0,
+   "interval": 1,
+   "allowEmptySequence": false,
+   "topics": [
+    {
+     "topic": "A"
+    },
+    {
+     "topic": "B"
+    }
+   ],
+   "honourParts": true,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "s2",
+   "msg": {
+    "payload": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "receive": "s1",
+   "msg": {
+    "payload": [
+     1,
+     2
+    ]
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

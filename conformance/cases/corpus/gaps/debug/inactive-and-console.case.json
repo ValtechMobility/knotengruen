@@ -1,0 +1,116 @@
+{
+ "name": "gap: debug: inactive debug and console output produce no status/messages",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "d1",
+   "type": "debug",
+   "active": false,
+   "tosidebar": true,
+   "console": false,
+   "tostatus": true,
+   "complete": "payload",
+   "targetType": "msg",
+   "statusVal": "payload",
+   "statusType": "auto",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "d2",
+   "type": "debug",
+   "active": true,
+   "tosidebar": false,
+   "console": true,
+   "tostatus": false,
+   "complete": "payload",
+   "targetType": "msg",
+   "statusVal": "",
+   "statusType": "auto",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "sa",
+   "type": "status",
+   "scope": null,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "ch",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "sentinel",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "d1",
+   "msg": {
+    "payload": "x"
+   }
+  },
+  {
+   "receive": "d2",
+   "msg": {
+    "payload": "y"
+   }
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "ch",
+   "msg": {}
+  }
+ ],
+ "note": "only the sentinel message is expected",
+ "timeoutMs": 500
+}

@@ -1,0 +1,177 @@
+{
+ "name": "gap: deploy: rewiring a subflow instance keeps it running; its pending message takes the new wire",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "id": "sf",
+   "type": "subflow",
+   "name": "SF",
+   "info": "",
+   "in": [
+    {
+     "x": 50,
+     "y": 30,
+     "wires": [
+      {
+       "id": "sf-d"
+      }
+     ]
+    }
+   ],
+   "out": [
+    {
+     "x": 300,
+     "y": 30,
+     "wires": [
+      {
+       "id": "sf-d",
+       "port": 0
+      }
+     ]
+    }
+   ],
+   "env": []
+  },
+  {
+   "z": "sf",
+   "x": 210,
+   "y": 80,
+   "id": "sf-d",
+   "type": "delay",
+   "pauseType": "delay",
+   "timeout": "300",
+   "timeoutUnits": "milliseconds",
+   "drop": false,
+   "outputs": 1,
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "i1",
+   "type": "subflow:sf",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "i1",
+   "msg": {
+    "payload": "rewired"
+   }
+  },
+  {
+   "deploy": [
+    {
+     "id": "t1",
+     "type": "tab",
+     "label": "Flow 1",
+     "env": []
+    },
+    {
+     "id": "sf",
+     "type": "subflow",
+     "name": "SF",
+     "info": "",
+     "in": [
+      {
+       "x": 50,
+       "y": 30,
+       "wires": [
+        {
+         "id": "sf-d"
+        }
+       ]
+      }
+     ],
+     "out": [
+      {
+       "x": 300,
+       "y": 30,
+       "wires": [
+        {
+         "id": "sf-d",
+         "port": 0
+        }
+       ]
+      }
+     ],
+     "env": []
+    },
+    {
+     "z": "sf",
+     "x": 210,
+     "y": 80,
+     "id": "sf-d",
+     "type": "delay",
+     "pauseType": "delay",
+     "timeout": "300",
+     "timeoutUnits": "milliseconds",
+     "drop": false,
+     "outputs": 1,
+     "wires": [
+      []
+     ]
+    },
+    {
+     "z": "t1",
+     "x": 220,
+     "y": 120,
+     "id": "i1",
+     "type": "subflow:sf",
+     "wires": [
+      [
+       "h2"
+      ]
+     ]
+    },
+    {
+     "z": "t1",
+     "x": 230,
+     "y": 160,
+     "id": "h1",
+     "type": "helper",
+     "wires": []
+    },
+    {
+     "z": "t1",
+     "x": 240,
+     "y": 200,
+     "id": "h2",
+     "type": "helper",
+     "wires": []
+    }
+   ],
+   "deployType": "nodes"
+  }
+ ],
+ "timeoutMs": 800
+}

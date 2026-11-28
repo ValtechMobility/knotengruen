@@ -1,0 +1,94 @@
+{
+ "name": "corpus: nodered-examples/function/change/02 - Set any property value",
+ "source": "conformance/corpus/nodered-examples/function/change/02 - Set any property value.json",
+ "flow": [
+  {
+   "id": "26e7643f.13ebcc",
+   "type": "comment",
+   "z": "f4cb1920.4d58c8",
+   "name": "Set any property value",
+   "info": "Change node can set value to any message property.",
+   "x": 160,
+   "y": 60,
+   "wires": []
+  },
+  {
+   "id": "4da2494d.9aff68",
+   "type": "inject",
+   "z": "f4cb1920.4d58c8",
+   "name": "",
+   "props": [
+    {
+     "p": "payload"
+    },
+    {
+     "p": "topic",
+     "vt": "str"
+    }
+   ],
+   "repeat": "",
+   "crontab": "",
+   "once": false,
+   "onceDelay": 0.1,
+   "topic": "",
+   "payload": "1700000000000",
+   "payloadType": "num",
+   "x": 180,
+   "y": 120,
+   "wires": [
+    [
+     "5111e689.62e838"
+    ]
+   ]
+  },
+  {
+   "id": "58ea5868.0596e8",
+   "type": "helper",
+   "z": "f4cb1920.4d58c8",
+   "x": 530,
+   "y": 120,
+   "wires": []
+  },
+  {
+   "id": "5111e689.62e838",
+   "type": "change",
+   "z": "f4cb1920.4d58c8",
+   "name": "set payload & topic",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "Hello, World!",
+     "tot": "str"
+    },
+    {
+     "t": "set",
+     "p": "topic",
+     "pt": "msg",
+     "to": "Title",
+     "tot": "str"
+    }
+   ],
+   "action": "",
+   "property": "",
+   "from": "",
+   "to": "",
+   "reg": false,
+   "x": 360,
+   "y": 120,
+   "wires": [
+    [
+     "58ea5868.0596e8"
+    ]
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "receive": "4da2494d.9aff68",
+   "msg": {}
+  }
+ ],
+ "timeoutMs": 300
+}

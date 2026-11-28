@@ -1,0 +1,152 @@
+# The full repository gate of CONTRIBUTING.md#gate as a matrix of independent jobs, each sized for a hosted runner
+# (Gradle with -Pkotlin.incremental=false --max-workers=2). publish.yml calls it (workflow_call) before publishing.
+# No secrets, no publishing, read-only contents permission. Not covered: the Android emulator device check of the
+# samples.
+name: gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  # a new push to a pull request supersedes its running gate; main and publish runs are never cancelled
+  # (github.workflow is the caller's name under workflow_call, so publish runs get their own group)
+  group: gate-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  gate:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - name: libraries batch 1
+            run: >-
+              ./gradlew $FLAGS
+              :core-model:check :core-model:koverVerify
+              :core-runtime:check :core-runtime:koverVerify
+              :core-runtime-messages:check :core-runtime-messages:koverVerify
+              :mustache:check :mustache:koverVerify
+              :testkit:check :testkit:koverVerify
+              :runtime-embed:check :runtime-embed:koverVerify
+              :runtime-embed-testing:check :runtime-embed-testing:koverVerify
+          - name: libraries batch 2
+            run: >-
+              ./gradlew $FLAGS
+              :nodes-host:check :nodes-host:koverVerify
+              :nodes-extra:check :nodes-extra:koverVerify
+              :nodes-contrib:check :nodes-contrib:koverVerify
+              :nodes-common:check :nodes-common:koverVerify
+              :nodes-function:check :nodes-function:koverVerify
+              :nodes-sequence:check :nodes-sequence:koverVerify
+          - name: libraries batch 3
+            run: >-
+              ./gradlew $FLAGS
+              :nodes-network:check :nodes-network:koverVerify
+              :admin-api:check :admin-api:koverVerify
+              :admin-embed:check :admin-embed:koverVerify
+          - name: messages and editor modules
+            run: >-
+              ./gradlew $FLAGS
+              :nodes-host-messages:check :nodes-extra-messages:check :nodes-contrib-messages:check
+              :nodes-host-editor:check :nodes-extra-editor:check :nodes-contrib-editor:check
+          - name: conformance and acceptance
+            run: >-
+              ./gradlew $FLAGS
+              :conformance-tests:check :conformance-tests:koverVerify :acceptance-tests:check
+          - name: host runtime, samples, artifact checks
+            run: >-
+              ./gradlew $FLAGS
+              :host-node-runtime:check :samples:android-demo:assembleDebug :samples:android-service:assembleDebug
+              :samples:android-service:assembleMinified
+              runtimeArtifactsCheck legalFilesCheck noKtorRuntimeCheck skippedTestsInventoryCheck classFileVersionCheck
+          - name: licence inventory
+            run: ./gradlew $FLAGS licenceInventoryCheck --no-configuration-cache
+          - name: compat consumer check
+            run: ./gradlew $FLAGS compatConsumerCheck   # needs network access
+          - name: coverage by level
+            run: ./gradlew $FLAGS coverageByLevel
+            report: true
+          - name: publication check
+            run: tools/publishing/publication-check.sh $FLAGS   # signed publications, throwaway key (gpg)
+          - name: public readiness check
+            run: ./gradlew $FLAGS publicReadinessCheck
+    env:
+      FLAGS: -Pkotlin.incremental=false --max-workers=2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      # D59: Gradle 8.4 runs on JDK 11..20, so JAVA_HOME is 17 (setup-java exports the last listed version). The
+      # libraries compile with a JDK 21 toolchain (jvmToolchain(21), -Xjdk-release=1.8: Java 8 bytecode) and the
+      # Android apps with 17; both are made visible to Gradle's toolchain detection (no toolchain download).
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            17
+
+      # Node.js 18 or newer (host-node-runtime, the reference runtime of the tests).
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      # Gradle caches (dependencies, wrapper, build cache): written only by runs on main, read elsewhere (the
+      # action's default), so pull requests cannot change what later runs on main use.
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Gradle properties and Android SDK
+        run: |
+          mkdir -p "$HOME/.gradle"
+          echo "org.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_17_X64" >> "$HOME/.gradle/gradle.properties"
+          # ubuntu runners ship an Android SDK (ANDROID_HOME); local.properties is not tracked.
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+
+      # The tests of every batch (library modules, conformance, acceptance, admin, coverage) read the Node-RED 5.0.8
+      # packages in tools/reference/node_modules (declared as test inputs), so every job installs them.
+      - name: Install the reference runtime packages
+        run: npm ci
+        working-directory: tools/reference
+
+      # Gate policy (as in the local gate): a failing batch is retried once before it counts as failed; the retry re-runs
+      # only the failed tasks and is reported as a warning, so flaky tests stay visible.
+      - name: Run
+        run: |
+          if ! ${{ matrix.run }}; then
+            echo "::warning title=${{ matrix.name }}::failed once, retrying (see the first attempt's log above)"
+            ${{ matrix.run }}
+          fi
+
+      - name: Upload test reports (on failure)
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-reports-${{ strategy.job-index }}
+          path: |
+            **/build/reports/tests/
+            **/build/test-results/
+            conformance-tests/build/http-test-server/server.log
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload coverage report
+        if: ${{ matrix.report }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-by-level
+          path: build/reports/coverage/
+          if-no-files-found: error

@@ -1,0 +1,68 @@
+{
+ "name": "gap: delay: per-topic fair queue releasing one message per interval",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "d",
+   "type": "delay",
+   "pauseType": "queue",
+   "rate": "1",
+   "nbRateUnits": "0.1",
+   "rateUnits": "second",
+   "drop": false,
+   "outputs": 1,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "d",
+   "msg": {
+    "topic": "a",
+    "payload": 1
+   }
+  },
+  {
+   "receive": "d",
+   "msg": {
+    "topic": "b",
+    "payload": 2
+   }
+  },
+  {
+   "receive": "d",
+   "msg": {
+    "topic": "a",
+    "payload": 3
+   }
+  },
+  {
+   "receive": "d",
+   "msg": {
+    "topic": "c",
+    "payload": 4
+   }
+  }
+ ],
+ "timeoutMs": 600
+}

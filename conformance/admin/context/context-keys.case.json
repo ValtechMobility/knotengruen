@@ -1,0 +1,187 @@
+{
+ "name": "Context Data sidebar: keysOnly of every value type, invalid keys, unknown scopes",
+ "settings": {
+  "contextStorage": {
+   "default": {
+    "module": "memory"
+   },
+   "other": {
+    "module": "memory"
+   }
+  }
+ },
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "disabled": false,
+   "info": "",
+   "env": []
+  },
+  {
+   "id": "i1",
+   "type": "inject",
+   "z": "t1",
+   "name": "",
+   "props": [
+    {
+     "p": "payload"
+    }
+   ],
+   "repeat": "",
+   "crontab": "",
+   "once": true,
+   "onceDelay": 0.1,
+   "topic": "",
+   "payload": "",
+   "payloadType": "str",
+   "x": 100,
+   "y": 80,
+   "wires": [
+    [
+     "f1"
+    ]
+   ]
+  },
+  {
+   "id": "f1",
+   "type": "change",
+   "z": "t1",
+   "name": "",
+   "rules": [
+    {
+     "t": "set",
+     "p": "arr",
+     "pt": "flow",
+     "to": "[1,2]",
+     "tot": "json"
+    },
+    {
+     "t": "set",
+     "p": "nul",
+     "pt": "flow",
+     "to": "null",
+     "tot": "json"
+    },
+    {
+     "t": "set",
+     "p": "str",
+     "pt": "flow",
+     "to": "s",
+     "tot": "str"
+    },
+    {
+     "t": "set",
+     "p": "obj",
+     "pt": "flow",
+     "to": "{\"a\":1,\"b\":[1,2],\"c\":{\"d\":1},\"e\":\"x\"}",
+     "tot": "json"
+    },
+    {
+     "t": "set",
+     "p": "buf",
+     "pt": "flow",
+     "to": "[1,2,3]",
+     "tot": "bin"
+    },
+    {
+     "t": "set",
+     "p": "#:(other)::gs",
+     "pt": "global",
+     "to": "x",
+     "tot": "str"
+    },
+    {
+     "t": "set",
+     "p": "#:(other)::gn",
+     "pt": "global",
+     "to": "5",
+     "tot": "num"
+    },
+    {
+     "t": "set",
+     "p": "#:(other)::gb",
+     "pt": "global",
+     "to": "true",
+     "tot": "bool"
+    },
+    {
+     "t": "set",
+     "p": "#:(other)::go",
+     "pt": "global",
+     "to": "{\"k\":1}",
+     "tot": "json"
+    },
+    {
+     "t": "set",
+     "p": "#:(other)::gf",
+     "pt": "global",
+     "to": "changed",
+     "tot": "str"
+    }
+   ],
+   "x": 300,
+   "y": 80,
+   "wires": [
+    []
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "waitMs": 700
+  },
+  {
+   "request": "GET /context/flow/t1?keysOnly"
+  },
+  {
+   "request": "GET /context/flow/t1/arr?keysOnly"
+  },
+  {
+   "request": "GET /context/flow/t1/nul?keysOnly"
+  },
+  {
+   "request": "GET /context/flow/t1/str?keysOnly"
+  },
+  {
+   "request": "GET /context/flow/t1/obj?keysOnly"
+  },
+  {
+   "request": "GET /context/flow/t1/buf?keysOnly"
+  },
+  {
+   "request": "GET /context/flow/t1/nope?keysOnly"
+  },
+  {
+   "request": "GET /context/global?store=other"
+  },
+  {
+   "request": "GET /context/global"
+  },
+  {
+   "request": "GET /context/global?keysOnly"
+  },
+  {
+   "request": "GET /context/global?store=other&keysOnly"
+  },
+  {
+   "request": "GET /context/global/gs?store=other"
+  },
+  {
+   "request": "GET /context/global/a["
+  },
+  {
+   "request": "DELETE /context/global/a["
+  },
+  {
+   "request": "GET /context/flow/t1/obj.c"
+  },
+  {
+   "request": "GET /context/flow"
+  },
+  {
+   "request": "DELETE /context/flow/t1"
+  }
+ ]
+}

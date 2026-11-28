@@ -1,0 +1,100 @@
+{
+ "name": "corpus: nodered-examples/function/change/04 - Set value from env var",
+ "source": "conformance/corpus/nodered-examples/function/change/04 - Set value from env var.json",
+ "flow": [
+  {
+   "id": "e9143349.a64f7",
+   "type": "comment",
+   "z": "a32e6d69.1b13b",
+   "name": "Set value from environment variable",
+   "info": "Change node can set value from environment variable.",
+   "x": 200,
+   "y": 60,
+   "wires": []
+  },
+  {
+   "id": "a7c2725.a631f9",
+   "type": "inject",
+   "z": "a32e6d69.1b13b",
+   "name": "",
+   "props": [
+    {
+     "p": "payload"
+    },
+    {
+     "p": "topic",
+     "vt": "str"
+    }
+   ],
+   "repeat": "",
+   "crontab": "",
+   "once": false,
+   "onceDelay": 0.1,
+   "topic": "",
+   "payload": "1700000000000",
+   "payloadType": "num",
+   "x": 180,
+   "y": 120,
+   "wires": [
+    [
+     "e455c302.2f795"
+    ]
+   ]
+  },
+  {
+   "id": "6f203119.21895",
+   "type": "helper",
+   "z": "a32e6d69.1b13b",
+   "x": 530,
+   "y": 120,
+   "wires": []
+  },
+  {
+   "id": "e455c302.2f795",
+   "type": "change",
+   "z": "a32e6d69.1b13b",
+   "name": "set env var",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "HOME",
+     "tot": "env"
+    }
+   ],
+   "action": "",
+   "property": "",
+   "from": "",
+   "to": "",
+   "reg": false,
+   "x": 340,
+   "y": 120,
+   "wires": [
+    [
+     "6f203119.21895"
+    ]
+   ]
+  },
+  {
+   "id": "a32e6d69.1b13b",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": [
+    {
+     "name": "HOME",
+     "value": "/home/nodered",
+     "type": "str"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "receive": "a7c2725.a631f9",
+   "msg": {}
+  }
+ ],
+ "timeoutMs": 300,
+ "note": "tab added with env HOME so the golden does not depend on the machine"
+}

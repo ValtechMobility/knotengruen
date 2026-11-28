@@ -1,0 +1,145 @@
+{
+ "name": "gap: rbe: narrowband/narrowbandEq with and without start value",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "f",
+   "type": "rbe",
+   "func": "narrowband",
+   "gap": "2",
+   "start": "",
+   "inout": "out",
+   "septopics": true,
+   "property": "payload",
+   "topi": "topic",
+   "wires": [
+    [
+     "h1",
+     "fb",
+     "fc"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "fb",
+   "type": "rbe",
+   "func": "narrowbandEq",
+   "gap": "2",
+   "start": "10",
+   "inout": "out",
+   "septopics": true,
+   "property": "payload",
+   "topi": "topic",
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "fc",
+   "type": "rbe",
+   "func": "narrowband",
+   "gap": "50%",
+   "start": "10",
+   "inout": "in",
+   "septopics": true,
+   "property": "payload",
+   "topi": "topic",
+   "wires": [
+    [
+     "h3"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h3",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "f",
+   "msg": {
+    "payload": 10
+   }
+  },
+  {
+   "receive": "f",
+   "msg": {
+    "payload": 11
+   }
+  },
+  {
+   "receive": "f",
+   "msg": {
+    "payload": 12
+   }
+  },
+  {
+   "receive": "f",
+   "msg": {
+    "payload": 15
+   }
+  },
+  {
+   "receive": "f",
+   "msg": {
+    "payload": 9
+   }
+  },
+  {
+   "receive": "f",
+   "msg": {
+    "payload": 8
+   }
+  },
+  {
+   "receive": "f",
+   "msg": {
+    "payload": 14.9
+   }
+  },
+  {
+   "receive": "f",
+   "msg": {
+    "payload": 16
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

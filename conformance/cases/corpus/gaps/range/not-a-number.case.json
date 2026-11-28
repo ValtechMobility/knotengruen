@@ -1,0 +1,77 @@
+{
+ "name": "gap: range: non-numeric payload is only logged (no error, no output)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "rg",
+   "type": "range",
+   "minin": "0",
+   "maxin": "1",
+   "minout": "0",
+   "maxout": "10",
+   "action": "scale",
+   "round": false,
+   "property": "payload",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "c1",
+   "type": "catch",
+   "scope": [
+    "rg"
+   ],
+   "uncaught": false,
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "rg",
+   "msg": {
+    "payload": "abc"
+   }
+  },
+  {
+   "receive": "rg",
+   "msg": {
+    "payload": 0.5
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

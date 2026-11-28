@@ -1,0 +1,361 @@
+{
+ "name": "template: partials, msg.template, JSON escaping, lookups, unknown fieldType, bad templates",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": [
+    {
+     "name": "TPL_ENV",
+     "value": "envValue",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 1120,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "mustache",
+   "template": "a{{>partial}}b",
+   "output": "str",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "q1",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 1160,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "mustache",
+   "template": "{{#payload}}{{>p}}{{/payload}}x",
+   "output": "str",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 1200,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "mustache",
+   "template": "",
+   "output": "str",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 1240,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "mustache",
+   "template": "",
+   "output": "str",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 1280,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "mustache",
+   "template": "",
+   "output": "str",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 1320,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "mustache",
+   "template": "{\"s\":\"{{payload}}\",\"n\":\"{{#arr}}{{.}}{{/arr}}\",\"t\":\"{{{topic}}}\"}",
+   "output": "json",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 1360,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "mustache",
+   "template": "# Price List of {{topic}}\n\n{{! outputs list of prices }}\n{{#payload}}\n- {{name}}: {{price}}\n{{/payload}}\n",
+   "output": "str",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "q7",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 1400,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "mustache",
+   "template": "{{flow.x}}|{{env.TPL_ENV}}|{{global.missing}}|{{nope}}|{{payload.length}}|{{=<% %>=}}<% topic %>",
+   "output": "str",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 1440,
+   "name": "",
+   "field": "payload",
+   "fieldType": "env",
+   "format": "handlebars",
+   "syntax": "mustache",
+   "template": "{{payload}}",
+   "output": "str",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "q9",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 1480,
+   "name": "",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "mustache",
+   "template": "unclosed {{payload",
+   "output": "str",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "q10",
+   "type": "template",
+   "z": "t1",
+   "x": 200,
+   "y": 1520,
+   "name": "",
+   "field": "a.b[0].c",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "mustache",
+   "template": "x",
+   "output": "str",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "id": "h1",
+   "type": "helper",
+   "z": "t1",
+   "x": 600,
+   "y": 40,
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "q0",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "q1",
+   "msg": {
+    "payload": [
+     1
+    ]
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "q2",
+   "msg": {
+    "payload": 1,
+    "template": 5
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "q3",
+   "msg": {
+    "payload": 1,
+    "template": false
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "q4",
+   "msg": {
+    "payload": "p",
+    "topic": "t",
+    "template": "{{topic}}-{{payload}}"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "q5",
+   "msg": {
+    "payload": "line\t1\nline\\2\r\n\b\f",
+    "arr": [
+     "a\nb",
+     "c"
+    ],
+    "topic": "x\ty"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "q6",
+   "msg": {
+    "topic": "Fruits",
+    "payload": [
+     {
+      "name": "apple",
+      "price": 100
+     },
+     {
+      "name": "orange",
+      "price": 80
+     }
+    ]
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "q7",
+   "msg": {
+    "flow": {
+     "x": "fromMsg"
+    },
+    "payload": "abc",
+    "topic": "T"
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "q8",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "q9",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "waitMs": 10
+  },
+  {
+   "receive": "q10",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "waitMs": 10
+  }
+ ],
+ "timeoutMs": 1000
+}

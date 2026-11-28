@@ -1,0 +1,42 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "objobj",
+        "obj": {
+          "a": 1
+        }
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "payload": "see [example|joe|joe@example|$|see |$3] and [test|amy|amy@test|$|see joe@example and |$3]",
+        "topic": "a.c! abc a.c!"
+      }
+    },
+    {
+      "node": "h4",
+      "msg": {
+        "payload": {
+          "inner": "v"
+        },
+        "buf": {
+          "type": "Buffer",
+          "data": [
+            1,
+            0,
+            255
+          ]
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "c1",
+      "error": "Error: change.errors.invalid-from"
+    }
+  ]
+}

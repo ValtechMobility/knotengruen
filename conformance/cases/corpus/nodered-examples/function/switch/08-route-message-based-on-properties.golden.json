@@ -1,0 +1,26 @@
+{
+  "messages": [
+    {
+      "node": "50651c06.281524",
+      "msg": {
+        "payload": 27,
+        "topic": "temperature"
+      }
+    },
+    {
+      "node": "2786389.31cc5c8",
+      "msg": {
+        "payload": 45,
+        "topic": "humidity"
+      }
+    },
+    {
+      "node": "e4db256d.a80ca8",
+      "msg": {
+        "payload": 1001,
+        "topic": "pressure"
+      }
+    }
+  ],
+  "errors": []
+}

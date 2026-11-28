@@ -1,0 +1,17 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "fan"
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": "fan"
+      }
+    }
+  ],
+  "errors": []
+}

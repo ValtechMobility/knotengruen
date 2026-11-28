@@ -1,0 +1,54 @@
+{
+ "name": "gap: trigger: msg.delay overrides the duration",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "t",
+   "type": "trigger",
+   "op1": "1",
+   "op1type": "num",
+   "op2": "0",
+   "op2type": "num",
+   "duration": "1",
+   "extend": false,
+   "overrideDelay": true,
+   "units": "hr",
+   "reset": "",
+   "bytopic": "all",
+   "topic": "topic",
+   "outputs": 1,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "t",
+   "msg": {
+    "payload": "go",
+    "delay": 60
+   }
+  }
+ ],
+ "expectCount": 2,
+ "timeoutMs": 600
+}

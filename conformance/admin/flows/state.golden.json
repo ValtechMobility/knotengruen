@@ -1,0 +1,179 @@
+{
+ "rulesApplied": [
+  "comms-topic-order",
+  "runtime-instance-id",
+  "settings-examples-library",
+  "settings-of-unported-nodes"
+ ],
+ "steps": [
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "httpNodeRoot": "/",
+    "version": "5.0.8",
+    "context": {
+     "default": "memory",
+     "stores": [
+      "memory"
+     ]
+    },
+    "codeEditor": {
+     "lib": "monaco",
+     "options": {}
+    },
+    "markdownEditor": {
+     "mermaid": {
+      "enabled": true
+     }
+    },
+    "libraries": [
+     {
+      "id": "local",
+      "label": "editor:library.types.local",
+      "user": false,
+      "icon": "font-awesome/fa-hdd-o"
+     }
+    ],
+    "flowFilePretty": true,
+    "externalModules": {
+     "palette": {
+      "allowInstall": false,
+      "allowUpload": false
+     }
+    },
+    "flowEncryptionType": "disabled",
+    "diagnostics": {
+     "enabled": false,
+     "ui": false
+    },
+    "runtimeState": {
+     "enabled": true,
+     "ui": true
+    },
+    "editorTheme": {
+     "palette": {},
+     "projects": {
+      "enabled": false,
+      "workflow": {
+       "mode": "manual"
+      }
+     },
+     "multiplayer": {
+      "enabled": false
+     },
+     "languages": [
+      "de",
+      "en-US",
+      "es-ES",
+      "fr",
+      "ja",
+      "ko",
+      "pt-BR",
+      "ru",
+      "zh-CN",
+      "zh-TW"
+     ]
+    }
+   }
+  },
+  {
+   "comms": [
+    {
+     "topic": "notification/runtime-state",
+     "data": {
+      "state": "start"
+     }
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "state": "start"
+   },
+   "comms": []
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "state": "stop"
+   },
+   "comms": [
+    {
+     "topic": "notification/runtime-state",
+     "data": {
+      "state": "stop"
+     }
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "state": "stop"
+   },
+   "comms": []
+  },
+  {
+   "status": 400,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "code": "invalid_run_state",
+    "message": "Cannot change flows runtime state to 'nope'}"
+   },
+   "comms": []
+  },
+  {
+   "status": 400,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "code": "invalid_run_state",
+    "message": "Cannot change flows runtime state to ''}"
+   },
+   "comms": []
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "state": "start"
+   },
+   "comms": [
+    {
+     "topic": "notification/runtime-state",
+     "data": {
+      "state": "start"
+     }
+    },
+    {
+     "topic": "status/d1",
+     "data": {
+      "fill": "grey",
+      "shape": "ring"
+     }
+    },
+    {
+     "topic": "status/d1",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "state": "start"
+   },
+   "comms": []
+  },
+  {
+   "json": {
+    "runtimeFlowState": "start"
+   }
+  }
+ ]
+}

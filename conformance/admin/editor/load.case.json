@@ -1,0 +1,162 @@
+{
+ "name": "editor start-up: the requests the stock editor makes on load",
+ "flow": [],
+ "steps": [
+  {
+   "request": "GET /"
+  },
+  {
+   "request": "GET /theme"
+  },
+  {
+   "request": "GET /auth/login"
+  },
+  {
+   "request": "GET /settings",
+   "headers": {
+    "Accept": "application/json",
+    "Node-RED-API-Version": "v2"
+   }
+  },
+  {
+   "request": "GET /locales/editor?lng=en-US"
+  },
+  {
+   "request": "GET /locales/node-red?lng=en-US"
+  },
+  {
+   "request": "GET /locales/jsonata?lng=en-US"
+  },
+  {
+   "request": "GET /locales/infotips?lng=en-US"
+  },
+  {
+   "request": "GET /locales/editor?lng=de"
+  },
+  {
+   "request": "GET /locales/editor?lng=de-DE"
+  },
+  {
+   "request": "GET /locales/editor?lng=e_x"
+  },
+  {
+   "request": "GET /locales/editor"
+  },
+  {
+   "request": "GET /locales/nope?lng=en-US"
+  },
+  {
+   "request": "GET /locales/node-red-contrib-counter/counter?lng=en-US"
+  },
+  {
+   "request": "GET /plugins",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "GET /plugins",
+   "headers": {
+    "Accept": "text/html"
+   }
+  },
+  {
+   "request": "GET /plugins/messages?lng=en-US",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "GET /nodes",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "GET /nodes",
+   "headers": {
+    "Accept": "text/html",
+    "Accept-Language": "en-US"
+   }
+  },
+  {
+   "request": "GET /nodes/messages?lng=en-US",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "GET /icons",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "GET /flows",
+   "headers": {
+    "Accept": "application/json",
+    "Node-RED-API-Version": "v2"
+   }
+  },
+  {
+   "request": "GET /settings/user",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "GET /red/red.min.js"
+  },
+  {
+   "request": "GET /red/keymap.json"
+  },
+  {
+   "request": "GET /red/style.min.css"
+  },
+  {
+   "request": "GET /vendor/vendor.js"
+  },
+  {
+   "request": "GET /red/images/node-red-icon.svg"
+  },
+  {
+   "request": "GET /favicon.ico"
+  },
+  {
+   "request": "GET /icons/node-red/inject.svg"
+  },
+  {
+   "request": "GET /icons/node-red/nope.svg"
+  },
+  {
+   "request": "GET /icons/node-red-contrib-counter/counter.png"
+  },
+  {
+   "request": "GET /icons/font-awesome/fa-hdd-o"
+  },
+  {
+   "request": "GET /icons/@scope/module/inject.svg"
+  },
+  {
+   "request": "GET /debug/view/view.html"
+  },
+  {
+   "request": "GET /debug/view/debug-utils.js"
+  },
+  {
+   "request": "GET /debug/view/nope.js"
+  },
+  {
+   "request": "GET /resources/node-red-contrib-counter/x.js"
+  },
+  {
+   "request": "PUT /settings"
+  },
+  {
+   "request": "GET /locales/editor.json?lng=fr"
+  },
+  {
+   "request": "GET /nope.html"
+  }
+ ]
+}

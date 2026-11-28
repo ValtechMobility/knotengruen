@@ -1,0 +1,94 @@
+{
+ "name": "gap: template: sections, inverted sections, context and env lookups",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": [
+    {
+     "name": "TPL_ENV",
+     "value": "envValue",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "ctx",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "name",
+     "pt": "flow",
+     "to": "flowName",
+     "tot": "str"
+    },
+    {
+     "t": "set",
+     "p": "name",
+     "pt": "global",
+     "to": "globalName",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "t1n",
+   "type": "template",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "handlebars",
+   "syntax": "mustache",
+   "template": "{{#items}}[{{.}}]{{/items}}{{^none}}empty{{/none}} {{flow.name}} {{global.name}} {{env.TPL_ENV}} {{obj.a.b}}",
+   "output": "str",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "ctx",
+   "msg": {}
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "t1n",
+   "msg": {
+    "items": [
+     1,
+     "two",
+     3
+    ],
+    "obj": {
+     "a": {
+      "b": "deep"
+     }
+    }
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

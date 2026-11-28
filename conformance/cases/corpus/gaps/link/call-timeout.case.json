@@ -1,0 +1,78 @@
+{
+ "name": "gap: link: link call times out when nothing returns (error caught)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "lc",
+   "type": "link call",
+   "links": [
+    "li"
+   ],
+   "linkType": "static",
+   "timeout": "0.1",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "li",
+   "type": "link in",
+   "links": [],
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "c1",
+   "type": "catch",
+   "scope": null,
+   "uncaught": false,
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "lc",
+   "msg": {
+    "payload": "lost"
+   }
+  }
+ ],
+ "timeoutMs": 600
+}

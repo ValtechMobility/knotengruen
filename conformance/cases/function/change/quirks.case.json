@@ -1,0 +1,17 @@
+{
+  "name": "change: invalid from type reports and continues; context change mismatch drops; regex replacement patterns; missing parent skips rule",
+  "flow": [
+    {"id":"c1","type":"change","rules":[{"t":"change","p":"payload","pt":"msg","from":"obj","fromt":"msg","to":"x","tot":"str"}],"wires":[["h1"]]},
+    {"id":"c2","type":"change","z":"t1","rules":[{"t":"set","p":"n","pt":"flow","to":"5","tot":"num"},{"t":"change","p":"n","pt":"flow","from":"6","fromt":"num","to":"y","tot":"str"}],"wires":[["h2"]]},
+    {"id":"c3","type":"change","rules":[{"t":"change","p":"payload","pt":"msg","from":"(\\w+)@(\\w+)","fromt":"re","to":"[$2|$1|$&|$$|$`|$3]","tot":"str"},{"t":"set","p":"copy","pt":"msg","to":"a.b.c","tot":"msg"},{"t":"change","p":"topic","pt":"msg","from":"a.c","fromt":"str","to":"$&!","tot":"str"}],"wires":[["h3"]]},
+    {"id":"c4","type":"change","rules":[{"t":"move","p":"payload","pt":"msg","to":"payload.inner","tot":"msg"},{"t":"set","p":"buf","pt":"msg","to":"[1,256,-1]","tot":"bin"}],"wires":[["h4"]]},
+    {"id":"h1","type":"helper"},{"id":"h2","type":"helper","z":"t1"},{"id":"h3","type":"helper"},{"id":"h4","type":"helper"}
+  ],
+  "steps": [
+    {"receive":"c1","msg":{"payload":"objobj","obj":{"a":1}}},
+    {"receive":"c2","msg":{"payload":1}},
+    {"receive":"c3","msg":{"payload":"see joe@example and amy@test","topic":"a.c abc a.c"}},
+    {"receive":"c4","msg":{"payload":"v"}}
+  ],
+  "timeoutMs": 300
+}

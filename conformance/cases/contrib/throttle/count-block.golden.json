@@ -1,0 +1,83 @@
+{
+  "messages": [
+    {
+      "node": "out",
+      "msg": {
+        "payload": 1,
+        "n": "cnt"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 4,
+        "n": "cnt"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 7,
+        "n": "cnt"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 1,
+        "n": "cnt1"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 2,
+        "n": "cnt1"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 1,
+        "n": "cnt15"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 3,
+        "n": "cnt15"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 1,
+        "n": "blk",
+        "reset": true
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 2,
+        "n": "blk"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 6,
+        "n": "blk"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 7,
+        "n": "blk"
+      }
+    }
+  ],
+  "errors": []
+}

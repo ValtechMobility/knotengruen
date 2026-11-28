@@ -1,0 +1,26 @@
+{
+  "messages": [
+    {
+      "node": "10fcbed4.9c8d71",
+      "msg": {
+        "payload": 0,
+        "topic": ""
+      }
+    },
+    {
+      "node": "10fcbed4.9c8d71",
+      "msg": {
+        "payload": 9,
+        "topic": ""
+      }
+    },
+    {
+      "node": "10fcbed4.9c8d71",
+      "msg": {
+        "payload": 90,
+        "topic": ""
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,80 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "status": {
+          "fill": "grey",
+          "shape": "dot",
+          "text": "a topic that is longer than thir...",
+          "source": {
+            "id": "dm",
+            "type": "debug",
+            "name": "topic"
+          }
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "status": {
+          "fill": "green",
+          "shape": "dot",
+          "text": "from object",
+          "source": {
+            "id": "do",
+            "type": "debug",
+            "name": "auto"
+          }
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "status": {
+          "fill": "red",
+          "shape": "dot",
+          "text": "boom",
+          "source": {
+            "id": "do",
+            "type": "debug",
+            "name": "auto"
+          }
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "status": {
+          "fill": "yellow",
+          "shape": "ring",
+          "text": "from msg.status",
+          "source": {
+            "id": "do",
+            "type": "debug",
+            "name": "auto"
+          }
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "status": {
+          "fill": "blue",
+          "shape": "ring",
+          "text": "2",
+          "source": {
+            "id": "dc",
+            "type": "debug",
+            "name": "count"
+          }
+        }
+      }
+    }
+  ],
+  "errors": []
+}

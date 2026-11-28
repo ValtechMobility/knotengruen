@@ -1,0 +1,277 @@
+{
+ "rulesApplied": [
+  "comms-topic-order",
+  "debug-msgid"
+ ],
+ "steps": [
+  {
+   "comms": [
+    {
+     "topic": "notification/runtime-deploy",
+     "data": {
+      "revision": "1adb3aa48c2f2ad8e76e3eeae5e10b1edb146d8ed34f8d25bcf80db83feb616f"
+     }
+    }
+   ]
+  },
+  {
+   "comms": [
+    {
+     "topic": "notification/runtime-deploy",
+     "data": {
+      "revision": "1adb3aa48c2f2ad8e76e3eeae5e10b1edb146d8ed34f8d25bcf80db83feb616f"
+     }
+    },
+    {
+     "topic": "notification/runtime-state",
+     "data": {
+      "state": "start"
+     }
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "contentType": "text/plain; charset=utf-8",
+   "text": "OK",
+   "comms": [
+    {
+     "topic": "debug",
+     "data": {
+      "id": "d1",
+      "z": "t1",
+      "path": "t1",
+      "name": "out",
+      "topic": "t",
+      "property": "payload",
+      "msg": "hello",
+      "format": "string[5]"
+     }
+    },
+    {
+     "topic": "debug",
+     "data": {
+      "id": "d2",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "topic": "t",
+      "msg": {
+       "payload": "hello",
+       "topic": "t"
+      },
+      "format": "Object"
+     }
+    },
+    {
+     "topic": "status/d1",
+     "data": {
+      "text": "hello",
+      "fill": "grey",
+      "shape": "dot"
+     }
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "contentType": "text/plain; charset=utf-8",
+   "text": "OK",
+   "comms": [
+    {
+     "topic": "debug",
+     "data": {
+      "id": "d1",
+      "z": "t1",
+      "path": "t1",
+      "name": "out",
+      "property": "payload",
+      "msg": "custom",
+      "format": "string[6]"
+     }
+    },
+    {
+     "topic": "debug",
+     "data": {
+      "id": "d2",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "msg": {
+       "payload": "custom"
+      },
+      "format": "Object"
+     }
+    },
+    {
+     "topic": "status/d1",
+     "data": {
+      "text": "custom",
+      "fill": "grey",
+      "shape": "dot"
+     }
+    }
+   ]
+  },
+  {
+   "status": 404,
+   "contentType": "text/plain; charset=utf-8",
+   "text": "Not Found",
+   "comms": []
+  },
+  {
+   "status": 201,
+   "contentType": "text/plain; charset=utf-8",
+   "text": "Created",
+   "comms": []
+  },
+  {
+   "status": 200,
+   "contentType": "text/plain; charset=utf-8",
+   "text": "OK",
+   "comms": [
+    {
+     "topic": "debug",
+     "data": {
+      "id": "d2",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "topic": "t",
+      "msg": {
+       "payload": "hello",
+       "topic": "t"
+      },
+      "format": "Object"
+     }
+    },
+    {
+     "topic": "status/d1",
+     "data": {
+      "text": "hello",
+      "fill": "grey",
+      "shape": "dot"
+     }
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "contentType": "text/plain; charset=utf-8",
+   "text": "OK",
+   "comms": []
+  },
+  {
+   "status": 404,
+   "contentType": "text/plain; charset=utf-8",
+   "text": "Not Found",
+   "comms": []
+  },
+  {
+   "status": 404,
+   "contentType": "text/plain; charset=utf-8",
+   "text": "Not Found",
+   "comms": []
+  },
+  {
+   "status": 201,
+   "contentType": "text/plain; charset=utf-8",
+   "text": "Created",
+   "comms": []
+  },
+  {
+   "status": 200,
+   "contentType": "text/plain; charset=utf-8",
+   "text": "OK",
+   "comms": []
+  },
+  {
+   "status": 200,
+   "contentType": "text/plain; charset=utf-8",
+   "text": "OK",
+   "comms": []
+  },
+  {
+   "status": 400,
+   "contentType": "text/plain; charset=utf-8",
+   "text": "Bad Request",
+   "comms": []
+  },
+  {
+   "status": 404,
+   "contentType": "text/plain; charset=utf-8",
+   "text": "Not Found",
+   "comms": []
+  },
+  {
+   "status": 200,
+   "contentType": "text/plain; charset=utf-8",
+   "text": "OK",
+   "comms": [
+    {
+     "topic": "debug",
+     "data": {
+      "id": "d1",
+      "z": "t1",
+      "path": "t1",
+      "name": "out",
+      "topic": "t",
+      "property": "payload",
+      "msg": "hello",
+      "format": "string[5]"
+     }
+    },
+    {
+     "topic": "debug",
+     "data": {
+      "id": "d2",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "topic": "t",
+      "msg": {
+       "payload": "hello",
+       "topic": "t"
+      },
+      "format": "Object"
+     }
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "contentType": "text/plain; charset=utf-8",
+   "text": "OK",
+   "comms": [
+    {
+     "topic": "debug",
+     "data": {
+      "id": "d1",
+      "z": "t1",
+      "path": "t1",
+      "name": "out",
+      "topic": "t",
+      "property": "payload",
+      "msg": "hello",
+      "format": "string[5]"
+     }
+    },
+    {
+     "topic": "debug",
+     "data": {
+      "id": "d2",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "topic": "t",
+      "msg": {
+       "payload": "hello",
+       "topic": "t"
+      },
+      "format": "Object"
+     }
+    }
+   ]
+  }
+ ]
+}

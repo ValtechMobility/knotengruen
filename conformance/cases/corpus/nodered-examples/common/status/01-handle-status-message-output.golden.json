@@ -1,0 +1,12 @@
+{
+  "messages": [
+    {
+      "node": "75eaadfb.bed014",
+      "msg": {
+        "payload": "Hello, World!",
+        "topic": ""
+      }
+    }
+  ],
+  "errors": []
+}

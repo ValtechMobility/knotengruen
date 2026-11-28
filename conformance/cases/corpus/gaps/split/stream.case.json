@@ -1,0 +1,59 @@
+{
+ "name": "gap: split: streaming string split keeps the remainder between messages",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "s",
+   "type": "split",
+   "splt": "\\n",
+   "spltType": "str",
+   "arraySplt": 1,
+   "arraySpltType": "len",
+   "stream": true,
+   "addname": "",
+   "property": "payload",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "s",
+   "msg": {
+    "payload": "a\nb"
+   }
+  },
+  {
+   "receive": "s",
+   "msg": {
+    "payload": "c\nd\n"
+   }
+  },
+  {
+   "receive": "s",
+   "msg": {
+    "payload": "e"
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

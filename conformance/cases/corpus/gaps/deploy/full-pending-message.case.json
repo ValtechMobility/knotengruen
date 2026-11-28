@@ -1,0 +1,143 @@
+{
+ "name": "gap: deploy: a full deploy restarts every node: the pending message is dropped",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "dl",
+   "type": "delay",
+   "pauseType": "delay",
+   "timeout": "300",
+   "timeoutUnits": "milliseconds",
+   "drop": false,
+   "outputs": 1,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "c",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "v1",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "dl",
+   "msg": {
+    "payload": "pending"
+   }
+  },
+  {
+   "deploy": [
+    {
+     "id": "t1",
+     "type": "tab",
+     "label": "Flow 1",
+     "env": []
+    },
+    {
+     "z": "t1",
+     "x": 200,
+     "y": 40,
+     "id": "dl",
+     "type": "delay",
+     "pauseType": "delay",
+     "timeout": "300",
+     "timeoutUnits": "milliseconds",
+     "drop": false,
+     "outputs": 1,
+     "wires": [
+      [
+       "h1"
+      ]
+     ]
+    },
+    {
+     "z": "t1",
+     "x": 210,
+     "y": 80,
+     "id": "c",
+     "type": "change",
+     "rules": [
+      {
+       "t": "set",
+       "p": "payload",
+       "pt": "msg",
+       "to": "v2",
+       "tot": "str"
+      }
+     ],
+     "wires": [
+      [
+       "h2"
+      ]
+     ]
+    },
+    {
+     "z": "t1",
+     "x": 220,
+     "y": 120,
+     "id": "h1",
+     "type": "helper",
+     "wires": []
+    },
+    {
+     "z": "t1",
+     "x": 230,
+     "y": 160,
+     "id": "h2",
+     "type": "helper",
+     "wires": []
+    }
+   ],
+   "deployType": "full"
+  },
+  {
+   "receive": "c",
+   "msg": {}
+  }
+ ],
+ "timeoutMs": 800
+}

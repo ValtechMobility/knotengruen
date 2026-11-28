@@ -1,0 +1,283 @@
+{
+ "name": "gap: split: split buffers by bin and str delimiter and by length, also streaming",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "b1",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "[97,0,98,99,0,100]",
+     "tot": "bin"
+    }
+   ],
+   "wires": [
+    [
+     "sb"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "sb",
+   "type": "split",
+   "splt": "[0]",
+   "spltType": "bin",
+   "arraySplt": 1,
+   "arraySpltType": "len",
+   "stream": false,
+   "addname": "",
+   "property": "payload",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "b2",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "[97,44,98,44,99]",
+     "tot": "bin"
+    }
+   ],
+   "wires": [
+    [
+     "ss"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "ss",
+   "type": "split",
+   "splt": ",",
+   "spltType": "str",
+   "arraySplt": 1,
+   "arraySpltType": "len",
+   "stream": false,
+   "addname": "",
+   "property": "payload",
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "b3",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "[1,2,3,4,5]",
+     "tot": "bin"
+    }
+   ],
+   "wires": [
+    [
+     "sl"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "sl",
+   "type": "split",
+   "splt": "2",
+   "spltType": "len",
+   "arraySplt": 1,
+   "arraySpltType": "len",
+   "stream": false,
+   "addname": "",
+   "property": "payload",
+   "wires": [
+    [
+     "h3"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "b4",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "[1,2,3]",
+     "tot": "bin"
+    }
+   ],
+   "wires": [
+    [
+     "st"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 270,
+   "y": 320,
+   "id": "st",
+   "type": "split",
+   "splt": "2",
+   "spltType": "len",
+   "arraySplt": 1,
+   "arraySpltType": "len",
+   "stream": true,
+   "addname": "",
+   "property": "payload",
+   "wires": [
+    [
+     "h4"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 280,
+   "y": 360,
+   "id": "b5",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "[97,10,98]",
+     "tot": "bin"
+    }
+   ],
+   "wires": [
+    [
+     "sd"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 290,
+   "y": 400,
+   "id": "sd",
+   "type": "split",
+   "splt": "\\n",
+   "spltType": "str",
+   "arraySplt": 1,
+   "arraySpltType": "len",
+   "stream": true,
+   "addname": "",
+   "property": "payload",
+   "wires": [
+    [
+     "h5"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 300,
+   "y": 440,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 310,
+   "y": 480,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 320,
+   "y": 520,
+   "id": "h3",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 330,
+   "y": 560,
+   "id": "h4",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 340,
+   "y": 600,
+   "id": "h5",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "b1",
+   "msg": {}
+  },
+  {
+   "receive": "b2",
+   "msg": {}
+  },
+  {
+   "receive": "b3",
+   "msg": {}
+  },
+  {
+   "receive": "b4",
+   "msg": {}
+  },
+  {
+   "receive": "b4",
+   "msg": {}
+  },
+  {
+   "receive": "b5",
+   "msg": {}
+  },
+  {
+   "receive": "b5",
+   "msg": {}
+  }
+ ],
+ "note": "parts.id values are random; compare them up to consistent renaming",
+ "timeoutMs": 500
+}

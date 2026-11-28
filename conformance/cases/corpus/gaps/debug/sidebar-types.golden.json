@@ -1,0 +1,99 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "end"
+      }
+    }
+  ],
+  "errors": [],
+  "debug": [
+    {
+      "id": "d1",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "property": "payload",
+      "msg": "text",
+      "format": "string[4]"
+    },
+    {
+      "id": "d1",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "property": "payload",
+      "msg": 1.5,
+      "format": "number"
+    },
+    {
+      "id": "d1",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "property": "payload",
+      "msg": true,
+      "format": "boolean"
+    },
+    {
+      "id": "d1",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "property": "payload",
+      "msg": "(undefined)",
+      "format": "null"
+    },
+    {
+      "id": "d1",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "property": "payload",
+      "msg": {
+        "a": {
+          "b": [
+            1,
+            "x"
+          ]
+        }
+      },
+      "format": "Object"
+    },
+    {
+      "id": "d1",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "property": "payload",
+      "msg": [
+        1,
+        "two",
+        {
+          "three": 3
+        }
+      ],
+      "format": "array[3]"
+    },
+    {
+      "id": "d1",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "topic": "no payload",
+      "property": "payload",
+      "msg": "(undefined)",
+      "format": "undefined"
+    },
+    {
+      "id": "d1",
+      "z": "t1",
+      "path": "t1",
+      "name": "",
+      "property": "payload",
+      "msg": "0102ff",
+      "format": "buffer[3]"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+ "name": "gap: join: custom join released by timeout",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "jt",
+   "type": "join",
+   "mode": "custom",
+   "build": "string",
+   "property": "payload",
+   "propertyType": "msg",
+   "key": "topic",
+   "joiner": "+",
+   "joinerType": "str",
+   "useparts": false,
+   "accumulate": false,
+   "timeout": "0.1",
+   "count": "",
+   "reduceRight": false,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "jt",
+   "msg": {
+    "payload": "a"
+   }
+  },
+  {
+   "receive": "jt",
+   "msg": {
+    "payload": "b"
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

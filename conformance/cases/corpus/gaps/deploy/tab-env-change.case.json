@@ -1,0 +1,107 @@
+{
+ "name": "gap: deploy: changing the env of a tab restarts its nodes with the new value (nodes deploy)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": [
+    {
+     "name": "X",
+     "value": "a",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "c",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "X",
+     "tot": "env"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "c",
+   "msg": {}
+  },
+  {
+   "awaitCount": 1
+  },
+  {
+   "deploy": [
+    {
+     "id": "t1",
+     "type": "tab",
+     "label": "Flow 1",
+     "env": [
+      {
+       "name": "X",
+       "value": "b",
+       "type": "str"
+      }
+     ]
+    },
+    {
+     "z": "t1",
+     "x": 200,
+     "y": 40,
+     "id": "c",
+     "type": "change",
+     "rules": [
+      {
+       "t": "set",
+       "p": "payload",
+       "pt": "msg",
+       "to": "X",
+       "tot": "env"
+      }
+     ],
+     "wires": [
+      [
+       "h1"
+      ]
+     ]
+    },
+    {
+     "z": "t1",
+     "x": 210,
+     "y": 80,
+     "id": "h1",
+     "type": "helper",
+     "wires": []
+    }
+   ],
+   "deployType": "nodes"
+  },
+  {
+   "receive": "c",
+   "msg": {}
+  }
+ ],
+ "expectCount": 2,
+ "timeoutMs": 500
+}

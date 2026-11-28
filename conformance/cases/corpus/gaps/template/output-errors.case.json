@@ -1,0 +1,92 @@
+{
+ "name": "gap: template: invalid JSON/YAML output raises an error (caught)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "tj",
+   "type": "template",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "json",
+   "syntax": "plain",
+   "template": "{not json",
+   "output": "json",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "ty",
+   "type": "template",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "yaml",
+   "syntax": "mustache",
+   "template": "a: [1, 2\nb: {{payload}}",
+   "output": "yaml",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "c1",
+   "type": "catch",
+   "scope": null,
+   "uncaught": false,
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "tj",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "receive": "ty",
+   "msg": {
+    "payload": 2
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

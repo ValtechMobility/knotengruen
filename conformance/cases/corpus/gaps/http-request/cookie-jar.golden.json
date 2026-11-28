@@ -1,0 +1,70 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "content-length": "123",
+          "connection": "close",
+          "x-node-red-request-node": "05278720"
+        },
+        "responseUrl": "http://127.0.0.1:18321/echo",
+        "payload": {
+          "method": "GET",
+          "path": "/echo",
+          "query": {},
+          "contentType": null,
+          "body": "",
+          "headers": {
+            "cookie": "valid=1; session=5; maxage=7"
+          }
+        },
+        "redirectList": [
+          {
+            "location": "/echo",
+            "cookies": {
+              "valid": {
+                "Expires": "Wed, 21 Oct 2099 07:28:00 GMT",
+                "Path": "/",
+                "value": "1"
+              },
+              "expired": {
+                "Expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+                "Path": "/",
+                "value": "2"
+              },
+              "rfc850": {
+                "Expires": "Sunday, 06-Nov-94 08:49:37 GMT",
+                "Path": "/",
+                "value": "3"
+              },
+              "maxage0": {
+                "Max-Age": "0",
+                "Path": "/",
+                "value": "4"
+              },
+              "session": {
+                "Path": "/",
+                "value": "5"
+              },
+              "future850": {
+                "Expires": "Friday, 31-Dec-99 23:59:59 GMT",
+                "Path": "/",
+                "value": "6"
+              },
+              "maxage": {
+                "Max-Age": "3600",
+                "Path": "/",
+                "value": "7"
+              }
+            }
+          }
+        ],
+        "retry": 0
+      }
+    }
+  ],
+  "errors": []
+}

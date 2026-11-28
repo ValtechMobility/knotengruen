@@ -1,0 +1,12 @@
+{
+  "name": "switch: 'eq' string rule routes matching payload to first output, checkall",
+  "flow": [
+    { "id": "sw", "type": "switch", "property": "payload", "propertyType": "msg",
+      "rules": [ { "t": "eq", "v": "a", "vt": "str" }, { "t": "else" } ], "checkall": "true", "outputs": 2,
+      "wires": [["h1"], ["h2"]] },
+    { "id": "h1", "type": "helper" },
+    { "id": "h2", "type": "helper" }
+  ],
+  "steps": [ { "receive": "sw", "msg": { "payload": "a" } }, { "receive": "sw", "msg": { "payload": "b", "n": 1.5 } } ],
+  "expectCount": 2
+}

@@ -1,0 +1,43 @@
+config:
+  validation: true
+  warningsAsErrors: true
+  excludes: ''
+complexity:
+  # Dependency Injection Modules are not subject to the long method rule.
+  LongMethod:
+    excludes: ['**/*Module.kt']
+  # Parameter lists tend to grow over time when new features are added.
+  # Refactoring of these large blocks should be done in separate tickets and not on PRs that add the last param.
+  LongParameterList:
+    active: false
+  # Classes tend to grow over time when new features are added.
+  # Refactoring of these large blocks should be done in separate tickets and not on PRs that add the last method.
+  TooManyFunctions:
+    active: false
+  ComplexCondition:
+    threshold: 5
+exceptions:
+  # Forbidding too generic exceptions may make sense if we control the world, sadly we don't
+  TooGenericExceptionCaught:
+    active: false
+naming:
+  PackageNaming:
+    packagePattern: '[a-z]+(\.[a-z][a-z0-9_]*)*'
+style:
+  # Limiting the return count contradicts guard clauses and proper input validation in Backend Mappings for example.
+  ReturnCount:
+    active: false
+  # Limiting the throw count contradicts guard clauses and proper input validation in Backend Mappings for example.
+  ThrowsCount:
+    active: false
+  # Only replacing IllegalStateExceptions will lead to weird code style when other exceptions are thrown.
+  UseCheckOrError:
+    active: false
+  # Only replacing IllegalStateExceptions will lead to weird code style when other exceptions are thrown.
+  UseRequire:
+    active: false
+  # Only replacing IllegalStateExceptions will lead to weird code style when other exceptions are thrown.
+  UseRequireNotNull:
+    active: false
+console-reports:
+  active: true

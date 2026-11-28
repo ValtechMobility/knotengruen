@@ -1,0 +1,68 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "t-p",
+        "topic": "t",
+        "template": "{{topic}}-{{payload}}"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "topic": "Fruits",
+        "payload": "# Price List of Fruits\n\n- apple: 100\n- orange: 80\n"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "flow": {
+          "x": "fromMsg"
+        },
+        "payload": "fromMsg|envValue|||3|T",
+        "topic": "T"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 1,
+        "a": {
+          "b": [
+            {
+              "c": "x"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "q0",
+      "error": "tokens.forEach is not a function"
+    },
+    {
+      "node": "q1",
+      "error": "tokens.forEach is not a function"
+    },
+    {
+      "node": "q2",
+      "error": "this.tail.search is not a function"
+    },
+    {
+      "node": "q3",
+      "error": "Invalid template! Template should be a \"string\" but \"boolean\" was given as the first argument for mustache#render(template, view, partials)"
+    },
+    {
+      "node": "q5",
+      "error": "Bad control character in string literal in JSON at position 38 (line 1 column 39)"
+    },
+    {
+      "node": "q9",
+      "error": "Unclosed tag at 18"
+    }
+  ]
+}

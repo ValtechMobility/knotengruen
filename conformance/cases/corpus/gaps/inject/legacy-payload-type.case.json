@@ -1,0 +1,67 @@
+{
+ "name": "gap: inject: pre-1.1 inject without props (payloadType/topic fields)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "in",
+   "type": "inject",
+   "topic": "legacy",
+   "payload": "{\"x\":1}",
+   "payloadType": "json",
+   "repeat": "",
+   "crontab": "",
+   "once": false,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "in2",
+   "type": "inject",
+   "topic": "none",
+   "payload": "",
+   "payloadType": "none",
+   "repeat": "",
+   "crontab": "",
+   "once": false,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "in",
+   "msg": {}
+  },
+  {
+   "receive": "in2",
+   "msg": {}
+  }
+ ],
+ "expectCount": 2,
+ "timeoutMs": 500
+}

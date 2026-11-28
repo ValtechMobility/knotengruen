@@ -1,0 +1,52 @@
+{
+ "name": "gap: delay: random delay between 10 and 50 ms",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "d",
+   "type": "delay",
+   "pauseType": "random",
+   "timeout": "5",
+   "timeoutUnits": "seconds",
+   "rate": "1",
+   "nbRateUnits": "1",
+   "rateUnits": "second",
+   "randomFirst": "10",
+   "randomLast": "50",
+   "randomUnits": "milliseconds",
+   "drop": false,
+   "outputs": 1,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "d",
+   "msg": {
+    "payload": "r"
+   }
+  }
+ ],
+ "expectCount": 1,
+ "timeoutMs": 500
+}

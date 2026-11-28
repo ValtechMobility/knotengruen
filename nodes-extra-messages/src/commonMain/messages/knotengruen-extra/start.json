@@ -1,0 +1,9 @@
+{
+    "start": {
+        "errors": {
+            "read": "failed to read context flag '__key__': __error__",
+            "write": "failed to write context flag '__key__': __error__",
+            "flush": "failed to flush context flag '__key__': __error__"
+        }
+    }
+}

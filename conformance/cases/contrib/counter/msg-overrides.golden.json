@@ -1,0 +1,265 @@
+{
+  "messages": [
+    {
+      "node": "out",
+      "msg": {
+        "increment": 5,
+        "count": 10
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "increment": "2",
+        "count": 12
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "increment": 0,
+        "count": 13
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "increment": null,
+        "count": 14
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "increment": "",
+        "count": 15
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "increment": false,
+        "count": 16
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "increment": true,
+        "count": 17
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "increment": -3,
+        "count": 14
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "increment": [
+          3
+        ],
+        "count": 17
+      }
+    },
+    {
+      "node": "caught",
+      "msg": {
+        "increment": "abc",
+        "error": {
+          "message": "increment is not a numeric value",
+          "source": {
+            "id": "n",
+            "type": "counter",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "increment": "abc",
+        "count": 17
+      }
+    },
+    {
+      "node": "caught",
+      "msg": {
+        "increment": {},
+        "error": {
+          "message": "increment is not a numeric value",
+          "source": {
+            "id": "n",
+            "type": "counter",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "increment": {},
+        "count": 17
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "decrement": 2,
+        "count": 15
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "decrement": null,
+        "count": 15
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "decrement": [
+          1
+        ],
+        "count": 14
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "decrement": "0x10",
+        "count": -2
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "decrement": "1",
+        "increment": 10,
+        "count": -3
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "decrement": 0,
+        "increment": 4,
+        "count": -3
+      }
+    },
+    {
+      "node": "caught",
+      "msg": {
+        "decrement": "x",
+        "error": {
+          "message": "decrement is not a numeric value",
+          "source": {
+            "id": "n",
+            "type": "counter",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "decrement": "x",
+        "count": -2
+      }
+    },
+    {
+      "node": "caught",
+      "msg": {
+        "decrement": "x",
+        "increment": 5,
+        "error": {
+          "message": "decrement is not a numeric value",
+          "source": {
+            "id": "n",
+            "type": "counter",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "decrement": "x",
+        "increment": 5,
+        "count": 3
+      }
+    },
+    {
+      "node": "caught",
+      "msg": {
+        "decrement": "x",
+        "increment": "y",
+        "error": {
+          "message": "decrement is not a numeric value",
+          "source": {
+            "id": "n",
+            "type": "counter",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "caught",
+      "msg": {
+        "decrement": "x",
+        "increment": "y",
+        "error": {
+          "message": "increment is not a numeric value",
+          "source": {
+            "id": "n",
+            "type": "counter",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "decrement": "x",
+        "increment": "y",
+        "count": 3
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "n",
+      "error": "increment is not a numeric value"
+    },
+    {
+      "node": "n",
+      "error": "increment is not a numeric value"
+    },
+    {
+      "node": "n",
+      "error": "decrement is not a numeric value"
+    },
+    {
+      "node": "n",
+      "error": "decrement is not a numeric value"
+    },
+    {
+      "node": "n",
+      "error": "decrement is not a numeric value"
+    },
+    {
+      "node": "n",
+      "error": "increment is not a numeric value"
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+ "rulesApplied": [
+  "settings-examples-library",
+  "settings-of-unported-nodes"
+ ],
+ "steps": [
+  {},
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "httpNodeRoot": "/",
+    "version": "5.0.8",
+    "context": {
+     "default": "default",
+     "stores": [
+      "default",
+      "other"
+     ]
+    },
+    "codeEditor": {
+     "lib": "monaco",
+     "options": {}
+    },
+    "markdownEditor": {
+     "mermaid": {
+      "enabled": true
+     }
+    },
+    "libraries": [
+     {
+      "id": "local",
+      "label": "editor:library.types.local",
+      "user": false,
+      "icon": "font-awesome/fa-hdd-o"
+     }
+    ],
+    "flowFilePretty": true,
+    "externalModules": {
+     "palette": {
+      "allowInstall": false,
+      "allowUpload": false
+     }
+    },
+    "flowEncryptionType": "disabled",
+    "diagnostics": {
+     "enabled": false,
+     "ui": false
+    },
+    "runtimeState": {
+     "enabled": false,
+     "ui": false
+    },
+    "editorTheme": {
+     "palette": {},
+     "projects": {
+      "enabled": false,
+      "workflow": {
+       "mode": "manual"
+      }
+     },
+     "multiplayer": {
+      "enabled": false
+     },
+     "languages": [
+      "de",
+      "en-US",
+      "es-ES",
+      "fr",
+      "ja",
+      "ko",
+      "pt-BR",
+      "ru",
+      "zh-CN",
+      "zh-TW"
+     ]
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {
+     "n": {
+      "msg": "5",
+      "format": "number"
+     }
+    },
+    "other": {
+     "g": {
+      "msg": "x",
+      "format": "string[1]"
+     }
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "other": {
+     "g": {
+      "msg": "x",
+      "format": "string[1]"
+     }
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "msg": "5",
+    "format": "number"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "msg": "x",
+    "format": "string[1]",
+    "store": "other"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {
+     "f": {
+      "msg": "{\"a\":1,\"b\":[1,2]}",
+      "format": "Object"
+     },
+     "up": {
+      "msg": "8",
+      "format": "number"
+     }
+    },
+    "other": {}
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "msg": "[1,2]",
+    "format": "array[2]"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {
+     "keys": [
+      {
+       "key": "a"
+      },
+      {
+       "key": "b",
+       "format": "array[2]",
+       "length": 2
+      }
+     ],
+     "format": "object"
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {},
+    "other": {}
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {
+     "inSub": {
+      "msg": "7",
+      "format": "number"
+     }
+    },
+    "other": {}
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "msg": "7",
+    "format": "number"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "msg": "8",
+    "format": "number"
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {},
+    "other": {}
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {
+     "inSub": {
+      "msg": "7",
+      "format": "number"
+     }
+    },
+    "other": {}
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {
+     "keys": [
+      {
+       "key": "inSub"
+      }
+     ]
+    },
+    "other": {
+     "keys": []
+    }
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "other": {
+     "keys": []
+    }
+   }
+  },
+  {
+   "status": 404,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "code": "not_found",
+    "message": "Error"
+   }
+  },
+  {
+   "status": 204,
+   "contentType": "",
+   "empty": true
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {},
+    "other": {}
+   }
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {}
+  },
+  {
+   "status": 404,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "code": "not_found",
+    "message": "Error"
+   }
+  },
+  {
+   "status": 204,
+   "contentType": "",
+   "empty": true
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "default": {},
+    "other": {
+     "g": {
+      "msg": "x",
+      "format": "string[1]"
+     }
+    }
+   }
+  },
+  {
+   "status": 204,
+   "contentType": "",
+   "empty": true
+  },
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "msg": "{\"b\":[1,2]}",
+    "format": "Object"
+   }
+  },
+  {
+   "status": 404,
+   "contentType": "text/html; charset=utf-8",
+   "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot DELETE /context/global</pre>\n</body>\n</html>\n"
+  },
+  {
+   "status": 404,
+   "contentType": "text/html; charset=utf-8",
+   "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /context/nope</pre>\n</body>\n</html>\n"
+  }
+ ]
+}

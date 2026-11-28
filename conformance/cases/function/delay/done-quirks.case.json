@@ -1,0 +1,30 @@
+{
+  "name": "delay: done is called again for flush/reset control messages (delay, rate, timed)",
+  "flow": [
+    {"id": "t1", "type": "tab"},
+    {"id": "d1", "z": "t1", "type": "delay", "pauseType": "delay", "timeout": "1", "timeoutUnits": "seconds", "wires": [["out"]]},
+    {"id": "d2", "z": "t1", "type": "delay", "pauseType": "rate", "rate": "1", "nbRateUnits": "1", "rateUnits": "second", "drop": false, "wires": [["out"]]},
+    {"id": "d3", "z": "t1", "type": "delay", "pauseType": "timed", "rate": "1", "nbRateUnits": "1", "rateUnits": "second", "drop": false, "wires": [["out"]]},
+    {"id": "c1", "z": "t1", "type": "complete", "scope": ["d1", "d2", "d3"], "uncaught": false, "wires": [["done"]]},
+    {"id": "out", "z": "t1", "type": "helper", "wires": []},
+    {"id": "done", "z": "t1", "type": "helper", "wires": []}
+  ],
+  "steps": [
+    {"receive": "d1", "msg": {"payload": 1}},
+    {"receive": "d1", "msg": {"payload": 2, "flush": true}},
+    {"waitMs": 50},
+    {"receive": "d1", "msg": {"payload": 3}},
+    {"receive": "d1", "msg": {"payload": 4, "reset": true}},
+    {"waitMs": 50},
+    {"receive": "d2", "msg": {"payload": 5}},
+    {"receive": "d2", "msg": {"payload": 6}},
+    {"receive": "d2", "msg": {"payload": 7, "flush": true}},
+    {"waitMs": 50},
+    {"receive": "d3", "msg": {"payload": 8, "topic": "a"}},
+    {"receive": "d3", "msg": {"payload": 9, "flush": true}},
+    {"waitMs": 50},
+    {"receive": "d3", "msg": {"payload": 10, "topic": "a"}},
+    {"receive": "d3", "msg": {"payload": 11, "reset": true}}
+  ],
+  "timeoutMs": 500
+}

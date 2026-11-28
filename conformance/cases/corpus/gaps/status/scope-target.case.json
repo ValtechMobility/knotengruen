@@ -1,0 +1,192 @@
+{
+ "name": "gap: status: status scope target, fed by debug tostatus (auto/msg/counter)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "g1",
+   "type": "group",
+   "name": "G",
+   "nodes": [
+    "d2",
+    "s1"
+   ],
+   "style": {}
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "d1",
+   "type": "debug",
+   "active": true,
+   "tosidebar": false,
+   "console": false,
+   "tostatus": true,
+   "complete": "payload",
+   "targetType": "msg",
+   "statusVal": "payload",
+   "statusType": "auto",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "d2",
+   "type": "debug",
+   "active": true,
+   "tosidebar": true,
+   "console": false,
+   "tostatus": true,
+   "complete": "true",
+   "targetType": "full",
+   "statusVal": "topic",
+   "statusType": "msg",
+   "wires": [],
+   "g": "g1"
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "d3",
+   "type": "debug",
+   "active": true,
+   "tosidebar": false,
+   "console": false,
+   "tostatus": true,
+   "complete": "extra",
+   "targetType": "msg",
+   "statusVal": "",
+   "statusType": "counter",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "d4",
+   "type": "debug",
+   "active": true,
+   "tosidebar": false,
+   "console": false,
+   "tostatus": true,
+   "complete": "extra",
+   "targetType": "msg",
+   "statusVal": "",
+   "statusType": "auto",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "d5",
+   "type": "debug",
+   "active": true,
+   "tosidebar": false,
+   "console": false,
+   "tostatus": true,
+   "complete": "true",
+   "targetType": "full",
+   "statusVal": "",
+   "statusType": "auto",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "s1",
+   "type": "status",
+   "wires": [
+    [
+     "h1"
+    ]
+   ],
+   "scope": [
+    "d3"
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 270,
+   "y": 320,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "d1",
+   "msg": {
+    "payload": "p1"
+   }
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "d2",
+   "msg": {
+    "payload": "p2",
+    "topic": "tp"
+   }
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "d3",
+   "msg": {
+    "payload": 1,
+    "extra": "e"
+   }
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "d3",
+   "msg": {
+    "payload": 2,
+    "extra": "e"
+   }
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "d4",
+   "msg": {
+    "payload": 3,
+    "extra": {
+     "long": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   }
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "d5",
+   "msg": {
+    "payload": [
+     1,
+     2
+    ]
+   }
+  }
+ ],
+ "timeoutMs": 700,
+ "note": "debug sidebar/console output is not captured; only the node status is observable"
+}

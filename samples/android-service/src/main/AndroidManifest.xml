@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- http request node -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- A regular app needs a foreground service to keep running in the background (see README: system-app case). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="false"
+        android:label="Knotengruen service sample">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- exported only so the adb-driven checks can send commands; a production service would be protected by a
+             signature permission or not exported at all (started by a system component). -->
+        <service
+            android:name=".KnotengruenService"
+            android:exported="true" />
+        <!-- targetSdk 33 (compileSdk 33): no foregroundServiceType needed (required from target 34) -->
+    </application>
+</manifest>

@@ -1,0 +1,362 @@
+{
+ "name": "gap: join: reset, restartTimeout, missing property/key, auto mode without parts, buffer and full-message joins",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "jr",
+   "type": "join",
+   "mode": "custom",
+   "build": "array",
+   "property": "payload",
+   "propertyType": "msg",
+   "key": "topic",
+   "joiner": "\\n",
+   "joinerType": "str",
+   "useparts": false,
+   "accumulate": false,
+   "timeout": "",
+   "count": "3",
+   "reduceRight": false,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "jt",
+   "type": "join",
+   "mode": "custom",
+   "build": "array",
+   "property": "payload",
+   "propertyType": "msg",
+   "key": "topic",
+   "joiner": "\\n",
+   "joinerType": "str",
+   "useparts": false,
+   "accumulate": false,
+   "timeout": "0.2",
+   "count": "",
+   "reduceRight": false,
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "jk",
+   "type": "join",
+   "mode": "custom",
+   "build": "object",
+   "property": "payload",
+   "propertyType": "msg",
+   "key": "topic",
+   "joiner": "\\n",
+   "joinerType": "str",
+   "useparts": false,
+   "accumulate": false,
+   "timeout": "",
+   "count": "2",
+   "reduceRight": false,
+   "wires": [
+    [
+     "h3"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "ja",
+   "type": "join",
+   "mode": "auto",
+   "build": "array",
+   "property": "payload",
+   "propertyType": "msg",
+   "key": "topic",
+   "joiner": "\\n",
+   "joinerType": "str",
+   "useparts": false,
+   "accumulate": false,
+   "timeout": "",
+   "count": "",
+   "reduceRight": false,
+   "wires": [
+    [
+     "h4"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "mkb",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "[1,2]",
+     "tot": "bin"
+    }
+   ],
+   "wires": [
+    [
+     "jb"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "jb",
+   "type": "join",
+   "mode": "custom",
+   "build": "buffer",
+   "property": "payload",
+   "propertyType": "msg",
+   "key": "topic",
+   "joiner": "[0]",
+   "joinerType": "bin",
+   "useparts": false,
+   "accumulate": false,
+   "timeout": "",
+   "count": "2",
+   "reduceRight": false,
+   "wires": [
+    [
+     "h5"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "jf",
+   "type": "join",
+   "mode": "custom",
+   "build": "array",
+   "property": "payload",
+   "propertyType": "full",
+   "key": "topic",
+   "joiner": "\\n",
+   "joinerType": "str",
+   "useparts": false,
+   "accumulate": false,
+   "timeout": "",
+   "count": "2",
+   "reduceRight": false,
+   "wires": [
+    [
+     "h6"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 270,
+   "y": 320,
+   "id": "jp",
+   "type": "join",
+   "mode": "custom",
+   "build": "array",
+   "property": "nope.deeper",
+   "propertyType": "msg",
+   "key": "topic",
+   "joiner": "\\n",
+   "joinerType": "str",
+   "useparts": false,
+   "accumulate": false,
+   "timeout": "",
+   "count": "1",
+   "reduceRight": false,
+   "wires": [
+    [
+     "h7"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 280,
+   "y": 360,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 290,
+   "y": 400,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 300,
+   "y": 440,
+   "id": "h3",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 310,
+   "y": 480,
+   "id": "h4",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 320,
+   "y": 520,
+   "id": "h5",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 330,
+   "y": 560,
+   "id": "h6",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 340,
+   "y": 600,
+   "id": "h7",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "jr",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "receive": "jr",
+   "msg": {
+    "reset": true
+   }
+  },
+  {
+   "receive": "jr",
+   "msg": {
+    "payload": 2
+   }
+  },
+  {
+   "receive": "jr",
+   "msg": {
+    "payload": 3
+   }
+  },
+  {
+   "receive": "jr",
+   "msg": {
+    "payload": 4
+   }
+  },
+  {
+   "receive": "jt",
+   "msg": {
+    "payload": "a"
+   }
+  },
+  {
+   "waitMs": 100
+  },
+  {
+   "receive": "jt",
+   "msg": {
+    "payload": "b",
+    "restartTimeout": true
+   }
+  },
+  {
+   "receive": "jk",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "receive": "jk",
+   "msg": {
+    "payload": 2,
+    "topic": "k"
+   }
+  },
+  {
+   "receive": "jk",
+   "msg": {
+    "payload": 3,
+    "topic": "l"
+   }
+  },
+  {
+   "receive": "ja",
+   "msg": {
+    "payload": "no parts"
+   }
+  },
+  {
+   "receive": "mkb",
+   "msg": {}
+  },
+  {
+   "receive": "mkb",
+   "msg": {}
+  },
+  {
+   "receive": "jf",
+   "msg": {
+    "payload": 1,
+    "topic": "a"
+   }
+  },
+  {
+   "receive": "jf",
+   "msg": {
+    "payload": 2,
+    "topic": "b"
+   }
+  },
+  {
+   "receive": "jp",
+   "msg": {
+    "payload": "x"
+   }
+  },
+  {
+   "waitMs": 300
+  }
+ ],
+ "timeoutMs": 700
+}

@@ -1,0 +1,22 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "a": {
+          "b": {
+            "x": 1
+          }
+        },
+        "ab": 1,
+        "g": 5,
+        "k": {
+          "x": 1
+        },
+        "d": "default store",
+        "u": "unknown store"
+      }
+    }
+  ],
+  "errors": []
+}

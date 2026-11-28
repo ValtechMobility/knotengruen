@@ -1,0 +1,19 @@
+{
+  "messages": [
+    {
+      "node": "ecac46bf.9751c8",
+      "msg": {
+        "payload": 1700000000000,
+        "topic": ""
+      }
+    },
+    {
+      "node": "ecac46bf.9751c8",
+      "msg": {
+        "payload": 0,
+        "topic": ""
+      }
+    }
+  ],
+  "errors": []
+}

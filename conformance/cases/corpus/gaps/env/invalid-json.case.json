@@ -1,0 +1,66 @@
+{
+ "name": "gap: env: an invalid json env value is reported and leaves the variable unset",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": [
+    {
+     "name": "BAD",
+     "value": "{nope",
+     "type": "json"
+    },
+    {
+     "name": "OK",
+     "value": "fine",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "c",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "BAD",
+     "tot": "env"
+    },
+    {
+     "t": "set",
+     "p": "ok",
+     "pt": "msg",
+     "to": "OK",
+     "tot": "env"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "c",
+   "msg": {}
+  }
+ ],
+ "expectCount": 1,
+ "timeoutMs": 500
+}

@@ -1,0 +1,23 @@
+{
+  "name": "delay: rate limit queue with partial flush+reset drops the remaining queue",
+  "flow": [
+    {"id": "t1", "type": "tab"},
+    {"id": "d1", "z": "t1", "type": "delay", "pauseType": "rate", "rate": "1", "nbRateUnits": "1", "rateUnits": "second", "drop": false, "allowrate": false, "outputs": 1, "wires": [["out"]]},
+    {"id": "out", "z": "t1", "type": "helper", "wires": []}
+  ],
+  "steps": [
+    {"receive": "d1", "msg": {"payload": 1, "topic": "foo"}},
+    {"receive": "d1", "msg": {"payload": 2, "topic": "far"}},
+    {"receive": "d1", "msg": {"payload": 3, "topic": "boo", "toFront": true}},
+    {"receive": "d1", "msg": {"payload": 4, "topic": "bar"}},
+    {"waitMs": 50},
+    {"receive": "d1", "msg": {"flush": 2, "reset": true}},
+    {"waitMs": 50},
+    {"receive": "d1", "msg": {"payload": 5, "topic": "fob"}},
+    {"receive": "d1", "msg": {"payload": 6, "topic": "fib", "flush": true, "reset": true}},
+    {"waitMs": 50},
+    {"receive": "d1", "msg": {"reset": true}},
+    {"receive": "d1", "msg": {"payload": 7, "topic": "new"}}
+  ],
+  "timeoutMs": 400
+}

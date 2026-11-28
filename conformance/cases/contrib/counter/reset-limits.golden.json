@@ -1,0 +1,146 @@
+{
+  "messages": [
+    {
+      "node": "out",
+      "msg": {
+        "n": "r",
+        "count": 4
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "r",
+        "reset": true,
+        "count": 3
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "r",
+        "reset": 10,
+        "count": 10
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "r",
+        "reset": 0,
+        "count": 11
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "r",
+        "reset": "20",
+        "count": 3
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "r",
+        "reset": -2,
+        "increment": 5,
+        "count": -2
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "r",
+        "reset": false,
+        "count": -1
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "up",
+        "count": 1
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "up",
+        "count": 2
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "up",
+        "count": 2,
+        "countUpperLimitReached": true
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "lo",
+        "count": 0
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "lo",
+        "count": 0,
+        "countLowerLimitReached": true
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "lo",
+        "reset": -5,
+        "increment": 1,
+        "count": 0,
+        "countLowerLimitReached": true
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "zero",
+        "count": -1
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "zero",
+        "count": -2
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "zero",
+        "increment": 5,
+        "count": 3
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "nan",
+        "increment": 100,
+        "count": 100
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "n": "nan",
+        "decrement": 200,
+        "count": -100
+      }
+    }
+  ],
+  "errors": []
+}

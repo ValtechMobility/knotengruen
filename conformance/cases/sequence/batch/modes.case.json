@@ -1,0 +1,131 @@
+{
+  "name": "batch: overlap clones, honourParts, concat with duplicate topics, foreign topics and missing parts",
+  "flow": [
+    {
+      "id": "b1",
+      "type": "batch",
+      "mode": "count",
+      "count": 3,
+      "overlap": 1,
+      "honourParts": true,
+      "wires": [
+        [
+          "h1"
+        ]
+      ]
+    },
+    {
+      "id": "b3",
+      "type": "batch",
+      "mode": "concat",
+      "topics": [
+        {
+          "topic": "A"
+        },
+        {
+          "topic": "B"
+        }
+      ],
+      "wires": [
+        [
+          "h3"
+        ]
+      ]
+    },
+    {
+      "id": "h1",
+      "type": "helper"
+    },
+    {
+      "id": "h3",
+      "type": "helper"
+    }
+  ],
+  "steps": [
+    {
+      "receive": "b1",
+      "msg": {
+        "payload": 1
+      }
+    },
+    {
+      "receive": "b1",
+      "msg": {
+        "payload": 2,
+        "parts": {
+          "id": "p",
+          "index": 1,
+          "count": 2
+        }
+      }
+    },
+    {
+      "receive": "b1",
+      "msg": {
+        "payload": 3
+      }
+    },
+    {
+      "receive": "b1",
+      "msg": {
+        "payload": 4
+      }
+    },
+    {
+      "receive": "b3",
+      "msg": {
+        "topic": "A",
+        "payload": "a"
+      }
+    },
+    {
+      "receive": "b3",
+      "msg": {
+        "topic": "C",
+        "payload": "c",
+        "parts": {
+          "id": "c",
+          "index": 0,
+          "count": 1
+        }
+      }
+    },
+    {
+      "receive": "b3",
+      "msg": {
+        "topic": "B",
+        "payload": "b0",
+        "parts": {
+          "id": "x",
+          "index": 0,
+          "count": 1
+        }
+      }
+    },
+    {
+      "receive": "b3",
+      "msg": {
+        "topic": "A",
+        "payload": "a1",
+        "parts": {
+          "id": "y",
+          "index": 1,
+          "count": 2
+        }
+      }
+    },
+    {
+      "receive": "b3",
+      "msg": {
+        "topic": "A",
+        "payload": "a0",
+        "parts": {
+          "id": "y",
+          "index": 0,
+          "count": 2
+        }
+      }
+    }
+  ],
+  "timeoutMs": 300
+}

@@ -1,0 +1,22 @@
+{
+ "name": "flow run state with runtimeState enabled: stop/start over the API",
+ "settings": {"runtimeState": {"enabled": true, "ui": true}},
+ "flow": [
+  {"id": "t1", "type": "tab", "label": "Flow 1", "disabled": false, "info": "", "env": []},
+  {"id": "d1", "type": "debug", "z": "t1", "name": "", "active": true, "tosidebar": true, "console": false,
+   "tostatus": true, "complete": "payload", "targetType": "msg", "statusVal": "payload", "statusType": "auto",
+   "x": 300, "y": 80, "wires": []}
+ ],
+ "steps": [
+  {"request": "GET /settings", "headers": {"Accept": "application/json"}},
+  {"subscribe": ["notification/runtime-state"]},
+  {"request": "GET /flows/state"},
+  {"request": "POST /flows/state", "body": {"state": "stop"}},
+  {"request": "GET /flows/state"},
+  {"request": "POST /flows/state", "body": {"state": "nope"}},
+  {"request": "POST /flows/state", "body": {}},
+  {"request": "POST /flows/state", "body": {"state": "start"}},
+  {"request": "GET /flows/state"},
+  {"file": ".config.runtime.json"}
+ ]
+}

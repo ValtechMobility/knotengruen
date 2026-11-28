@@ -1,0 +1,25 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "status": {
+          "fill": "grey",
+          "shape": "dot",
+          "text": "x",
+          "source": {
+            "id": "d1",
+            "type": "debug"
+          }
+        }
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": "sentinel"
+      }
+    }
+  ],
+  "errors": []
+}

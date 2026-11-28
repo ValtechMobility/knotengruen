@@ -1,0 +1,99 @@
+{
+ "name": "gap: change: move to flow/global and delete flow/global properties",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "ch",
+   "type": "change",
+   "rules": [
+    {
+     "t": "move",
+     "p": "payload",
+     "pt": "msg",
+     "to": "moved",
+     "tot": "flow"
+    },
+    {
+     "t": "move",
+     "p": "other",
+     "pt": "msg",
+     "to": "moved",
+     "tot": "global"
+    },
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "moved",
+     "tot": "flow"
+    },
+    {
+     "t": "set",
+     "p": "g",
+     "pt": "msg",
+     "to": "moved",
+     "tot": "global"
+    },
+    {
+     "t": "move",
+     "p": "moved",
+     "pt": "flow",
+     "to": "back",
+     "tot": "msg"
+    },
+    {
+     "t": "delete",
+     "p": "moved",
+     "pt": "global"
+    },
+    {
+     "t": "set",
+     "p": "gAfter",
+     "pt": "msg",
+     "to": "moved",
+     "tot": "global"
+    },
+    {
+     "t": "set",
+     "p": "fAfter",
+     "pt": "msg",
+     "to": "moved",
+     "tot": "flow"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "ch",
+   "msg": {
+    "payload": "p",
+    "other": {
+     "o": 1
+    }
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

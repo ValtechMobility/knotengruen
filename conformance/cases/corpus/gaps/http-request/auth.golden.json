@@ -1,0 +1,70 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "text/plain",
+          "content-length": "8",
+          "connection": "close",
+          "x-node-red-request-node": "51d7c19c"
+        },
+        "responseUrl": "http://127.0.0.1:18321/basic",
+        "payload": "basic ok",
+        "redirectList": [],
+        "retry": 0
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "text/plain",
+          "content-length": "9",
+          "connection": "close",
+          "x-node-red-request-node": "52cfc99c"
+        },
+        "responseUrl": "http://127.0.0.1:18321/bearer",
+        "payload": "bearer ok",
+        "redirectList": [],
+        "retry": 0
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "text/plain",
+          "content-length": "9",
+          "connection": "close",
+          "x-node-red-request-node": "52cfc99c"
+        },
+        "responseUrl": "http://127.0.0.1:18321/digest",
+        "payload": "digest ok",
+        "redirectList": [],
+        "retry": 0
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "statusCode": 401,
+        "headers": {
+          "content-type": "text/plain",
+          "content-length": "12",
+          "connection": "close",
+          "www-authenticate": "Basic realm=\"test\"",
+          "x-node-red-request-node": "2ebdb6e2"
+        },
+        "responseUrl": "http://127.0.0.1:18321/basic",
+        "payload": "unauthorised",
+        "redirectList": [],
+        "retry": 0
+      }
+    }
+  ],
+  "errors": []
+}

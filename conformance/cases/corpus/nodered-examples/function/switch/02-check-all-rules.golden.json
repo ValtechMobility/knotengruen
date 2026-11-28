@@ -1,0 +1,33 @@
+{
+  "messages": [
+    {
+      "node": "a7f64dbf.3e27b",
+      "msg": {
+        "payload": "<10",
+        "topic": ""
+      }
+    },
+    {
+      "node": "a7f64dbf.3e27b",
+      "msg": {
+        "payload": "<10",
+        "topic": ""
+      }
+    },
+    {
+      "node": "f1136da2.23516",
+      "msg": {
+        "payload": ">-10",
+        "topic": ""
+      }
+    },
+    {
+      "node": "f1136da2.23516",
+      "msg": {
+        "payload": ">-10",
+        "topic": ""
+      }
+    }
+  ],
+  "errors": []
+}

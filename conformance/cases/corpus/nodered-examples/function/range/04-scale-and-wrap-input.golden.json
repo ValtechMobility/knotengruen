@@ -1,0 +1,26 @@
+{
+  "messages": [
+    {
+      "node": "77f8872b.2a9968",
+      "msg": {
+        "payload": 0,
+        "topic": ""
+      }
+    },
+    {
+      "node": "77f8872b.2a9968",
+      "msg": {
+        "payload": 10,
+        "topic": ""
+      }
+    },
+    {
+      "node": "77f8872b.2a9968",
+      "msg": {
+        "payload": 10,
+        "topic": ""
+      }
+    }
+  ],
+  "errors": []
+}

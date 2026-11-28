@@ -1,0 +1,117 @@
+{
+ "name": "gap: http-request: multipart/form-data payload: strings, buffers, files with options, numbers and objects",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "mk",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "{\"field\":\"text value\",\"num\":5,\"obj\":{\"a\":1},\"skip\":null,\"file\":{\"value\":\"\",\"options\":{\"filename\":\"a.txt\",\"contentType\":\"text/plain\"}},\"plain\":{\"value\":\"no options\"}}",
+     "tot": "json"
+    },
+    {
+     "t": "set",
+     "p": "payload.file.value",
+     "pt": "msg",
+     "to": "[104,105]",
+     "tot": "bin"
+    },
+    {
+     "t": "set",
+     "p": "payload.raw",
+     "pt": "msg",
+     "to": "[0,255]",
+     "tot": "bin"
+    },
+    {
+     "t": "set",
+     "p": "headers",
+     "pt": "msg",
+     "to": "{\"content-type\":\"multipart/form-data\"}",
+     "tot": "json"
+    }
+   ],
+   "wires": [
+    [
+     "mp"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "mp",
+   "type": "http request",
+   "method": "POST",
+   "ret": "obj",
+   "paytoqs": "ignore",
+   "url": "http://127.0.0.1:18321/multipart",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "wires": [
+    [
+     "strip"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "strip",
+   "type": "change",
+   "rules": [
+    {
+     "t": "delete",
+     "p": "headers",
+     "pt": "msg"
+    },
+    {
+     "t": "delete",
+     "p": "responseUrl",
+     "pt": "msg"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "mk",
+   "msg": {}
+  }
+ ],
+ "expectCount": 1,
+ "timeoutMs": 3000,
+ "requires": "http-test-server"
+}

@@ -1,0 +1,26 @@
+{
+  "messages": [
+    {
+      "node": "56e6dd0f.436c24",
+      "msg": {
+        "payload": 0,
+        "topic": ""
+      }
+    },
+    {
+      "node": "56e6dd0f.436c24",
+      "msg": {
+        "payload": 2.5024437927663734,
+        "topic": ""
+      }
+    },
+    {
+      "node": "56e6dd0f.436c24",
+      "msg": {
+        "payload": 5,
+        "topic": ""
+      }
+    }
+  ],
+  "errors": []
+}

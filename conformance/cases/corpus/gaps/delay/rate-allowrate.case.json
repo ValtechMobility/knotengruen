@@ -1,0 +1,60 @@
+{
+ "name": "gap: delay: rate limit with msg.rate override",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "d",
+   "type": "delay",
+   "pauseType": "rate",
+   "rate": "1",
+   "nbRateUnits": "1",
+   "rateUnits": "minute",
+   "drop": false,
+   "allowrate": true,
+   "outputs": 1,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "d",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "receive": "d",
+   "msg": {
+    "payload": 2,
+    "rate": 50
+   }
+  },
+  {
+   "receive": "d",
+   "msg": {
+    "payload": 3
+   }
+  }
+ ],
+ "timeoutMs": 400
+}

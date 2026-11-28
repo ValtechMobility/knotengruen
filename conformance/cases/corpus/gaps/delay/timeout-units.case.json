@@ -1,0 +1,122 @@
+{
+ "name": "gap: delay: fixed delay in milliseconds; hours/days delays released by flush",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "ms",
+   "type": "delay",
+   "pauseType": "delay",
+   "timeout": "50",
+   "timeoutUnits": "milliseconds",
+   "drop": false,
+   "outputs": 1,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "hr",
+   "type": "delay",
+   "pauseType": "delay",
+   "timeout": "1",
+   "timeoutUnits": "hours",
+   "drop": false,
+   "outputs": 1,
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "dy",
+   "type": "delay",
+   "pauseType": "delay",
+   "timeout": "1",
+   "timeoutUnits": "days",
+   "drop": false,
+   "outputs": 1,
+   "wires": [
+    [
+     "h3"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h3",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "ms",
+   "msg": {
+    "payload": "ms"
+   }
+  },
+  {
+   "receive": "hr",
+   "msg": {
+    "payload": "hour"
+   }
+  },
+  {
+   "receive": "dy",
+   "msg": {
+    "payload": "day"
+   }
+  },
+  {
+   "waitMs": 150
+  },
+  {
+   "receive": "hr",
+   "msg": {
+    "flush": true
+   }
+  },
+  {
+   "receive": "dy",
+   "msg": {
+    "flush": 1
+   }
+  }
+ ],
+ "timeoutMs": 600
+}

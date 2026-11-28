@@ -1,0 +1,41 @@
+{
+  "messages": [
+    {
+      "node": "out",
+      "msg": {
+        "payload": 1,
+        "n": "rst",
+        "reset": true
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 4,
+        "n": "rst"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 3,
+        "n": "lcnt"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 3,
+        "n": "lblk"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 3,
+        "n": "lrst"
+      }
+    }
+  ],
+  "errors": []
+}

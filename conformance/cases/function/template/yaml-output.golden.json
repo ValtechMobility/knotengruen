@@ -1,0 +1,93 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": {
+          "key": "message",
+          "value": "Hello, World!"
+        },
+        "topic": "message"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": {
+          "int": 42,
+          "neg": -7,
+          "hex": 31,
+          "oct": 15,
+          "bin": 5,
+          "float": 1500,
+          "dot": 0.5,
+          "notfloat": "-.5",
+          "inf": null,
+          "bool": true,
+          "null1": null,
+          "null2": null,
+          "str": "yes"
+        },
+        "topic": "message"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": {
+          "d1": "2001-12-14T00:00:00.000Z",
+          "d2": "2001-12-15T02:59:43.100Z",
+          "d3": "2001-12-15T02:59:43.100Z"
+        },
+        "topic": "message"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": {
+          "1": "numeric key",
+          "s1": "it's",
+          "s2": "tab\tq\"é",
+          "s3": "a#b",
+          "s4": "x",
+          "true": "bool key"
+        },
+        "topic": "message"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "just a scalar",
+        "topic": "message"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "quoted scalar",
+        "topic": "message"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "topic": "message"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": null,
+        "topic": "message"
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "y8",
+      "error": "duplicated mapping key (2:1)\n\n 1 | dup: 1\n 2 | dup: 2\n-----^"
+    }
+  ]
+}

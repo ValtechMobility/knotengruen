@@ -1,0 +1,182 @@
+{
+ "name": "gap: change: set from flow/global/num/bin/date and deep-copy msg",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "ctx",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "fk",
+     "pt": "flow",
+     "to": "fval",
+     "tot": "str"
+    },
+    {
+     "t": "set",
+     "p": "gk",
+     "pt": "global",
+     "to": "{\"g\":[1]}",
+     "tot": "json"
+    }
+   ],
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "ch",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "f",
+     "pt": "msg",
+     "to": "fk",
+     "tot": "flow"
+    },
+    {
+     "t": "set",
+     "p": "g",
+     "pt": "msg",
+     "to": "gk",
+     "tot": "global"
+    },
+    {
+     "t": "set",
+     "p": "n",
+     "pt": "msg",
+     "to": "-2.5e3",
+     "tot": "num"
+    },
+    {
+     "t": "set",
+     "p": "buf",
+     "pt": "msg",
+     "to": "[104,105]",
+     "tot": "bin"
+    },
+    {
+     "t": "set",
+     "p": "clone",
+     "pt": "msg",
+     "to": "src",
+     "tot": "msg",
+     "dc": true
+    },
+    {
+     "t": "set",
+     "p": "ref",
+     "pt": "msg",
+     "to": "src",
+     "tot": "msg"
+    },
+    {
+     "t": "set",
+     "p": "src.changed",
+     "pt": "msg",
+     "to": "true",
+     "tot": "bool"
+    },
+    {
+     "t": "set",
+     "p": "when",
+     "pt": "msg",
+     "to": "",
+     "tot": "date"
+    }
+   ],
+   "wires": [
+    [
+     "sw"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "sw",
+   "type": "switch",
+   "property": "when",
+   "propertyType": "msg",
+   "checkall": "true",
+   "outputs": 1,
+   "rules": [
+    {
+     "t": "istype",
+     "v": "number",
+     "vt": "number"
+    }
+   ],
+   "wires": [
+    [
+     "norm"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "norm",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "when",
+     "pt": "msg",
+     "to": "was-a-number",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "ctx",
+   "msg": {}
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "ch",
+   "msg": {
+    "payload": 1,
+    "src": {
+     "deep": {
+      "v": 1
+     }
+    }
+   }
+  }
+ ],
+ "expectCount": 1,
+ "timeoutMs": 500
+}

@@ -1,0 +1,41 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "a",
+        "parts": {
+          "id": "fade243d680305f0",
+          "type": "string",
+          "ch": "\n",
+          "index": 0
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "bc",
+        "parts": {
+          "id": "c9433096314cb7ea",
+          "type": "string",
+          "ch": "\n",
+          "index": 1
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "d",
+        "parts": {
+          "id": "c9433096314cb7ea",
+          "type": "string",
+          "ch": "\n",
+          "index": 2
+        }
+      }
+    }
+  ],
+  "errors": []
+}

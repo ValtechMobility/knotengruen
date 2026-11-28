@@ -1,0 +1,71 @@
+{
+ "name": "gap: range: drop values outside the input range; round",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "rg",
+   "type": "range",
+   "minin": "0",
+   "maxin": "10",
+   "minout": "0",
+   "maxout": "100",
+   "action": "drop",
+   "round": true,
+   "property": "payload",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "rg",
+   "msg": {
+    "payload": 5.55
+   }
+  },
+  {
+   "receive": "rg",
+   "msg": {
+    "payload": -1
+   }
+  },
+  {
+   "receive": "rg",
+   "msg": {
+    "payload": 11
+   }
+  },
+  {
+   "receive": "rg",
+   "msg": {
+    "payload": "3"
+   }
+  },
+  {
+   "receive": "rg",
+   "msg": {
+    "payload": 10
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

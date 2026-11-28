@@ -1,0 +1,67 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": true
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": [
+          1
+        ]
+      }
+    },
+    {
+      "node": "h4",
+      "msg": {
+        "payload": {
+          "type": "Buffer",
+          "data": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "node": "h4",
+      "msg": {
+        "payload": {
+          "a": 1
+        }
+      }
+    },
+    {
+      "node": "h5",
+      "msg": {
+        "payload": "{\"a\":1}"
+      }
+    },
+    {
+      "node": "h6",
+      "msg": {}
+    },
+    {
+      "node": "h5",
+      "msg": {
+        "payload": null
+      }
+    },
+    {
+      "node": "h8",
+      "msg": {
+        "payload": "plain"
+      }
+    },
+    {
+      "node": "h5",
+      "msg": {
+        "payload": 3
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,8 @@
+{
+ "name": "flow run state without runtimeState (default settings)",
+ "flow": [],
+ "steps": [
+  {"request": "GET /flows/state"},
+  {"request": "POST /flows/state", "body": {"state": "stop"}}
+ ]
+}

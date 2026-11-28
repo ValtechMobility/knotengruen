@@ -1,0 +1,40 @@
+{
+ "name": "corpus: flows-library/115767e1ac5e7e509d09",
+ "source": "conformance/corpus/flows-library/115767e1ac5e7e509d09.json",
+ "flow": [
+  {
+   "id": "3012f18f.cfed0e",
+   "type": "inject",
+   "name": "basic inject",
+   "topic": "",
+   "payload": "1700000000000",
+   "payloadType": "num",
+   "repeat": "",
+   "crontab": "",
+   "once": false,
+   "x": 180.0994415283203,
+   "y": 190.09091186523438,
+   "z": "fe309029.01cf7",
+   "wires": [
+    [
+     "b7f4e964.480b18"
+    ]
+   ]
+  },
+  {
+   "id": "b7f4e964.480b18",
+   "type": "helper",
+   "z": "fe309029.01cf7",
+   "x": 393.0994415283203,
+   "y": 233.09091186523438,
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "3012f18f.cfed0e",
+   "msg": {}
+  }
+ ],
+ "timeoutMs": 300
+}

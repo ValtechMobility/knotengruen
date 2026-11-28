@@ -1,0 +1,22 @@
+{
+  "name": "counter: NaN step and init, unknown mode; errors carry the message and counting continues",
+  "flow": [
+    {"id": "t1", "type": "tab"},
+    {"id": "step", "z": "t1", "type": "counter", "name": "", "step": "abc", "wires": [["out"]]},
+    {"id": "init", "z": "t1", "type": "counter", "name": "", "init": "abc", "wires": [["out"]]},
+    {"id": "mode", "z": "t1", "type": "counter", "name": "", "mode": "up", "wires": [["out"]]},
+    {"id": "c1", "z": "t1", "type": "catch", "scope": null, "uncaught": false, "wires": [["caught"]]},
+    {"id": "cp", "z": "t1", "type": "complete", "scope": ["step", "init", "mode"], "uncaught": false, "wires": [["done"]]},
+    {"id": "out", "z": "t1", "type": "helper", "wires": []},
+    {"id": "caught", "z": "t1", "type": "helper", "wires": []},
+    {"id": "done", "z": "t1", "type": "helper", "wires": []}
+  ],
+  "steps": [
+    {"receive": "step", "msg": {"n": "step"}},
+    {"receive": "step", "msg": {"n": "step", "reset": true}},
+    {"receive": "init", "msg": {"n": "init"}},
+    {"receive": "mode", "msg": {"n": "mode"}},
+    {"receive": "mode", "msg": {"n": "mode", "increment": 2}}
+  ],
+  "timeoutMs": 500
+}

@@ -1,0 +1,154 @@
+{
+ "name": "gap: switch: switch on global and env properties",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": [
+    {
+     "name": "STAGE",
+     "value": "prod",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "ctx",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "mode",
+     "pt": "global",
+     "to": "on",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "sg",
+   "type": "switch",
+   "property": "mode",
+   "propertyType": "global",
+   "checkall": "true",
+   "outputs": 2,
+   "rules": [
+    {
+     "t": "eq",
+     "v": "on",
+     "vt": "str"
+    },
+    {
+     "t": "else"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ],
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "se",
+   "type": "switch",
+   "property": "STAGE",
+   "propertyType": "env",
+   "checkall": "true",
+   "outputs": 2,
+   "rules": [
+    {
+     "t": "eq",
+     "v": "prod",
+     "vt": "str"
+    },
+    {
+     "t": "else"
+    }
+   ],
+   "wires": [
+    [
+     "h3"
+    ],
+    [
+     "h4"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h3",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "h4",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "sg",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "receive": "ctx",
+   "msg": {}
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "sg",
+   "msg": {
+    "payload": 2
+   }
+  },
+  {
+   "receive": "se",
+   "msg": {
+    "payload": 3
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

@@ -1,0 +1,29 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "text",
+        "n": 1.5,
+        "b": true,
+        "j": {
+          "a": [
+            1,
+            null
+          ]
+        },
+        "bin": {
+          "type": "Buffer",
+          "data": [
+            1,
+            2
+          ]
+        },
+        "ref": "text",
+        "sub": "text-1.5-",
+        "missing": ""
+      }
+    }
+  ],
+  "errors": []
+}

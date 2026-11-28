@@ -1,0 +1,43 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 1,
+        "src": {
+          "deep": {
+            "v": 1
+          },
+          "changed": true
+        },
+        "f": "fval",
+        "g": {
+          "g": [
+            1
+          ]
+        },
+        "n": -2500,
+        "buf": {
+          "type": "Buffer",
+          "data": [
+            104,
+            105
+          ]
+        },
+        "clone": {
+          "deep": {
+            "v": 1
+          }
+        },
+        "ref": {
+          "deep": {
+            "v": 1
+          },
+          "changed": true
+        },
+        "when": "was-a-number"
+      }
+    }
+  ],
+  "errors": []
+}

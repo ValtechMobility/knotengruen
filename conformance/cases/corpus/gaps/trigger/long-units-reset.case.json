@@ -1,0 +1,109 @@
+{
+ "name": "gap: trigger: durations in minutes/hours are cancelled by msg.reset",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "tm",
+   "type": "trigger",
+   "op1": "start",
+   "op1type": "str",
+   "op2": "end",
+   "op2type": "str",
+   "duration": "1",
+   "extend": false,
+   "units": "min",
+   "reset": "",
+   "bytopic": "all",
+   "topic": "topic",
+   "outputs": 1,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "th",
+   "type": "trigger",
+   "op1": "",
+   "op1type": "nul",
+   "op2": "end",
+   "op2type": "str",
+   "duration": "1",
+   "extend": true,
+   "units": "hr",
+   "reset": "",
+   "bytopic": "all",
+   "topic": "topic",
+   "outputs": 1,
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "tm",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "receive": "th",
+   "msg": {
+    "payload": 2
+   }
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "tm",
+   "msg": {
+    "reset": 1
+   }
+  },
+  {
+   "receive": "th",
+   "msg": {
+    "reset": 1
+   }
+  },
+  {
+   "receive": "tm",
+   "msg": {
+    "payload": 3
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

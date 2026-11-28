@@ -1,0 +1,10 @@
+{
+    "counter": {
+        "errors": {
+            "decrement-nan": "decrement is not a numeric value",
+            "increment-nan": "increment is not a numeric value",
+            "step-nan": "step is not a numeric value",
+            "unknown-mode": "unknown mode '__mode__'"
+        }
+    }
+}

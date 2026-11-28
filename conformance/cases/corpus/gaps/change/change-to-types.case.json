@@ -1,0 +1,171 @@
+{
+ "name": "gap: change: change with to types msg/flow/global/num/bool/json/bin/env",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": [
+    {
+     "name": "TOV",
+     "value": "E",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "ctx",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "to",
+     "pt": "flow",
+     "to": "F",
+     "tot": "str"
+    },
+    {
+     "t": "set",
+     "p": "to",
+     "pt": "global",
+     "to": "G",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "ch",
+   "type": "change",
+   "rules": [
+    {
+     "t": "change",
+     "p": "a",
+     "pt": "msg",
+     "from": "x",
+     "fromt": "str",
+     "to": "rep",
+     "tot": "msg"
+    },
+    {
+     "t": "change",
+     "p": "b",
+     "pt": "msg",
+     "from": "x",
+     "fromt": "str",
+     "to": "to",
+     "tot": "flow"
+    },
+    {
+     "t": "change",
+     "p": "c",
+     "pt": "msg",
+     "from": "x",
+     "fromt": "str",
+     "to": "to",
+     "tot": "global"
+    },
+    {
+     "t": "change",
+     "p": "d",
+     "pt": "msg",
+     "from": "x",
+     "fromt": "str",
+     "to": "42",
+     "tot": "num"
+    },
+    {
+     "t": "change",
+     "p": "e",
+     "pt": "msg",
+     "from": "x",
+     "fromt": "str",
+     "to": "true",
+     "tot": "bool"
+    },
+    {
+     "t": "change",
+     "p": "f",
+     "pt": "msg",
+     "from": "x",
+     "fromt": "str",
+     "to": "{\"j\":1}",
+     "tot": "json"
+    },
+    {
+     "t": "change",
+     "p": "g",
+     "pt": "msg",
+     "from": "x",
+     "fromt": "str",
+     "to": "[1,2]",
+     "tot": "bin"
+    },
+    {
+     "t": "change",
+     "p": "h",
+     "pt": "msg",
+     "from": "x",
+     "fromt": "str",
+     "to": "TOV",
+     "tot": "env"
+    },
+    {
+     "t": "change",
+     "p": "i",
+     "pt": "msg",
+     "from": "x",
+     "fromt": "str",
+     "to": "42",
+     "tot": "num"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "ctx",
+   "msg": {}
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "ch",
+   "msg": {
+    "a": "axa",
+    "rep": "-",
+    "b": "x",
+    "c": "yxy",
+    "d": "x",
+    "e": "x",
+    "f": "x",
+    "g": "x",
+    "h": "x-x",
+    "i": "axb"
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

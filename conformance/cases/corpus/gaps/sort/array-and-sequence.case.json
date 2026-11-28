@@ -1,0 +1,184 @@
+{
+ "name": "gap: sort: sort arrays (asc/desc, as number) and message sequences by key",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "sa",
+   "type": "sort",
+   "order": "ascending",
+   "as_num": false,
+   "target": "payload",
+   "targetType": "msg",
+   "msgKey": "payload",
+   "msgKeyType": "elem",
+   "seqKey": "payload",
+   "seqKeyType": "msg",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "sd",
+   "type": "sort",
+   "order": "descending",
+   "as_num": true,
+   "target": "payload",
+   "targetType": "msg",
+   "msgKey": "payload",
+   "msgKeyType": "elem",
+   "seqKey": "payload",
+   "seqKeyType": "msg",
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "st",
+   "type": "sort",
+   "order": "ascending",
+   "as_num": false,
+   "target": "data",
+   "targetType": "msg",
+   "msgKey": "payload",
+   "msgKeyType": "elem",
+   "seqKey": "payload",
+   "seqKeyType": "msg",
+   "wires": [
+    [
+     "h3"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "sp",
+   "type": "split",
+   "splt": "\\n",
+   "spltType": "str",
+   "arraySplt": 1,
+   "arraySpltType": "len",
+   "stream": false,
+   "addname": "",
+   "property": "payload",
+   "wires": [
+    [
+     "ss"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "ss",
+   "type": "sort",
+   "order": "descending",
+   "as_num": false,
+   "target": "payload",
+   "targetType": "seq",
+   "msgKey": "payload",
+   "msgKeyType": "elem",
+   "seqKey": "payload",
+   "seqKeyType": "msg",
+   "wires": [
+    [
+     "h4"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 270,
+   "y": 320,
+   "id": "h3",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 280,
+   "y": 360,
+   "id": "h4",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "sa",
+   "msg": {
+    "payload": [
+     "10",
+     "9",
+     "b",
+     "a",
+     "1"
+    ]
+   }
+  },
+  {
+   "receive": "sd",
+   "msg": {
+    "payload": [
+     "10",
+     "9",
+     "1",
+     "100"
+    ]
+   }
+  },
+  {
+   "receive": "st",
+   "msg": {
+    "data": [
+     3,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "receive": "sp",
+   "msg": {
+    "payload": "b\nc\na"
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

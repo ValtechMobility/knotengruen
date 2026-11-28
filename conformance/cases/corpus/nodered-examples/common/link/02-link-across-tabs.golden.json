@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "node": "ce8b8ea5.364cb",
+      "msg": {
+        "payload": "Hello, World!",
+        "topic": "",
+        "_event": "node:fcd2b35a.6a7c4"
+      }
+    }
+  ],
+  "errors": []
+}

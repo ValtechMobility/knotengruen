@@ -1,0 +1,124 @@
+{
+ "name": "gap: batch: count mode with and without overlap",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "b0",
+   "type": "batch",
+   "mode": "count",
+   "count": 2,
+   "overlap": 0,
+   "interval": 1,
+   "allowEmptySequence": false,
+   "topics": [
+    {
+     "topic": ""
+    }
+   ],
+   "honourParts": false,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "b1",
+   "type": "batch",
+   "mode": "count",
+   "count": 3,
+   "overlap": 1,
+   "interval": 1,
+   "allowEmptySequence": false,
+   "topics": [
+    {
+     "topic": ""
+    }
+   ],
+   "honourParts": false,
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "b0",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "receive": "b0",
+   "msg": {
+    "payload": 2
+   }
+  },
+  {
+   "receive": "b0",
+   "msg": {
+    "payload": 3
+   }
+  },
+  {
+   "receive": "b1",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "receive": "b1",
+   "msg": {
+    "payload": 2
+   }
+  },
+  {
+   "receive": "b1",
+   "msg": {
+    "payload": 3
+   }
+  },
+  {
+   "receive": "b1",
+   "msg": {
+    "payload": 4
+   }
+  },
+  {
+   "receive": "b1",
+   "msg": {
+    "payload": 5
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

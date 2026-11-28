@@ -1,0 +1,127 @@
+{
+ "name": "gap: link: link call static and dynamic with return; custom timeout",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "lc",
+   "type": "link call",
+   "links": [
+    "li"
+   ],
+   "linkType": "static",
+   "timeout": "30",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "lcd",
+   "type": "link call",
+   "links": [],
+   "linkType": "dynamic",
+   "timeout": "5",
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "li",
+   "type": "link in",
+   "name": "target",
+   "links": [],
+   "wires": [
+    [
+     "ch"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "ch",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "returned",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    [
+     "lo"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "lo",
+   "type": "link out",
+   "mode": "return",
+   "links": [],
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "lc",
+   "msg": {
+    "payload": "static"
+   }
+  },
+  {
+   "receive": "lcd",
+   "msg": {
+    "payload": "by-name",
+    "target": "target"
+   }
+  },
+  {
+   "receive": "lcd",
+   "msg": {
+    "payload": "by-id",
+    "target": "li"
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

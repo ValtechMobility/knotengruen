@@ -1,0 +1,72 @@
+[
+ {
+  "id": "8b040d26.8e3da",
+  "type": "tab",
+  "label": "Flow 1",
+  "disabled": false,
+  "info": ""
+ },
+ {
+  "id": "5eca932.7462c6c",
+  "type": "inject",
+  "z": "8b040d26.8e3da",
+  "name": "",
+  "topic": "",
+  "payload": "zagretti",
+  "payloadType": "str",
+  "repeat": "",
+  "crontab": "",
+  "once": false,
+  "onceDelay": 0.1,
+  "x": 90,
+  "y": 80,
+  "wires": [
+   [
+    "9c887156.4ee"
+   ]
+  ]
+ },
+ {
+  "id": "830a941.8cd1668",
+  "type": "debug",
+  "z": "8b040d26.8e3da",
+  "name": "",
+  "active": true,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "payload",
+  "x": 650,
+  "y": 80,
+  "wires": []
+ },
+ {
+  "id": "9c887156.4ee",
+  "type": "change",
+  "z": "8b040d26.8e3da",
+  "name": "N_Troca_Nome_Entrada",
+  "rules": [
+   {
+    "t": "change",
+    "p": "payload",
+    "pt": "msg",
+    "from": "zagretti",
+    "fromt": "str",
+    "to": "super_zagretti",
+    "tot": "str"
+   }
+  ],
+  "action": "",
+  "property": "",
+  "from": "",
+  "to": "",
+  "reg": false,
+  "x": 390,
+  "y": 280,
+  "wires": [
+   [
+    "830a941.8cd1668"
+   ]
+  ]
+ }
+]

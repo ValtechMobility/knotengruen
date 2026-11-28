@@ -1,0 +1,8 @@
+# Reasoned test skips (R-BUILD-19). Every code-level skip in a module's test sources — @Ignore/@Disabled,
+# assume*, mocha xit/xdescribe/.skip, `if (…) return@label` early-outs — needs one line here:
+#   <path from the checkout root> | <the trimmed source line> | <reason>
+# For an early-out whose condition spans lines the source line is the one with `if (`; the source line may contain
+# " | ", the reason may not. `./gradlew :<module>:check` runs skippedTestsCheck, which fails on unlisted skips and on
+# stale entries, and the root skippedTestsInventoryCheck, which fails on entries for files that do not exist.
+nodes-network/src/commonTest/kotlin/io/github/valtechmobility/knotengruen/nodes/network/HttpRequestNodeTest.kt | if (!Platform.strictResponseParser) return@httpSpec | JVM/Android only: OkHttp always parses the malformed status line leniently; only Node.js' parser rejects it (spec case runs on node)
+nodes-network/src/commonTest/kotlin/io/github/valtechmobility/knotengruen/nodes/network/HttpsTest.kt | if (Platform.testCaTrustedProcessWide) return@httpSpec | Node.js only: NODE_EXTRA_CA_CERTS makes the test CA trusted process-wide, so "default client does not trust the test CA" can only be checked on JVM/Android

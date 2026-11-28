@@ -1,0 +1,222 @@
+{
+ "name": "gap: template: editor formats html/javascript/css/markdown/php/python/sql/text (mustache and plain)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "t0",
+   "type": "template",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "html",
+   "syntax": "mustache",
+   "template": "html: {{payload}} {{{raw}}} {{raw}} {{flow.missing}}",
+   "output": "str",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "t1",
+   "type": "template",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "javascript",
+   "syntax": "mustache",
+   "template": "javascript: {{payload}} {{{raw}}} {{raw}} {{flow.missing}}",
+   "output": "str",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "t2",
+   "type": "template",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "css",
+   "syntax": "mustache",
+   "template": "css: {{payload}} {{{raw}}} {{raw}} {{flow.missing}}",
+   "output": "str",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "t3",
+   "type": "template",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "markdown",
+   "syntax": "mustache",
+   "template": "markdown: {{payload}} {{{raw}}} {{raw}} {{flow.missing}}",
+   "output": "str",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "t4",
+   "type": "template",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "php",
+   "syntax": "mustache",
+   "template": "php: {{payload}} {{{raw}}} {{raw}} {{flow.missing}}",
+   "output": "str",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "t5",
+   "type": "template",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "python",
+   "syntax": "mustache",
+   "template": "python: {{payload}} {{{raw}}} {{raw}} {{flow.missing}}",
+   "output": "str",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "t6",
+   "type": "template",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "sql",
+   "syntax": "mustache",
+   "template": "sql: {{payload}} {{{raw}}} {{raw}} {{flow.missing}}",
+   "output": "str",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 270,
+   "y": 320,
+   "id": "t7",
+   "type": "template",
+   "field": "payload",
+   "fieldType": "msg",
+   "format": "text",
+   "syntax": "plain",
+   "template": "text: {{payload}}",
+   "output": "str",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 280,
+   "y": 360,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "t0",
+   "msg": {
+    "payload": 0,
+    "raw": "<b>&</b>"
+   }
+  },
+  {
+   "receive": "t1",
+   "msg": {
+    "payload": 1,
+    "raw": "<b>&</b>"
+   }
+  },
+  {
+   "receive": "t2",
+   "msg": {
+    "payload": 2,
+    "raw": "<b>&</b>"
+   }
+  },
+  {
+   "receive": "t3",
+   "msg": {
+    "payload": 3,
+    "raw": "<b>&</b>"
+   }
+  },
+  {
+   "receive": "t4",
+   "msg": {
+    "payload": 4,
+    "raw": "<b>&</b>"
+   }
+  },
+  {
+   "receive": "t5",
+   "msg": {
+    "payload": 5,
+    "raw": "<b>&</b>"
+   }
+  },
+  {
+   "receive": "t6",
+   "msg": {
+    "payload": 6,
+    "raw": "<b>&</b>"
+   }
+  },
+  {
+   "receive": "t7",
+   "msg": {
+    "payload": 7,
+    "raw": "<b>&</b>"
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

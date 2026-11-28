@@ -1,0 +1,81 @@
+{
+ "name": "gap: trigger: duration 0: send op1 once, block until reset (msg.reset and reset payload)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "t",
+   "type": "trigger",
+   "op1": "on",
+   "op1type": "str",
+   "op2": "0",
+   "op2type": "str",
+   "duration": "0",
+   "extend": false,
+   "units": "ms",
+   "reset": "off",
+   "bytopic": "all",
+   "topic": "topic",
+   "outputs": 1,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "t",
+   "msg": {
+    "payload": 1
+   }
+  },
+  {
+   "receive": "t",
+   "msg": {
+    "payload": 2
+   }
+  },
+  {
+   "receive": "t",
+   "msg": {
+    "reset": true
+   }
+  },
+  {
+   "receive": "t",
+   "msg": {
+    "payload": 3
+   }
+  },
+  {
+   "receive": "t",
+   "msg": {
+    "payload": "off"
+   }
+  },
+  {
+   "receive": "t",
+   "msg": {
+    "payload": 4
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

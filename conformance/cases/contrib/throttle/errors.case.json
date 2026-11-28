@@ -1,0 +1,26 @@
+{
+  "name": "throttle: non-numeric limits and unknown types report node errors with the message",
+  "flow": [
+    {"id": "t1", "type": "tab"},
+    {"id": "et", "z": "t1", "type": "throttle", "name": "", "throttleType": "time", "timeLimit": "abc", "wires": [["out"]]},
+    {"id": "ei", "z": "t1", "type": "throttle", "name": "named", "throttleType": "time", "timeLimit": "Infinity", "timeLimitType": "hours", "wires": [["out"]]},
+    {"id": "ec", "z": "t1", "type": "throttle", "name": "", "throttleType": "count", "countLimit": "x", "wires": [["out"]]},
+    {"id": "eb", "z": "t1", "type": "throttle", "name": "", "throttleType": "block", "blockSize": "1x", "wires": [["out"]]},
+    {"id": "eu", "z": "t1", "type": "throttle", "name": "", "throttleType": "rate", "wires": [["out"]]},
+    {"id": "en", "z": "t1", "type": "throttle", "name": "", "throttleType": 7, "wires": [["out"]]},
+    {"id": "c1", "z": "t1", "type": "catch", "scope": null, "uncaught": false, "wires": [["caught"]]},
+    {"id": "cp", "z": "t1", "type": "complete", "scope": ["et", "ei", "ec", "eb", "eu", "en"], "uncaught": false, "wires": [["done"]]},
+    {"id": "out", "z": "t1", "type": "helper", "wires": []},
+    {"id": "caught", "z": "t1", "type": "helper", "wires": []},
+    {"id": "done", "z": "t1", "type": "helper", "wires": []}
+  ],
+  "steps": [
+    {"receive": "et", "msg": {"payload": "et"}},
+    {"receive": "ei", "msg": {"payload": "ei"}},
+    {"receive": "ec", "msg": {"payload": "ec"}},
+    {"receive": "eb", "msg": {"payload": "eb"}},
+    {"receive": "eu", "msg": {"payload": "eu"}},
+    {"receive": "en", "msg": {"payload": "en"}}
+  ],
+  "timeoutMs": 500
+}

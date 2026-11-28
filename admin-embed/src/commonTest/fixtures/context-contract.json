@@ -1,0 +1,790 @@
+[
+ {
+  "method": "GET",
+  "path": "/settings",
+  "status": 200,
+  "body": {
+   "context": {
+    "default": "memory",
+    "stores": [
+     "memory",
+     "file"
+    ]
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/global",
+  "status": 200,
+  "body": {
+   "memory": {
+    "seed": {
+     "msg": "1",
+     "format": "number"
+    },
+    "os": {
+     "msg": "x",
+     "format": "string[1]"
+    },
+    "g": {
+     "msg": "x",
+     "format": "string[1]"
+    }
+   },
+   "file": {
+    "seed": {
+     "msg": "2",
+     "format": "number"
+    }
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/global?store=file",
+  "status": 200,
+  "body": {
+   "file": {
+    "seed": {
+     "msg": "2",
+     "format": "number"
+    }
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/global/g",
+  "status": 200,
+  "body": {
+   "msg": "x",
+   "format": "string[1]"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/global/seed?store=file",
+  "status": 200,
+  "body": {
+   "msg": "2",
+   "format": "number",
+   "store": "file"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/global/os?store=file",
+  "status": 200,
+  "body": {
+   "msg": "x",
+   "format": "string[1]",
+   "store": "file"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/global/missing",
+  "status": 200,
+  "body": {
+   "msg": "(undefined)",
+   "format": "undefined"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/global?store=nope",
+  "status": 404,
+  "body": {
+   "code": "not_found",
+   "message": "Error"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/global/g?store=nope",
+  "status": 404,
+  "body": {
+   "code": "not_found",
+   "message": "Error"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/global/%23:(file)::seed",
+  "status": 200,
+  "body": {
+   "msg": "1",
+   "format": "number"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1",
+  "status": 200,
+  "body": {
+   "memory": {
+    "count": {
+     "msg": "5",
+     "format": "number"
+    },
+    "obj": {
+     "msg": "{\"a\":1,\"b\":[1,2,3],\"c\":{\"d\":\"x\"}}",
+     "format": "Object"
+    },
+    "long": {
+     "msg": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+     "format": "string[1500]"
+    },
+    "arr": {
+     "msg": "{\"__enc__\":true,\"type\":\"array\",\"data\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],\"length\":1200}",
+     "format": "array[1200]"
+    },
+    "buf": {
+     "msg": "6869",
+     "format": "buffer[2]"
+    },
+    "nul": {
+     "msg": "(undefined)",
+     "format": "null"
+    },
+    "k#1": {
+     "msg": "true",
+     "format": "boolean"
+    },
+    "mix": {
+     "msg": "{\"n\":null,\"d\":\"1970-01-01T00:00:00.000Z\",\"s\":\"x\",\"u\":{\"__enc__\":true,\"type\":\"undefined\"},\"a\":[]}",
+     "format": "Object"
+    }
+   },
+   "file": {
+    "s": {
+     "msg": "file-val",
+     "format": "string[8]"
+    }
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1?store=file",
+  "status": 200,
+  "body": {
+   "file": {
+    "s": {
+     "msg": "file-val",
+     "format": "string[8]"
+    }
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1/count",
+  "status": 200,
+  "body": {
+   "msg": "5",
+   "format": "number"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1/count?store=memory",
+  "status": 200,
+  "body": {
+   "msg": "5",
+   "format": "number"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1/count?store=file",
+  "status": 200,
+  "body": {
+   "msg": "(undefined)",
+   "format": "undefined",
+   "store": "file"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1/obj.c.d",
+  "status": 200,
+  "body": {
+   "msg": "x",
+   "format": "string[1]"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1/k%231",
+  "status": 200,
+  "body": {
+   "msg": "true",
+   "format": "boolean"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1/a..b",
+  "status": 200,
+  "body": {
+   "msg": "(undefined)",
+   "format": "undefined"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1/$parent.f",
+  "status": 200,
+  "body": {
+   "msg": "(undefined)",
+   "format": "undefined"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1/mix",
+  "status": 200,
+  "body": {
+   "msg": "{\"n\":null,\"d\":\"1970-01-01T00:00:00.000Z\",\"s\":\"x\",\"u\":{\"__enc__\":true,\"type\":\"undefined\"},\"a\":[]}",
+   "format": "Object"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1/nul",
+  "status": 200,
+  "body": {
+   "msg": "(undefined)",
+   "format": "null"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/unknown",
+  "status": 200,
+  "body": {}
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/unknown/x",
+  "status": 200,
+  "body": {}
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/i1",
+  "status": 200,
+  "body": {
+   "memory": {},
+   "file": {}
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/flow/f1",
+  "status": 200,
+  "body": {
+   "memory": {
+    "f": {
+     "msg": "{\"a\":1,\"b\":[1,2]}",
+     "format": "Object"
+    }
+   },
+   "file": {
+    "ff": {
+     "msg": "file-flow",
+     "format": "string[9]"
+    }
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/flow/f1/",
+  "status": 200,
+  "body": {
+   "memory": {
+    "f": {
+     "msg": "{\"a\":1,\"b\":[1,2]}",
+     "format": "Object"
+    }
+   },
+   "file": {
+    "ff": {
+     "msg": "file-flow",
+     "format": "string[9]"
+    }
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/flow/nope",
+  "status": 200,
+  "body": {
+   "memory": {},
+   "file": {}
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/flow/nope/x",
+  "status": 200,
+  "body": {
+   "msg": "(undefined)",
+   "format": "undefined"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/sfi",
+  "status": 200,
+  "body": {
+   "memory": {
+    "inSub": {
+     "msg": "7",
+     "format": "number"
+    }
+   },
+   "file": {}
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/flow/sfi",
+  "status": 200,
+  "body": {
+   "memory": {
+    "inSub": {
+     "msg": "7",
+     "format": "number"
+    }
+   },
+   "file": {}
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/sfi-sn1",
+  "status": 200,
+  "body": {
+   "memory": {
+    "subNode": {
+     "msg": "8",
+     "format": "number"
+    }
+   },
+   "file": {}
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/sn1",
+  "status": 200,
+  "body": {}
+ },
+ {
+  "method": "GET",
+  "path": "/context/flow/sfi/$parent.f",
+  "status": 200,
+  "body": {
+   "msg": "{\"a\":1,\"b\":[1,2]}",
+   "format": "Object"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/sfi/$parent.f",
+  "status": 200,
+  "body": {
+   "msg": "{\"a\":1,\"b\":[1,2]}",
+   "format": "Object"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/global/?store=memory&keysOnly",
+  "status": 200,
+  "body": {
+   "memory": {
+    "keys": [
+     {
+      "key": "seed"
+     },
+     {
+      "key": "os"
+     },
+     {
+      "key": "g"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/global/?keysOnly",
+  "status": 200,
+  "body": {
+   "memory": {
+    "keys": [
+     {
+      "key": "seed"
+     },
+     {
+      "key": "os"
+     },
+     {
+      "key": "g"
+     }
+    ]
+   },
+   "file": {
+    "keys": [
+     {
+      "key": "seed"
+     },
+     {
+      "key": "os"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1?keysOnly",
+  "status": 200,
+  "body": {
+   "memory": {
+    "keys": [
+     {
+      "key": "count"
+     },
+     {
+      "key": "obj"
+     },
+     {
+      "key": "long"
+     },
+     {
+      "key": "arr"
+     },
+     {
+      "key": "buf"
+     },
+     {
+      "key": "nul"
+     },
+     {
+      "key": "k#1"
+     },
+     {
+      "key": "mix"
+     }
+    ]
+   },
+   "file": {
+    "keys": [
+     {
+      "key": "s"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1/obj?store=memory&keysOnly",
+  "status": 200,
+  "body": {
+   "memory": {
+    "keys": [
+     {
+      "key": "a"
+     },
+     {
+      "key": "b",
+      "format": "array[3]",
+      "length": 3
+     },
+     {
+      "key": "c",
+      "format": "object"
+     }
+    ],
+    "format": "object"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1/count?keysOnly",
+  "status": 200,
+  "body": {
+   "memory": {
+    "keys": []
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1/arr?keysOnly",
+  "status": 200,
+  "body": {
+   "memory": {
+    "format": "array[1200]"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1/buf?keysOnly",
+  "status": 200,
+  "body": {
+   "memory": {
+    "keys": [
+     {
+      "key": "0"
+     },
+     {
+      "key": "1"
+     }
+    ],
+    "format": "object"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1/mix?keysOnly",
+  "status": 200,
+  "body": {
+   "memory": {
+    "keys": [
+     {
+      "key": "n",
+      "format": "object"
+     },
+     {
+      "key": "d",
+      "format": "object"
+     },
+     {
+      "key": "s"
+     },
+     {
+      "key": "u"
+     },
+     {
+      "key": "a",
+      "format": "array[0]",
+      "length": 0
+     }
+    ],
+    "format": "object"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1/nul?keysOnly",
+  "status": 400,
+  "body": {
+   "code": "unexpected_error",
+   "message": "Cannot convert undefined or null to object"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1/missing?keysOnly",
+  "status": 200,
+  "body": {
+   "memory": {
+    "keys": []
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1/a..b?keysOnly",
+  "status": 200,
+  "body": {
+   "memory": {
+    "keys": []
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/nope?keysOnly",
+  "status": 200,
+  "body": {}
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/nope/x?keysOnly",
+  "status": 200,
+  "body": {}
+ },
+ {
+  "method": "GET",
+  "path": "/context/flow/f1/f.b?keysOnly",
+  "status": 200,
+  "body": {
+   "memory": {
+    "format": "array[2]"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1/count?store=nope&keysOnly",
+  "status": 404,
+  "body": {
+   "code": "not_found",
+   "message": "Error"
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/context/node/n1/count",
+  "status": 204,
+  "body": null
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1/count",
+  "status": 200,
+  "body": {
+   "msg": "(undefined)",
+   "format": "undefined"
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/context/node/n1/",
+  "status": 404,
+  "body": {
+   "code": "not_found",
+   "message": "Error"
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/context/node/n1/s?store=file",
+  "status": 204,
+  "body": null
+ },
+ {
+  "method": "GET",
+  "path": "/context/node/n1?store=file",
+  "status": 200,
+  "body": {
+   "file": {}
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/context/node/n1/x?store=nope",
+  "status": 404,
+  "body": {
+   "code": "not_found",
+   "message": "Error"
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/context/node/unknown/x",
+  "status": 204,
+  "body": null
+ },
+ {
+  "method": "DELETE",
+  "path": "/context/node/n1/a..b",
+  "status": 204,
+  "body": null
+ },
+ {
+  "method": "DELETE",
+  "path": "/context/global/g",
+  "status": 204,
+  "body": null
+ },
+ {
+  "method": "DELETE",
+  "path": "/context/global/seed",
+  "status": 204,
+  "body": null
+ },
+ {
+  "method": "GET",
+  "path": "/context/global",
+  "status": 200,
+  "body": {
+   "memory": {
+    "seed": {
+     "msg": "1",
+     "format": "number"
+    },
+    "os": {
+     "msg": "x",
+     "format": "string[1]"
+    }
+   },
+   "file": {
+    "seed": {
+     "msg": "2",
+     "format": "number"
+    }
+   }
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/context/flow/nope/x",
+  "status": 204,
+  "body": null
+ },
+ {
+  "method": "DELETE",
+  "path": "/context/flow/f1/f.a",
+  "status": 204,
+  "body": null
+ },
+ {
+  "method": "GET",
+  "path": "/context/flow/f1/f",
+  "status": 200,
+  "body": {
+   "msg": "{\"b\":[1,2]}",
+   "format": "Object"
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/context/global/",
+  "status": 404,
+  "body": {
+   "code": "not_found",
+   "message": "Error"
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/context/node/sfi/inSub",
+  "status": 204,
+  "body": null
+ },
+ {
+  "method": "GET",
+  "path": "/context/flow/sfi",
+  "status": 200,
+  "body": {
+   "memory": {},
+   "file": {}
+  }
+ }
+]

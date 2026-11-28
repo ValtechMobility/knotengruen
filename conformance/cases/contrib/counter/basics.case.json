@@ -1,0 +1,24 @@
+{
+  "name": "counter: editor defaults, missing config, decrement mode, string and fractional steps",
+  "flow": [
+    {"id": "t1", "type": "tab"},
+    {"id": "def", "z": "t1", "type": "counter", "name": "", "init": "0", "step": "1", "lower": null, "upper": null, "mode": "increment", "outputs": "1", "wires": [["out"]]},
+    {"id": "none", "z": "t1", "type": "counter", "wires": [["out"]]},
+    {"id": "dec", "z": "t1", "type": "counter", "name": "", "init": "10", "step": 2.5, "mode": "decrement", "outputs": 1, "wires": [["out"]]},
+    {"id": "ovr", "z": "t1", "type": "counter", "name": "", "init": 1, "wires": [["out"]]},
+    {"id": "c1", "z": "t1", "type": "catch", "scope": null, "uncaught": false, "wires": [["caught"]]},
+    {"id": "cp", "z": "t1", "type": "complete", "scope": ["def", "none", "dec", "ovr"], "uncaught": false, "wires": [["done"]]},
+    {"id": "out", "z": "t1", "type": "helper", "wires": []},
+    {"id": "caught", "z": "t1", "type": "helper", "wires": []},
+    {"id": "done", "z": "t1", "type": "helper", "wires": []}
+  ],
+  "steps": [
+    {"receive": "def", "msg": {"payload": "a", "n": "def"}},
+    {"receive": "def", "msg": {"payload": "b", "n": "def"}},
+    {"receive": "none", "msg": {"n": "none"}},
+    {"receive": "dec", "msg": {"n": "dec"}},
+    {"receive": "dec", "msg": {"n": "dec"}},
+    {"receive": "ovr", "msg": {"n": "ovr", "count": "old", "payload": 1}}
+  ],
+  "timeoutMs": 500
+}

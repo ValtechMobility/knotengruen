@@ -1,0 +1,219 @@
+{
+ "name": "gap: switch: between with num/str/msg/flow/global/env/prev bounds",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": [
+    {
+     "name": "MAXV",
+     "value": "20",
+     "type": "num"
+    }
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "ctx",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "lo",
+     "pt": "flow",
+     "to": "1",
+     "tot": "num"
+    },
+    {
+     "t": "set",
+     "p": "hi",
+     "pt": "global",
+     "to": "9",
+     "tot": "num"
+    }
+   ],
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "sw",
+   "type": "switch",
+   "property": "payload",
+   "propertyType": "msg",
+   "checkall": "true",
+   "outputs": 4,
+   "rules": [
+    {
+     "t": "btwn",
+     "v": "1",
+     "vt": "num",
+     "v2": "3",
+     "v2t": "num"
+    },
+    {
+     "t": "btwn",
+     "v": "a",
+     "vt": "str",
+     "v2": "c",
+     "v2t": "str"
+    },
+    {
+     "t": "btwn",
+     "v": "lo",
+     "vt": "flow",
+     "v2": "hi",
+     "v2t": "global"
+    },
+    {
+     "t": "btwn",
+     "v": "min",
+     "vt": "msg",
+     "v2": "MAXV",
+     "v2t": "env"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ],
+    [
+     "h2"
+    ],
+    [
+     "h3"
+    ],
+    [
+     "h4"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "sw2",
+   "type": "switch",
+   "property": "payload",
+   "propertyType": "msg",
+   "checkall": "true",
+   "outputs": 1,
+   "rules": [
+    {
+     "t": "btwn",
+     "v": "",
+     "vt": "prev",
+     "v2": "100",
+     "v2t": "num"
+    }
+   ],
+   "wires": [
+    [
+     "h5"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h3",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "h4",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 270,
+   "y": 320,
+   "id": "h5",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "ctx",
+   "msg": {}
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": 2,
+    "min": 0
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": "b",
+    "min": "a"
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": 3,
+    "min": 5
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": 10,
+    "min": 10
+   }
+  },
+  {
+   "receive": "sw2",
+   "msg": {
+    "payload": 5
+   }
+  },
+  {
+   "receive": "sw2",
+   "msg": {
+    "payload": 7
+   }
+  },
+  {
+   "receive": "sw2",
+   "msg": {
+    "payload": 6
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

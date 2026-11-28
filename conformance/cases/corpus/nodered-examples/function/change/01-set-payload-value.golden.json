@@ -1,0 +1,12 @@
+{
+  "messages": [
+    {
+      "node": "6b23a342.86d9cc",
+      "msg": {
+        "payload": "Hello World!",
+        "topic": ""
+      }
+    }
+  ],
+  "errors": []
+}

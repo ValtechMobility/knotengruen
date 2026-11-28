@@ -1,0 +1,97 @@
+{
+ "name": "gap: deploy: a nodes deploy that only rewires a node keeps it running; its pending message takes the new wire",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "dl",
+   "type": "delay",
+   "pauseType": "delay",
+   "timeout": "300",
+   "timeoutUnits": "milliseconds",
+   "drop": false,
+   "outputs": 1,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "dl",
+   "msg": {
+    "payload": "rewired"
+   }
+  },
+  {
+   "deploy": [
+    {
+     "id": "t1",
+     "type": "tab",
+     "label": "Flow 1",
+     "env": []
+    },
+    {
+     "z": "t1",
+     "x": 200,
+     "y": 40,
+     "id": "dl",
+     "type": "delay",
+     "pauseType": "delay",
+     "timeout": "300",
+     "timeoutUnits": "milliseconds",
+     "drop": false,
+     "outputs": 1,
+     "wires": [
+      [
+       "h2"
+      ]
+     ]
+    },
+    {
+     "z": "t1",
+     "x": 210,
+     "y": 80,
+     "id": "h1",
+     "type": "helper",
+     "wires": []
+    },
+    {
+     "z": "t1",
+     "x": 220,
+     "y": 120,
+     "id": "h2",
+     "type": "helper",
+     "wires": []
+    }
+   ],
+   "deployType": "nodes"
+  }
+ ],
+ "timeoutMs": 800
+}

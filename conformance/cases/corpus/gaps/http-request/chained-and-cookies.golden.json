@@ -1,0 +1,69 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "statusCode": 200,
+        "responseUrl": "http://127.0.0.1:18321/echo",
+        "payload": {
+          "method": "GET",
+          "path": "/echo",
+          "query": {},
+          "contentType": null,
+          "body": "",
+          "headers": {}
+        },
+        "redirectList": [],
+        "retry": 0,
+        "headers": {
+          "content-type": "application/json",
+          "content-length": "84",
+          "connection": "close",
+          "x-node-red-request-node": "6cb3f5ba"
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "cookies": {
+          "plain": "v 1",
+          "obj": {
+            "value": "a=b"
+          },
+          "raw": {
+            "value": "a%20b",
+            "encode": false
+          },
+          "gone": null
+        },
+        "headers": {
+          "content-type": "application/json",
+          "content-length": "142",
+          "connection": "close",
+          "x-node-red-request-node": "4c19a1dc"
+        },
+        "statusCode": 200,
+        "responseUrl": "http://127.0.0.1:18321/echo",
+        "payload": {
+          "method": "GET",
+          "path": "/echo",
+          "query": {},
+          "contentType": null,
+          "body": "",
+          "headers": {
+            "cookie": "fromheader=1; plain=v%201; obj=a%3Db; raw=a%20b"
+          }
+        },
+        "redirectList": [],
+        "retry": 0
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "ck",
+      "error": "TypeError: argument val is invalid"
+    }
+  ]
+}

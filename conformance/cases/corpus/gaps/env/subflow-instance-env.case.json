@@ -1,0 +1,161 @@
+{
+ "name": "gap: env: subflow instance env overrides template env; template env and $parent fall back",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": [
+    {
+     "name": "T",
+     "value": "tab",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "id": "sf",
+   "type": "subflow",
+   "name": "SF",
+   "info": "",
+   "in": [
+    {
+     "x": 50,
+     "y": 30,
+     "wires": [
+      {
+       "id": "sf-n"
+      }
+     ]
+    }
+   ],
+   "out": [
+    {
+     "x": 300,
+     "y": 30,
+     "wires": [
+      {
+       "id": "sf-n",
+       "port": 0
+      }
+     ]
+    }
+   ],
+   "env": [
+    {
+     "name": "A",
+     "value": "template",
+     "type": "str"
+    },
+    {
+     "name": "B",
+     "value": "2",
+     "type": "num"
+    },
+    {
+     "name": "C",
+     "value": "T",
+     "type": "env"
+    }
+   ]
+  },
+  {
+   "z": "sf",
+   "x": 210,
+   "y": 80,
+   "id": "sf-n",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "A",
+     "tot": "env"
+    },
+    {
+     "t": "set",
+     "p": "b",
+     "pt": "msg",
+     "to": "B",
+     "tot": "env"
+    },
+    {
+     "t": "set",
+     "p": "c",
+     "pt": "msg",
+     "to": "C",
+     "tot": "env"
+    },
+    {
+     "t": "set",
+     "p": "t",
+     "pt": "msg",
+     "to": "T",
+     "tot": "env"
+    },
+    {
+     "t": "set",
+     "p": "p",
+     "pt": "msg",
+     "to": "$parent.T",
+     "tot": "env"
+    }
+   ],
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "i1",
+   "type": "subflow:sf",
+   "env": [
+    {
+     "name": "A",
+     "value": "instance",
+     "type": "str"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "i2",
+   "type": "subflow:sf",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "i1",
+   "msg": {}
+  },
+  {
+   "receive": "i2",
+   "msg": {}
+  }
+ ],
+ "expectCount": 2,
+ "timeoutMs": 500
+}

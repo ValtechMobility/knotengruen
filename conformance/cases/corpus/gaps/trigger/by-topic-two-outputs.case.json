@@ -1,0 +1,87 @@
+{
+ "name": "gap: trigger: bytopic with custom topic property and two outputs",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "t",
+   "type": "trigger",
+   "op1": "",
+   "op1type": "pay",
+   "op2": "timeout",
+   "op2type": "str",
+   "duration": "60",
+   "extend": false,
+   "units": "ms",
+   "reset": "",
+   "bytopic": "topic",
+   "topic": "key",
+   "outputs": 2,
+   "wires": [
+    [
+     "h1"
+    ],
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "t",
+   "msg": {
+    "key": "a",
+    "payload": 1
+   }
+  },
+  {
+   "receive": "t",
+   "msg": {
+    "key": "b",
+    "payload": 2
+   }
+  },
+  {
+   "receive": "t",
+   "msg": {
+    "key": "a",
+    "payload": 3
+   }
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "t",
+   "msg": {
+    "key": "b",
+    "reset": true
+   }
+  }
+ ],
+ "timeoutMs": 400
+}

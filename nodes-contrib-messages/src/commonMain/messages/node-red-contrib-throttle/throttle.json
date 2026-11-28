@@ -1,0 +1,10 @@
+{
+    "throttle": {
+        "errors": {
+            "time-limit-nan": "time limit is not numeric",
+            "count-limit-nan": "count limit is not numeric",
+            "block-size-nan": "block size is not numeric",
+            "unknown-type": "unknown throttle type '__type__'"
+        }
+    }
+}

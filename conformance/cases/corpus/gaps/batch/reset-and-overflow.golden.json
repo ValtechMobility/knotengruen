@@ -1,0 +1,47 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 2,
+        "parts": {
+          "id": "4a3af257c547dc20",
+          "index": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 3,
+        "parts": {
+          "id": "4a3af257c547dc20",
+          "index": 1,
+          "count": 3
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": 4,
+        "parts": {
+          "id": "4a3af257c547dc20",
+          "index": 2,
+          "count": 3
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "bo",
+      "error": "batch.too-many"
+    },
+    {
+      "node": "bk",
+      "error": "batch.no-parts"
+    }
+  ]
+}

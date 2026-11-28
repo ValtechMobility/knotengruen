@@ -1,0 +1,12 @@
+{
+  "messages": [
+    {
+      "node": "9a0150e8.6d0b3",
+      "msg": {
+        "payload": "Started!",
+        "topic": ""
+      }
+    }
+  ],
+  "errors": []
+}

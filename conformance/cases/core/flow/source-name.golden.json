@@ -1,0 +1,154 @@
+{
+  "messages": [
+    {
+      "node": "ho",
+      "msg": {
+        "payload": 1,
+        "complete": {
+          "source": {
+            "id": "de",
+            "type": "debug",
+            "name": ""
+          }
+        }
+      }
+    },
+    {
+      "node": "hs",
+      "msg": {
+        "status": {
+          "fill": "blue",
+          "shape": "ring",
+          "text": "1",
+          "source": {
+            "id": "de",
+            "type": "debug",
+            "name": ""
+          }
+        }
+      }
+    },
+    {
+      "node": "hs",
+      "msg": {
+        "status": {
+          "fill": "blue",
+          "shape": "ring",
+          "text": "1",
+          "source": {
+            "id": "dm",
+            "type": "debug"
+          }
+        }
+      }
+    },
+    {
+      "node": "hs",
+      "msg": {
+        "status": {
+          "fill": "blue",
+          "shape": "ring",
+          "text": "1",
+          "source": {
+            "id": "dn",
+            "type": "debug",
+            "name": 0
+          }
+        }
+      }
+    },
+    {
+      "node": "hc",
+      "msg": {
+        "payload": 4,
+        "error": {
+          "message": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+          "source": {
+            "id": "te",
+            "type": "template",
+            "name": "",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "hc",
+      "msg": {
+        "payload": 5,
+        "error": {
+          "message": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+          "source": {
+            "id": "tn",
+            "type": "template",
+            "name": "T",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "ho",
+      "msg": {
+        "payload": 6,
+        "complete": {
+          "source": {
+            "id": "ye",
+            "type": "delay",
+            "name": ""
+          }
+        }
+      }
+    },
+    {
+      "node": "ho",
+      "msg": {
+        "payload": 7,
+        "x": 1,
+        "complete": {
+          "source": {
+            "id": "ce",
+            "type": "change"
+          }
+        }
+      }
+    },
+    {
+      "node": "ho",
+      "msg": {
+        "payload": 8,
+        "x": 1,
+        "complete": {
+          "source": {
+            "id": "cn",
+            "type": "change",
+            "name": 7
+          }
+        }
+      }
+    },
+    {
+      "node": "ho",
+      "msg": {
+        "payload": 9,
+        "x": 1,
+        "complete": {
+          "source": {
+            "id": "cz",
+            "type": "change"
+          }
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "te",
+      "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    },
+    {
+      "node": "tn",
+      "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    }
+  ]
+}

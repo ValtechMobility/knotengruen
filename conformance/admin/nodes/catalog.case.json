@@ -1,0 +1,147 @@
+{
+ "name": "node catalog: module and set info, configs, messages, palette management",
+ "flow": [],
+ "steps": [
+  {
+   "request": "GET /nodes/node-red",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "GET /nodes/node-red/inject",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "GET /nodes/node-red/inject",
+   "headers": {
+    "Accept": "text/html",
+    "Accept-Language": "en-US"
+   }
+  },
+  {
+   "request": "GET /nodes/node-red/inject",
+   "headers": {
+    "Accept": "text/html",
+    "Accept-Language": "de;q=0.8, fr;q=0.9"
+   }
+  },
+  {
+   "request": "GET /nodes/node-red/split",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "GET /nodes/node-red/httprequest",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "GET /nodes/node-red/nope",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "GET /nodes/nope",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "GET /nodes/node-red-contrib-counter",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "GET /nodes/node-red-contrib-counter/counter",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "GET /nodes/node-red-contrib-throttle/throttle",
+   "headers": {
+    "Accept": "text/html"
+   }
+  },
+  {
+   "request": "GET /nodes/node-red/inject/messages?lng=en-US",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "GET /nodes/node-red-contrib-counter/counter/messages?lng=en-US",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "GET /nodes/messages?lng=de",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  {
+   "request": "GET /nodes",
+   "headers": {
+    "Accept": "text/html",
+    "Accept-Language": "de"
+   }
+  },
+  {
+   "request": "POST /nodes",
+   "body": {
+    "module": "node-red-contrib-x"
+   },
+   "divergence": {
+    "reason": "COMPATIBILITY \u00a72 Admin API: palette manager (install/remove/enable/disable) \u2014 routes answer 400 unsupported"
+   },
+   "knotengruen": {
+    "status": 400,
+    "contentType": "application/json; charset=utf-8",
+    "json": {
+     "code": "unsupported",
+     "message": "unsupported: palette management"
+    }
+   }
+  },
+  {
+   "request": "PUT /nodes/node-red/inject",
+   "body": {
+    "enabled": false
+   },
+   "divergence": {
+    "reason": "COMPATIBILITY \u00a72 Admin API: palette manager (install/remove/enable/disable) \u2014 routes answer 400 unsupported"
+   },
+   "knotengruen": {
+    "status": 400,
+    "contentType": "application/json; charset=utf-8",
+    "json": {
+     "code": "unsupported",
+     "message": "unsupported: palette management"
+    }
+   }
+  },
+  {
+   "request": "DELETE /nodes/node-red-contrib-counter",
+   "divergence": {
+    "reason": "COMPATIBILITY \u00a72 Admin API: palette manager (install/remove/enable/disable) \u2014 routes answer 400 unsupported"
+   },
+   "knotengruen": {
+    "status": 400,
+    "contentType": "application/json; charset=utf-8",
+    "json": {
+     "code": "unsupported",
+     "message": "unsupported: palette management"
+    }
+   }
+  }
+ ]
+}

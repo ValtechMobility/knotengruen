@@ -1,0 +1,193 @@
+{
+ "name": "gap: date: typed input date: timestamp, iso, object and moment formats at 2021-01-03T00:05:09.007Z (UTC)",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "c",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "payload",
+     "pt": "msg",
+     "to": "",
+     "tot": "date"
+    },
+    {
+     "t": "set",
+     "p": "iso",
+     "pt": "msg",
+     "to": "iso",
+     "tot": "date"
+    },
+    {
+     "t": "set",
+     "p": "obj",
+     "pt": "msg",
+     "to": "object",
+     "tot": "date"
+    },
+    {
+     "t": "set",
+     "p": "f0",
+     "pt": "msg",
+     "to": "YYYY-MM-DD HH:mm:ss.SSS",
+     "tot": "date"
+    },
+    {
+     "t": "set",
+     "p": "f1",
+     "pt": "msg",
+     "to": "Y YY YYYYY YYYYYY y yyyy yo",
+     "tot": "date"
+    },
+    {
+     "t": "set",
+     "p": "f2",
+     "pt": "msg",
+     "to": "M Mo MMM MMMM Q Qo",
+     "tot": "date"
+    },
+    {
+     "t": "set",
+     "p": "f3",
+     "pt": "msg",
+     "to": "D Do DD DDD DDDo DDDD",
+     "tot": "date"
+    },
+    {
+     "t": "set",
+     "p": "f4",
+     "pt": "msg",
+     "to": "d do dd ddd dddd e E",
+     "tot": "date"
+    },
+    {
+     "t": "set",
+     "p": "f5",
+     "pt": "msg",
+     "to": "w wo ww W Wo WW gg gggg ggggg GG GGGG GGGGG",
+     "tot": "date"
+    },
+    {
+     "t": "set",
+     "p": "f6",
+     "pt": "msg",
+     "to": "H HH h hh k kk a A",
+     "tot": "date"
+    },
+    {
+     "t": "set",
+     "p": "f7",
+     "pt": "msg",
+     "to": "m mm s ss S SS SSS SSSS SSSSSSSSS",
+     "tot": "date"
+    },
+    {
+     "t": "set",
+     "p": "f8",
+     "pt": "msg",
+     "to": "Z ZZ X x",
+     "tot": "date"
+    },
+    {
+     "t": "set",
+     "p": "f9",
+     "pt": "msg",
+     "to": "LT LTS L LL LLL LLLL l ll lll llll",
+     "tot": "date"
+    },
+    {
+     "t": "set",
+     "p": "f10",
+     "pt": "msg",
+     "to": "[Today is] dddd [[x]] \\Y",
+     "tot": "date"
+    },
+    {
+     "t": "set",
+     "p": "f11",
+     "pt": "msg",
+     "to": "NNNNN NNNN N",
+     "tot": "date"
+    },
+    {
+     "t": "set",
+     "p": "f12",
+     "pt": "msg",
+     "to": "zz z",
+     "tot": "date"
+    },
+    {
+     "t": "set",
+     "p": "f13",
+     "pt": "msg",
+     "to": "hmm hmmss Hmm Hmmss",
+     "tot": "date"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "in",
+   "type": "inject",
+   "props": [
+    {
+     "p": "payload",
+     "v": "dddd, MMMM Do YYYY",
+     "vt": "date"
+    },
+    {
+     "p": "ts",
+     "v": "",
+     "vt": "date"
+    }
+   ],
+   "repeat": "",
+   "crontab": "",
+   "once": false,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "c",
+   "msg": {}
+  },
+  {
+   "receive": "in",
+   "msg": {}
+  }
+ ],
+ "expectCount": 2,
+ "now": 1609632309007,
+ "timeZone": "UTC",
+ "timeoutMs": 500
+}

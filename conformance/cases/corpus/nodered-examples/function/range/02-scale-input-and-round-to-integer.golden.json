@@ -1,0 +1,26 @@
+{
+  "messages": [
+    {
+      "node": "50991e7e.2ed24",
+      "msg": {
+        "payload": 0,
+        "topic": ""
+      }
+    },
+    {
+      "node": "50991e7e.2ed24",
+      "msg": {
+        "payload": 142,
+        "topic": ""
+      }
+    },
+    {
+      "node": "50991e7e.2ed24",
+      "msg": {
+        "payload": 1408,
+        "topic": ""
+      }
+    }
+  ],
+  "errors": []
+}

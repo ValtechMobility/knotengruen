@@ -1,0 +1,195 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "a",
+        "parts": {
+          "id": "3a7abf046e8c116e",
+          "type": "string",
+          "ch": [
+            0
+          ],
+          "index": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "bc",
+        "parts": {
+          "id": "3a7abf046e8c116e",
+          "type": "string",
+          "ch": [
+            0
+          ],
+          "index": 1,
+          "count": 3
+        }
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "",
+        "parts": {
+          "id": "3a7abf046e8c116e",
+          "type": "string",
+          "ch": [
+            0
+          ],
+          "index": 2,
+          "count": 3
+        }
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": [
+          1,
+          2
+        ],
+        "parts": {
+          "id": "4d8f509ca39a8310",
+          "type": "array",
+          "count": 3,
+          "len": 2,
+          "index": 0
+        }
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": [
+          3,
+          4
+        ],
+        "parts": {
+          "id": "4d8f509ca39a8310",
+          "type": "array",
+          "count": 3,
+          "len": 2,
+          "index": 1
+        }
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": [
+          5
+        ],
+        "parts": {
+          "id": "4d8f509ca39a8310",
+          "type": "array",
+          "count": 3,
+          "len": 2,
+          "index": 2
+        }
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "payload": 1,
+        "parts": {
+          "id": "585819001c11bcda",
+          "type": "object",
+          "key": "x",
+          "index": 0,
+          "count": 2
+        },
+        "key": "x"
+      }
+    },
+    {
+      "node": "h3",
+      "msg": {
+        "payload": "two",
+        "parts": {
+          "id": "585819001c11bcda",
+          "type": "object",
+          "key": "y",
+          "index": 1,
+          "count": 2
+        },
+        "key": "y"
+      }
+    },
+    {
+      "node": "h4",
+      "msg": {
+        "data": "l1",
+        "parts": {
+          "id": "3695b8be07a685e7",
+          "property": "data",
+          "type": "string",
+          "ch": "\n",
+          "index": 0,
+          "count": 2
+        }
+      }
+    },
+    {
+      "node": "h4",
+      "msg": {
+        "data": "l2",
+        "parts": {
+          "id": "3695b8be07a685e7",
+          "property": "data",
+          "type": "string",
+          "ch": "\n",
+          "index": 1,
+          "count": 2
+        }
+      }
+    },
+    {
+      "node": "h5",
+      "msg": {
+        "payload": "abc",
+        "parts": {
+          "id": "624963aeafa54022",
+          "type": "string",
+          "ch": "",
+          "len": 3,
+          "count": 3,
+          "index": 0
+        }
+      }
+    },
+    {
+      "node": "h5",
+      "msg": {
+        "payload": "def",
+        "parts": {
+          "id": "624963aeafa54022",
+          "type": "string",
+          "ch": "",
+          "len": 3,
+          "count": 3,
+          "index": 1
+        }
+      }
+    },
+    {
+      "node": "h5",
+      "msg": {
+        "payload": "gh",
+        "parts": {
+          "id": "624963aeafa54022",
+          "type": "string",
+          "ch": "",
+          "len": 3,
+          "count": 3,
+          "index": 2
+        }
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,8 @@
+{
+  "name": "knotengruen-node-consumer",
+  "private": true,
+  "description": "Out-of-tree consumer test of the packed knotengruen-runtime npm package",
+  "scripts": {
+    "test": "node run.js ../../host-node-runtime/build/npm/knotengruen-runtime-0.1.0-SNAPSHOT.tgz"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "p",
+        "g": {
+          "o": 1
+        },
+        "back": "p"
+      }
+    }
+  ],
+  "errors": []
+}

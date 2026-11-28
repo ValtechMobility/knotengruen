@@ -1,0 +1,79 @@
+{
+ "name": "gap: trigger: legacy op1type/op2type \"val\" and missing types",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "t",
+   "type": "trigger",
+   "op1": "1",
+   "op2": "0",
+   "op1type": "val",
+   "op2type": "val",
+   "duration": "50",
+   "extend": false,
+   "units": "ms",
+   "reset": "",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "t2",
+   "type": "trigger",
+   "op1": "true",
+   "op2": "false",
+   "duration": "50",
+   "extend": "false",
+   "units": "ms",
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "t",
+   "msg": {
+    "payload": "x"
+   }
+  },
+  {
+   "receive": "t2",
+   "msg": {
+    "payload": "y"
+   }
+  }
+ ],
+ "timeoutMs": 300
+}

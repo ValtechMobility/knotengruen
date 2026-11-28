@@ -1,0 +1,126 @@
+{
+ "name": "gap: join: automatic join of split string/array/object",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "s1",
+   "type": "split",
+   "splt": "\\n",
+   "spltType": "str",
+   "arraySplt": 1,
+   "arraySpltType": "len",
+   "stream": false,
+   "addname": "",
+   "property": "payload",
+   "wires": [
+    [
+     "ja"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "s2",
+   "type": "split",
+   "splt": "\\n",
+   "spltType": "str",
+   "arraySplt": 1,
+   "arraySpltType": "len",
+   "stream": false,
+   "addname": "",
+   "property": "payload",
+   "wires": [
+    [
+     "ja"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "s3",
+   "type": "split",
+   "splt": "\\n",
+   "spltType": "str",
+   "arraySplt": 1,
+   "arraySpltType": "len",
+   "stream": false,
+   "addname": "",
+   "property": "payload",
+   "wires": [
+    [
+     "ja"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "ja",
+   "type": "join",
+   "mode": "auto",
+   "build": "object",
+   "property": "payload",
+   "propertyType": "msg",
+   "key": "topic",
+   "joiner": "\\n",
+   "joinerType": "str",
+   "accumulate": "false",
+   "timeout": "",
+   "count": "",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "s1",
+   "msg": {
+    "payload": "a\nb"
+   }
+  },
+  {
+   "receive": "s2",
+   "msg": {
+    "payload": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "receive": "s3",
+   "msg": {
+    "payload": {
+     "k": "v",
+     "n": 1
+    }
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

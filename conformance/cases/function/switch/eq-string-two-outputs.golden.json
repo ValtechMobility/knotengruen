@@ -1,0 +1,18 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "a"
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": "b",
+        "n": 1.5
+      }
+    }
+  ],
+  "errors": []
+}

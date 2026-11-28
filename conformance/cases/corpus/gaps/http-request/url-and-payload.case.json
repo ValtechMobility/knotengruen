@@ -1,0 +1,203 @@
+{
+ "name": "gap: http-request: url from msg, mustache url, paytoqs query, headers from config and msg",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "m",
+   "type": "http request",
+   "method": "GET",
+   "ret": "txt",
+   "paytoqs": "ignore",
+   "url": "",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "mu",
+   "type": "http request",
+   "method": "GET",
+   "ret": "obj",
+   "paytoqs": "ignore",
+   "url": "http://127.0.0.1:18321/{{{path}}}?x={{x}}",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "q",
+   "type": "http request",
+   "method": "GET",
+   "ret": "obj",
+   "paytoqs": "query",
+   "url": "http://127.0.0.1:18321/echo?fixed=1",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "hd",
+   "type": "http request",
+   "method": "GET",
+   "ret": "obj",
+   "paytoqs": "ignore",
+   "url": "http://127.0.0.1:18321/echo",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [
+    {
+     "keyType": "other",
+     "keyValue": "X-Custom",
+     "valueType": "other",
+     "valueValue": "cfg"
+    },
+    {
+     "keyType": "Accept",
+     "keyValue": "",
+     "valueType": "msg",
+     "valueValue": "acc"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "legacy",
+   "type": "http request",
+   "method": "GET",
+   "ret": "obj",
+   "paytoqs": true,
+   "url": "http://127.0.0.1:18321/echo",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "m",
+   "msg": {
+    "url": "http://127.0.0.1:18321/text"
+   }
+  },
+  {
+   "awaitCount": 1
+  },
+  {
+   "receive": "mu",
+   "msg": {
+    "path": "echo",
+    "x": "a b"
+   }
+  },
+  {
+   "awaitCount": 2
+  },
+  {
+   "receive": "q",
+   "msg": {
+    "payload": {
+     "a": 1,
+     "b": "two"
+    }
+   }
+  },
+  {
+   "awaitCount": 3
+  },
+  {
+   "receive": "hd",
+   "msg": {
+    "acc": "text/plain",
+    "headers": {
+     "x-msg-header": "m"
+    }
+   }
+  },
+  {
+   "awaitCount": 4
+  },
+  {
+   "receive": "legacy",
+   "msg": {
+    "payload": {
+     "l": 1
+    }
+   }
+  }
+ ],
+ "expectCount": 5,
+ "timeoutMs": 3000,
+ "requires": "http-test-server"
+}

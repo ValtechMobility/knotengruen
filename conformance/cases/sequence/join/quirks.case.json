@@ -1,0 +1,31 @@
+{
+  "name": "join: auto string with array ch, buffer type errors, merged non-objects, object without key, index as string, restart/complete, propertyType full",
+  "flow": [
+    { "id": "j1", "type": "join", "mode": "auto", "wires": [["h1"]] },
+    { "id": "j2", "type": "join", "mode": "custom", "build": "buffer", "joiner": "-", "count": 2, "wires": [["h2"]] },
+    { "id": "j3", "type": "join", "mode": "custom", "build": "merged", "count": 2, "wires": [["h3"]] },
+    { "id": "j4", "type": "join", "mode": "custom", "build": "object", "key": "k", "count": "", "wires": [["h4"]] },
+    { "id": "j5", "type": "join", "mode": "custom", "build": "string", "joiner": "\\n", "count": 3, "propertyType": "full", "wires": [["h5"]] },
+    { "id": "h1", "type": "helper" }, { "id": "h2", "type": "helper" }, { "id": "h3", "type": "helper" },
+    { "id": "h4", "type": "helper" }, { "id": "h5", "type": "helper" }
+  ],
+  "steps": [
+    { "receive": "j1", "msg": { "payload": "a", "parts": { "id": "s", "type": "string", "ch": [52], "index": 0, "count": 2 } } },
+    { "receive": "j1", "msg": { "payload": "b", "parts": { "id": "s", "type": "string", "ch": [52], "index": "1", "count": 2 } } },
+    { "receive": "j1", "msg": { "payload": "c", "parts": { "id": "t", "type": "array", "index": 0, "count": 2, "parts": { "id": "outer", "index": 7 } } } },
+    { "receive": "j1", "msg": { "payload": "d", "parts": { "id": "t", "type": "array", "index": 1 } } },
+    { "receive": "j1", "msg": { "payload": "e", "parts": { "id": "u", "type": "object", "index": 0, "count": 1 } } },
+    { "receive": "j2", "msg": { "payload": 5 } },
+    { "receive": "j2", "msg": { "payload": "ab" } },
+    { "receive": "j2", "msg": { "payload": [65, 66] } },
+    { "receive": "j3", "msg": { "payload": "str" } },
+    { "receive": "j3", "msg": { "payload": { "a": 1 }, "complete": true } },
+    { "receive": "j4", "msg": { "payload": 1, "k": "x", "parts": { "id": "g", "count": 2 } } },
+    { "receive": "j4", "msg": { "payload": 2 } },
+    { "receive": "j4", "msg": { "payload": 3, "k": "y", "parts": { "id": "g", "count": 2 } } },
+    { "receive": "j5", "msg": { "payload": "p", "topic": "t1" } },
+    { "receive": "j5", "msg": { "payload": "q" } },
+    { "receive": "j5", "msg": { "payload": "r", "topic": "t3" } }
+  ],
+  "timeoutMs": 300
+}

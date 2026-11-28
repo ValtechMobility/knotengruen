@@ -1,0 +1,97 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": {
+          "v": "a&quot;b\\c\nd",
+          "n": 15,
+          "o": [
+            1,
+            {
+              "x": 2
+            }
+          ]
+        },
+        "num": 15,
+        "obj": "[1,{\"x\":2}]"
+      }
+    },
+    {
+      "node": "h1",
+      "msg": {
+        "payload": [
+          1,
+          2500,
+          true,
+          null,
+          "é"
+        ],
+        "num": 16,
+        "obj": "[1,{\"x\":2}]"
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "j0",
+      "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    },
+    {
+      "node": "j1",
+      "error": "Expected double-quoted property name in JSON at position 7 (line 1 column 8)"
+    },
+    {
+      "node": "j2",
+      "error": "Expected ',' or ']' after array element in JSON at position 4 (line 1 column 5)"
+    },
+    {
+      "node": "j3",
+      "error": "Unexpected token ']', \"[1,2,]\" is not valid JSON"
+    },
+    {
+      "node": "j4",
+      "error": "Expected ':' after property name in JSON at position 5 (line 1 column 6)"
+    },
+    {
+      "node": "j5",
+      "error": "Unterminated string in JSON at position 4 (line 1 column 5)"
+    },
+    {
+      "node": "j6",
+      "error": "No number after minus sign in JSON at position 1 (line 1 column 2)"
+    },
+    {
+      "node": "j7",
+      "error": "Unterminated fractional number in JSON at position 2 (line 1 column 3)"
+    },
+    {
+      "node": "j8",
+      "error": "Unexpected number in JSON at position 1 (line 1 column 2)"
+    },
+    {
+      "node": "j9",
+      "error": "Unexpected end of JSON input"
+    },
+    {
+      "node": "j10",
+      "error": "Unexpected token 'x', \"x\" is not valid JSON"
+    },
+    {
+      "node": "j11",
+      "error": "Unexpected token 'a', \"abcdefghij\"... is not valid JSON"
+    },
+    {
+      "node": "j12",
+      "error": "Unexpected non-whitespace character after JSON at position 8 (line 1 column 9)"
+    },
+    {
+      "node": "j13",
+      "error": "\"undefined\" is not valid JSON"
+    },
+    {
+      "node": "j14",
+      "error": "Unexpected end of JSON input"
+    }
+  ]
+}

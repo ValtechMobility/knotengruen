@@ -1,0 +1,19 @@
+{
+  "name": "sort: mixed values, numbers as strings, descending, undefined count, non-array property",
+  "flow": [
+    { "id": "s1", "type": "sort", "targetType": "msg", "target": "payload", "order": "ascending", "as_num": false, "wires": [["h1"]] },
+    { "id": "s2", "type": "sort", "targetType": "msg", "target": "payload", "order": "descending", "as_num": true, "wires": [["h1"]] },
+    { "id": "s3", "type": "sort", "targetType": "seq", "seqKey": "v", "seqKeyType": "msg", "order": "descending", "wires": [["h2"]] },
+    { "id": "h1", "type": "helper" }, { "id": "h2", "type": "helper" }
+  ],
+  "steps": [
+    { "receive": "s1", "msg": { "payload": [10, 9, "8", "a", null, true, 1.5, "B", [2, 1], { "x": 1 }] } },
+    { "receive": "s2", "msg": { "payload": ["10", "9", "x", 3, null, "", "1e1"] } },
+    { "receive": "s1", "msg": { "payload": "not an array" } },
+    { "receive": "s3", "msg": { "v": 2, "parts": { "id": "g", "index": 0 } } },
+    { "receive": "s3", "msg": { "v": 5, "parts": { "id": "g", "index": 1 } } },
+    { "receive": "s3", "msg": { "v": 3, "parts": { "id": "g", "index": 2, "count": 3 } } },
+    { "receive": "s3", "msg": { "v": 1, "parts": { "id": "h" } } }
+  ],
+  "timeoutMs": 300
+}

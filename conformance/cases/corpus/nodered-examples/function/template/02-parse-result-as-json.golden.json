@@ -1,0 +1,15 @@
+{
+  "messages": [
+    {
+      "node": "baf2e48.2b97418",
+      "msg": {
+        "payload": {
+          "key": "message",
+          "value": "Hello, World!"
+        },
+        "topic": "message"
+      }
+    }
+  ],
+  "errors": []
+}

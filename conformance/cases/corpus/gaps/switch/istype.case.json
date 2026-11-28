@@ -1,0 +1,236 @@
+{
+ "name": "gap: switch: istype boolean/array/buffer/object/json/undefined/null/string/number",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "sw",
+   "type": "switch",
+   "property": "payload",
+   "propertyType": "msg",
+   "checkall": "false",
+   "outputs": 9,
+   "rules": [
+    {
+     "t": "istype",
+     "v": "boolean",
+     "vt": "boolean"
+    },
+    {
+     "t": "istype",
+     "v": "array",
+     "vt": "array"
+    },
+    {
+     "t": "istype",
+     "v": "buffer",
+     "vt": "buffer"
+    },
+    {
+     "t": "istype",
+     "v": "object",
+     "vt": "object"
+    },
+    {
+     "t": "istype",
+     "v": "json",
+     "vt": "json"
+    },
+    {
+     "t": "istype",
+     "v": "undefined",
+     "vt": "undefined"
+    },
+    {
+     "t": "istype",
+     "v": "null",
+     "vt": "null"
+    },
+    {
+     "t": "istype",
+     "v": "string",
+     "vt": "string"
+    },
+    {
+     "t": "istype",
+     "v": "number",
+     "vt": "number"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ],
+    [
+     "h2"
+    ],
+    [
+     "h3"
+    ],
+    [
+     "h4"
+    ],
+    [
+     "h5"
+    ],
+    [
+     "h6"
+    ],
+    [
+     "h7"
+    ],
+    [
+     "h8"
+    ],
+    [
+     "h9"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h3",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h4",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h5",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "h6",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 270,
+   "y": 320,
+   "id": "h7",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 280,
+   "y": 360,
+   "id": "h8",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 290,
+   "y": 400,
+   "id": "h9",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": true
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": [
+     1
+    ]
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": {
+     "type": "Buffer",
+     "data": [
+      1,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": {
+     "a": 1
+    }
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": "{\"a\":1}"
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {}
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": null
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": "plain"
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": 3
+   }
+  }
+ ],
+ "note": "the buffer step sends {type:\"Buffer\",data:[..]}: with the test helper this stays a plain object (no Buffer revival)",
+ "timeoutMs": 500
+}

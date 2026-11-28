@@ -1,0 +1,67 @@
+{
+  "messages": [
+    {
+      "node": "second",
+      "msg": {
+        "payload": 1,
+        "topic": "a"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 2,
+        "topic": "a"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 3,
+        "topic": "b"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 4,
+        "topic": "_none_"
+      }
+    },
+    {
+      "node": "caught",
+      "msg": {
+        "payload": 4,
+        "topic": "_none_",
+        "error": {
+          "message": "TypeError: Cannot read properties of undefined (reading 'msg')",
+          "source": {
+            "id": "d1",
+            "type": "delay",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "node": "second",
+      "msg": {
+        "payload": 5,
+        "topic": "c"
+      }
+    },
+    {
+      "node": "out",
+      "msg": {
+        "payload": 6,
+        "topic": "c"
+      }
+    }
+  ],
+  "errors": [
+    {
+      "node": "d1",
+      "error": "TypeError: Cannot read properties of undefined (reading 'msg')"
+    }
+  ]
+}

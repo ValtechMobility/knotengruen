@@ -1,0 +1,17 @@
+{
+ "rulesApplied": [],
+ "steps": [
+  {
+   "status": 200,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "state": "start"
+   }
+  },
+  {
+   "status": 404,
+   "contentType": "text/html; charset=utf-8",
+   "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /flows/state</pre>\n</body>\n</html>\n"
+  }
+ ]
+}

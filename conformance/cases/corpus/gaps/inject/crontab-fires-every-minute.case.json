@@ -1,0 +1,47 @@
+{
+ "name": "gap: inject: crontab \"* * * * *\" fires at the next matching minute",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "in",
+   "type": "inject",
+   "props": [
+    {
+     "p": "payload",
+     "v": "cron",
+     "vt": "str"
+    }
+   ],
+   "repeat": "",
+   "crontab": "* * * * *",
+   "once": false,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [],
+ "expectCount": 1,
+ "timeoutMs": 1500,
+ "now": 1718452859900,
+ "nowAdvances": true,
+ "timeZone": "UTC"
+}

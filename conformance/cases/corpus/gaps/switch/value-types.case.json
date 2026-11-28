@@ -1,0 +1,179 @@
+{
+ "name": "gap: switch: rule value types msg/flow/global/env/prev",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": [
+    {
+     "name": "WANT",
+     "value": "c",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "ctx",
+   "type": "change",
+   "rules": [
+    {
+     "t": "set",
+     "p": "want",
+     "pt": "flow",
+     "to": "a",
+     "tot": "str"
+    },
+    {
+     "t": "set",
+     "p": "want",
+     "pt": "global",
+     "to": "b",
+     "tot": "str"
+    }
+   ],
+   "wires": [
+    []
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "sw",
+   "type": "switch",
+   "property": "payload",
+   "propertyType": "msg",
+   "checkall": "true",
+   "outputs": 5,
+   "rules": [
+    {
+     "t": "eq",
+     "v": "other",
+     "vt": "msg"
+    },
+    {
+     "t": "eq",
+     "v": "want",
+     "vt": "flow"
+    },
+    {
+     "t": "eq",
+     "v": "want",
+     "vt": "global"
+    },
+    {
+     "t": "eq",
+     "v": "WANT",
+     "vt": "env"
+    },
+    {
+     "t": "eq",
+     "v": "",
+     "vt": "prev"
+    }
+   ],
+   "wires": [
+    [
+     "h1"
+    ],
+    [
+     "h2"
+    ],
+    [
+     "h3"
+    ],
+    [
+     "h4"
+    ],
+    [
+     "h5"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h3",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h4",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "h5",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "ctx",
+   "msg": {}
+  },
+  {
+   "waitMs": 20
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": "x",
+    "other": "x"
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": "a"
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": "b"
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": "c"
+   }
+  },
+  {
+   "receive": "sw",
+   "msg": {
+    "payload": "c"
+   }
+  }
+ ],
+ "timeoutMs": 500
+}

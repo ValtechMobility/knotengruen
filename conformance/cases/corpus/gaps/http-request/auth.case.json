@@ -1,0 +1,154 @@
+{
+ "name": "gap: http-request: basic, bearer and digest authentication via credentials",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "ba",
+   "type": "http request",
+   "method": "GET",
+   "ret": "txt",
+   "paytoqs": "ignore",
+   "url": "http://127.0.0.1:18321/basic",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "basic",
+   "senderr": false,
+   "headers": [],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "be",
+   "type": "http request",
+   "method": "GET",
+   "ret": "txt",
+   "paytoqs": "ignore",
+   "url": "http://127.0.0.1:18321/bearer",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "bearer",
+   "senderr": false,
+   "headers": [],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "di",
+   "type": "http request",
+   "method": "GET",
+   "ret": "txt",
+   "paytoqs": "ignore",
+   "url": "http://127.0.0.1:18321/digest",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "digest",
+   "senderr": false,
+   "headers": [],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "no",
+   "type": "http request",
+   "method": "GET",
+   "ret": "txt",
+   "paytoqs": "ignore",
+   "url": "http://127.0.0.1:18321/basic",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "ba",
+   "msg": {}
+  },
+  {
+   "awaitCount": 1
+  },
+  {
+   "receive": "be",
+   "msg": {}
+  },
+  {
+   "awaitCount": 2
+  },
+  {
+   "receive": "di",
+   "msg": {}
+  },
+  {
+   "awaitCount": 3
+  },
+  {
+   "receive": "no",
+   "msg": {}
+  }
+ ],
+ "expectCount": 4,
+ "timeoutMs": 3000,
+ "requires": "http-test-server",
+ "credentials": {
+  "ba": {
+   "user": "u",
+   "password": "p"
+  },
+  "be": {
+   "password": "tok123"
+  },
+  "di": {
+   "user": "u",
+   "password": "p"
+  }
+ }
+}

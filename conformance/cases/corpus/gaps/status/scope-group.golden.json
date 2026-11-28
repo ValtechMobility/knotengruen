@@ -1,0 +1,19 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "status": {
+          "fill": "grey",
+          "shape": "dot",
+          "text": "tp",
+          "source": {
+            "id": "d2",
+            "type": "debug"
+          }
+        }
+      }
+    }
+  ],
+  "errors": []
+}

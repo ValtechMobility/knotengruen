@@ -1,0 +1,28 @@
+{
+  "messages": [
+    {
+      "node": "h1",
+      "msg": {
+        "payload": "returned",
+        "_event": "node:lo"
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": "returned",
+        "target": "target",
+        "_event": "node:lo"
+      }
+    },
+    {
+      "node": "h2",
+      "msg": {
+        "payload": "returned",
+        "target": "li",
+        "_event": "node:lo"
+      }
+    }
+  ],
+  "errors": []
+}

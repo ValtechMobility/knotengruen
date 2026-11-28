@@ -1,0 +1,159 @@
+{
+ "name": "gap: sort: sort arrays with undefined/mixed values and long arrays, sequence overflow",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "sa",
+   "type": "sort",
+   "order": "ascending",
+   "as_num": false,
+   "target": "payload",
+   "targetType": "msg",
+   "msgKey": "payload",
+   "msgKeyType": "elem",
+   "seqKey": "payload",
+   "seqKeyType": "msg",
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "sn",
+   "type": "sort",
+   "order": "ascending",
+   "as_num": true,
+   "target": "payload",
+   "targetType": "msg",
+   "msgKey": "payload",
+   "msgKeyType": "elem",
+   "seqKey": "payload",
+   "seqKeyType": "msg",
+   "wires": [
+    [
+     "h2"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 220,
+   "y": 120,
+   "id": "sp",
+   "type": "split",
+   "splt": "\\n",
+   "spltType": "str",
+   "arraySplt": 1,
+   "arraySpltType": "len",
+   "stream": false,
+   "addname": "",
+   "property": "payload",
+   "wires": [
+    [
+     "ss"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 230,
+   "y": 160,
+   "id": "ss",
+   "type": "sort",
+   "order": "ascending",
+   "as_num": false,
+   "target": "payload",
+   "targetType": "seq",
+   "msgKey": "payload",
+   "msgKeyType": "elem",
+   "seqKey": "payload",
+   "seqKeyType": "msg",
+   "wires": [
+    [
+     "h3"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 240,
+   "y": 200,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 250,
+   "y": 240,
+   "id": "h2",
+   "type": "helper",
+   "wires": []
+  },
+  {
+   "z": "t1",
+   "x": 260,
+   "y": 280,
+   "id": "h3",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "sa",
+   "msg": {
+    "payload": [
+     3,
+     null,
+     "b",
+     1,
+     "a",
+     2
+    ]
+   }
+  },
+  {
+   "receive": "sn",
+   "msg": {
+    "payload": [
+     "12",
+     "3",
+     "-1",
+     "100",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "0",
+     "5",
+     "4.5"
+    ]
+   }
+  },
+  {
+   "receive": "sp",
+   "msg": {
+    "payload": "c\nb\na"
+   }
+  }
+ ],
+ "note": "the 3-message sequence exceeds nodeMessageBufferMaxLength (error)",
+ "settings": {
+  "nodeMessageBufferMaxLength": 2
+ },
+ "timeoutMs": 500
+}

@@ -1,0 +1,55 @@
+{
+ "name": "gap: http-request: paytoqs body: GET request with the payload as body",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": []
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "bd",
+   "type": "http request",
+   "method": "GET",
+   "ret": "obj",
+   "paytoqs": "body",
+   "url": "http://127.0.0.1:18321/echo",
+   "tls": "",
+   "persist": false,
+   "proxy": "",
+   "insecureHTTPParser": false,
+   "authType": "",
+   "senderr": false,
+   "headers": [],
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "bd",
+   "msg": {
+    "payload": {
+     "z": 1
+    }
+   }
+  }
+ ],
+ "expectCount": 1,
+ "timeoutMs": 3000,
+ "requires": "http-test-server"
+}

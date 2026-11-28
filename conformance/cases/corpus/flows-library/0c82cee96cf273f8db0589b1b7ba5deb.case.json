@@ -1,0 +1,77 @@
+{
+ "name": "corpus: flows-library/0c82cee96cf273f8db0589b1b7ba5deb",
+ "source": "conformance/corpus/flows-library/0c82cee96cf273f8db0589b1b7ba5deb.json",
+ "flow": [
+  {
+   "id": "8b040d26.8e3da",
+   "type": "tab",
+   "label": "Flow 1",
+   "disabled": false,
+   "info": ""
+  },
+  {
+   "id": "5eca932.7462c6c",
+   "type": "inject",
+   "z": "8b040d26.8e3da",
+   "name": "",
+   "topic": "",
+   "payload": "zagretti",
+   "payloadType": "str",
+   "repeat": "",
+   "crontab": "",
+   "once": false,
+   "onceDelay": 0.1,
+   "x": 90,
+   "y": 80,
+   "wires": [
+    [
+     "9c887156.4ee"
+    ]
+   ]
+  },
+  {
+   "id": "830a941.8cd1668",
+   "type": "helper",
+   "z": "8b040d26.8e3da",
+   "x": 650,
+   "y": 80,
+   "wires": []
+  },
+  {
+   "id": "9c887156.4ee",
+   "type": "change",
+   "z": "8b040d26.8e3da",
+   "name": "N_Troca_Nome_Entrada",
+   "rules": [
+    {
+     "t": "change",
+     "p": "payload",
+     "pt": "msg",
+     "from": "zagretti",
+     "fromt": "str",
+     "to": "super_zagretti",
+     "tot": "str"
+    }
+   ],
+   "action": "",
+   "property": "",
+   "from": "",
+   "to": "",
+   "reg": false,
+   "x": 390,
+   "y": 280,
+   "wires": [
+    [
+     "830a941.8cd1668"
+    ]
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "receive": "5eca932.7462c6c",
+   "msg": {}
+  }
+ ],
+ "timeoutMs": 300
+}

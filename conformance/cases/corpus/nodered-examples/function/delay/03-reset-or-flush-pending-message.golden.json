@@ -1,0 +1,34 @@
+{
+  "messages": [
+    {
+      "node": "fd14cb.2044db38",
+      "msg": {
+        "payload": "Hello, World!",
+        "topic": ""
+      }
+    },
+    {
+      "node": "15486d4a.80c6f3",
+      "msg": {
+        "payload": "Goodbye, World!",
+        "topic": ""
+      }
+    },
+    {
+      "node": "15486d4a.80c6f3",
+      "msg": {
+        "topic": "",
+        "flush": true,
+        "payload": "Goodbye, World!"
+      }
+    },
+    {
+      "node": "fd14cb.2044db38",
+      "msg": {
+        "payload": "Hello, World!",
+        "topic": ""
+      }
+    }
+  ],
+  "errors": []
+}

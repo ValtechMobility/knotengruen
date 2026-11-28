@@ -1,0 +1,98 @@
+{
+ "name": "gap: inject: props of type num/bool/json/bin/env/msg and a custom property",
+ "flow": [
+  {
+   "id": "t1",
+   "type": "tab",
+   "label": "Flow 1",
+   "env": [
+    {
+     "name": "MY_ENV",
+     "value": "from-tab",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 200,
+   "y": 40,
+   "id": "in",
+   "type": "inject",
+   "props": [
+    {
+     "p": "payload",
+     "v": "[1,2,255]",
+     "vt": "bin"
+    },
+    {
+     "p": "topic",
+     "v": "tp",
+     "vt": "str"
+    },
+    {
+     "p": "n",
+     "v": "1.5",
+     "vt": "num"
+    },
+    {
+     "p": "b",
+     "v": "true",
+     "vt": "bool"
+    },
+    {
+     "p": "j",
+     "v": "{\"a\":[1,{\"b\":null}]}",
+     "vt": "json"
+    },
+    {
+     "p": "e",
+     "v": "MY_ENV",
+     "vt": "env"
+    },
+    {
+     "p": "copy",
+     "v": "incoming",
+     "vt": "msg"
+    },
+    {
+     "p": "deep.path",
+     "v": "x",
+     "vt": "str"
+    }
+   ],
+   "repeat": "",
+   "crontab": "",
+   "once": false,
+   "wires": [
+    [
+     "h1"
+    ]
+   ]
+  },
+  {
+   "z": "t1",
+   "x": 210,
+   "y": 80,
+   "id": "h1",
+   "type": "helper",
+   "wires": []
+  }
+ ],
+ "steps": [
+  {
+   "receive": "in",
+   "msg": {
+    "incoming": {
+     "k": "v"
+    }
+   }
+  },
+  {
+   "receive": "in",
+   "msg": {}
+  }
+ ],
+ "expectCount": 2,
+ "timeoutMs": 500
+}

@@ -1,0 +1,12 @@
+{
+  "messages": [
+    {
+      "node": "a77fa5e3.fac248",
+      "msg": {
+        "payload": "Hello, World!",
+        "topic": "Sample"
+      }
+    }
+  ],
+  "errors": []
+}
